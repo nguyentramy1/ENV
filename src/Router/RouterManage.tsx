@@ -7,6 +7,7 @@ import ListProject from "../Views/AdminScreen/ProjectManagement/ListProject";
 import ListMember from "../Views/AdminScreen/ProjectManagement/ListMember";
 import Home from "../Views/UserScreen/Home/Home";
 import Welcome from "../Views/Welcome/Welcome";
+import ProjectDetails from "../Views/UserScreen/projectDetails/ProjectDetails";
 const routerManage = () => {
 
 
@@ -65,7 +66,12 @@ const routerManage = () => {
     {
       path: "/Home",
       element: <Home />,
+    },
+    {
+      path: "/ProjectDetails/:ProjectId",
+      element: <ProjectDetails />,
     }
+
   ];
 
   const routerLogin = [
