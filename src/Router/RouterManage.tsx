@@ -6,6 +6,7 @@ import { useAppSelector } from "../store";
 import ErrorPage from "../Views/Error/error-page";
 import ListProject from "../Views/AdminScreen/ProjectManagement/ListProject";
 import Home from "../Views/UserScreen/Home/Home";
+import ProjectDetails from "../Views/UserScreen/projectDetails/ProjectDetails";
 const routerManage = () => {
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const role = useAppSelector((state) => state.authStore.info?.fullName);// này là role không phải fullname
@@ -57,6 +58,10 @@ const routerManage = () => {
     {
       path: "/Home",
       element: <Home />,
+    },
+    {
+      path: "/ProjectDetails",
+      element: <ProjectDetails />,
     }
   ];
 
