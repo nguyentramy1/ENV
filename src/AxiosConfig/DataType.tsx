@@ -1,4 +1,4 @@
-export type apiLoginResponse<T> = {
+export type apiResponse<T> = {
   statusCode: string;
   message: string;
   data: T;
@@ -7,6 +7,7 @@ export interface DataLoginType {
   refreshToken: string;
   accessToken: string;
   fullName: string;
+  role: string;
 }
 export interface AuthInfor  {
   isAuth: boolean;
@@ -18,14 +19,25 @@ export interface Profile  {
   unique_name: string;
   userId: string;
 }
+export interface Project {
+  id: string;
+  title: string;
+  logo: string;
+  description: string;
+  owner: string;
+  duration: string;
+  startDate: string;
+  endDate: string;
+  address: string;
+  limitedMember: number;
+  status: boolean;
+}
+export type ProjectList = Project[];
+
+
 
 ///////////
-export type apiResponse<T> = {
-  success: boolean;
-  code: number;
-  message: string;
-  result: T;
-};
+
 
 export type apiResponseListData<T> = {
   success: boolean;

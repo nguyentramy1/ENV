@@ -12,7 +12,7 @@ import { apiService } from "../../AxiosConfig/apiService";
 import { authActions } from "../../Reduxs/Auth/AuthSlice";
 import { profileActions } from "../../Reduxs/UserInfor/ProfileSlice";
 import { useDispatch } from "react-redux";
-import { apiLoginResponse, DataLoginType } from "../../AxiosConfig/DataType";
+import { apiResponse, DataLoginType } from "../../AxiosConfig/DataType";
 import { jwtDecode } from "jwt-decode";
 
 
@@ -57,7 +57,7 @@ const LoginPage: React.FC = () => {
       const response = (await apiService.login({
         username: username,
         password:password,
-      })) as unknown as apiLoginResponse<DataLoginType>;
+      })) as unknown as apiResponse<DataLoginType>;
 
       const info = response.data;
       const token = response.data.accessToken;
@@ -65,7 +65,7 @@ const LoginPage: React.FC = () => {
       console.log("đây là mã giải ", decodedToken.unique_name);
 
       setTokenHeader(token ? token : "",);
-      dispatch(authActions.setRole(response.data.fullName))
+      dispatch(authActions.setRole(response.data.role))
       dispatch(profileActions.setUnique_name(response.data.fullName))
       
      

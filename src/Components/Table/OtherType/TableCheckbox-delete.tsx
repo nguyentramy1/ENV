@@ -4,6 +4,7 @@ import { useAppSelector } from "../../../store";
 import Button from "../../Button/Button";
 import trashicon from "./assets/trash.png";
 import editicon from "./assets/edit.png";
+
 import add from "./assets/add.png";
 import DeleteWarning from "../../WarningForm/deleteWarning";
 import ReactDOM from "react-dom";
@@ -22,35 +23,25 @@ type Props = {
   headers: headerType[];
   amountDataPerPage: number;
   hiddenColumns?: string[];
-  selectedRows: Set<number>;
-  onRowSelect: (id: number) => void;
-  onSelectAll: (checked: boolean) => void;
   needNo?: boolean;
   dataTabletype?: string;
-  deleteField: string;
   editField?: string;
   idSelect: string;
   idTable?: number;
   columnWidth: number;
-  toltal: number;
 };
 
 const Table: React.FC<Props> = ({
   data,
   headers,
-  selectedRows,
   amountDataPerPage,
-  onRowSelect,
-  onSelectAll,
   needNo,
   dataTabletype,
-  deleteField,
   editField,
   idSelect,
   idTable,
   hiddenColumns,
   columnWidth,
-  toltal,
 }) => {
   const [screenSize, setScreenSize] = useState(window.innerWidth);
   const [columnWidths, setColumnWidths] = useState<number[]>(
@@ -63,21 +54,17 @@ const Table: React.FC<Props> = ({
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
-  useEffect(() => {
-    // Cập nhật trạng thái isIndeterminate khi selectedRows thay đổi
-    setIsIndeterminate(selectedRows.size > 0 && selectedRows.size < toltal);
-  }, [selectedRows, toltal]);
 
-  const shouldHideColumn = (columnName: string) => {
-    if (screenSize < 780) {
-      return (
-        hiddenColumns?.includes(columnName) ||
-        columnName === "delete" ||
-        columnName === "empty"
-      );
-    }
-    return false;
-  };
+  // const shouldHideColumn = (columnName: string) => {
+  //   if (screenSize < 780) {
+  //     return (
+  //       hiddenColumns?.includes(columnName) ||
+  //       columnName === "delete" ||
+  //       columnName === "empty"
+  //     );
+  //   }
+  //   return false;
+  // };
 
   const currentIndex = useAppSelector(
     (state) => state.searchStore.currentPageIndexST,
@@ -138,54 +125,24 @@ const Table: React.FC<Props> = ({
       <table className="main-table">
         <thead className="table-header">
           <tr>
-            {!shouldHideColumn("checkbox") && (
-              <th style={{ width: "30px", textAlign: "center" }}>
-                <input
-                  type="checkbox"
-                  onChange={(e) => onSelectAll(e.target.checked)}
-                  ref={(input) => {
-                    if (input) {
-                      input.indeterminate = isIndeterminate;
-                    }
-                  }}
-                />
-              </th>
+            
+            {needNo  && (
+              <th style={{  textAlign: "center" }}>STT</th>
             )}
-            {needNo && !shouldHideColumn("STT") && (
-              <th style={{ width: "40px", textAlign: "center" }}>STT</th>
+            {headers.map((header, index) => (
+              <th  key={index}> {header.label}</th>
+              ),
             )}
-            {headers.map((header, index) =>
-              !shouldHideColumn(header.value) ? (
-                <Resizetable
-                  key={header.value}
-                  onResize={(delta) => handleResize(delta, index)} // Sửa ở đây
-                  width={columnWidths[index]}
-                >
-                  {header.label}
-                </Resizetable>
-              ) : null,
-            )}
-            {/* {showEditButton && !shouldHideColumn("edit") && (
-              <th style={{ textAlign: "right", width: "40px" }}></th>
-            )} */}
-            {!shouldHideColumn("empty") && (
-              <th style={{ width: "40px", textAlign: "center" }}></th>
+           
+            {(
+              <th style={{ minWidth: "100px", textAlign: "center" }}>  </th>
             )}
           </tr>
         </thead>
         <tbody className="table-content">
           {data.map((row, index) => (
             <tr key={index}>
-              {!shouldHideColumn("checkbox") && (
-                <td style={{ textAlign: "center" }}>
-                  <input
-                    type="checkbox"
-                    checked={selectedRows.has(row[idSelect])}
-                    onChange={() => onRowSelect(row[idSelect])}
-                  />
-                </td>
-              )}
-              {needNo && !shouldHideColumn("stt") && (
+              {needNo  && (
                 <td style={{ width: "auto", textAlign: "center" }}>
                   {index +
                     1 +
@@ -194,7 +151,7 @@ const Table: React.FC<Props> = ({
               )}
 
               {headers.map((header) =>
-                !shouldHideColumn(header.value) ? (
+                 (
                   <td key={header.value} className={`${header.value}-column`}>
                     {header.value === editField ? (
                       <div
@@ -206,35 +163,30 @@ const Table: React.FC<Props> = ({
                           width: "100%", // Đảm bảo div chiếm toàn bộ chiều rộng
                         }}
                       >
-                        <div>
-                          {header.render
-                            ? header.render(row)
-                            : row[header.value]}
-                        </div>
+                       
                         <div className="Editbutton">
                           <Button
-                            onClick={() => {
-                              if (
-                                editField &&
-                                (row[editField] != null || row[editField] === 0)
-                              ) {
-                                handleEditClick(
-                                  row[editField],
-                                  row["employeeId"],
-                                );
-                              } else if (editField && !row[editField]) {
-                                handleAddClick(row[idSelect]);
-                              }
-                            }}
+                              onClick={() => {
+                                row.status === true
+                                  ? handleDeleteClick(row[idSelect])
+                                  : console.log("Trạng thái hiện tại:", row.status);
+                              }}
                             label={
-                              row.workDay != null || row.workDay === 0 ? (
-                                <img
-                                  src={editicon}
-                                  alt="Edit"
-                                  style={{ width: "20px", height: "20px" }}
-                                />
+                              // row.status.toLowerCase() != "active" && row.status.toLowerCase()!= "inactive" ? (
+                                row.status!= false ? (
+                                <div className="Pending">
+                                  Pending
+                                      {header.render
+                                        ? header.render(row)
+                                        : row[header.value]}
+                                </div>
                               ) : (
-                                <div className="icon-edit" />
+                                <div className="Done-approval" > 
+                                  Active
+                                      {header.render
+                                        ? header.render(row)
+                                        : row[header.value]}
+                                </div>
                               )
                             }
                             className="edit-button"
@@ -247,29 +199,35 @@ const Table: React.FC<Props> = ({
                       row[header.value]
                     )}
                   </td>
-                ) : null,
+                ) ,
               )}
 
-              {!shouldHideColumn("delete") && (
-                <td
-                  style={{
-                    width: "40px",
-                    justifyContent: "center",
-                  }}
-                >
-                  <Button
-                    onClick={() => handleDeleteClick(row[deleteField])}
-                    label={
+              { (
+                <td className="actions" >
+                  
+            
+                   <div className="btn-actions">
+                 
                       <img
-                        src={trashicon}
-                        alt="Delete"
-                        style={{ width: "20px", height: "20px" }}
+                        src={editicon}
+                        onClick={() => handleDeleteClick(row[idSelect])}
+                        alt="change"
+                        style={{ cursor: "pointer" }}
                       />
-                    }
-                    className="delete-button"
-                  />
+                    
+                
+                    <img
+                      src={trashicon}
+                      onClick={() => handleDeleteClick(row[idSelect])}
+                      alt="delete"
+                      style={{ cursor: "pointer" }}
+                    />
+                
+                </div>
                 </td>
+                
               )}
+              
             </tr>
           ))}
         </tbody>
