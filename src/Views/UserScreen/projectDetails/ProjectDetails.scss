@@ -1,0 +1,88 @@
+.project-details {
+    width: 100%;
+    margin: auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+
+    .title {
+        color: #27ae60;
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .content {
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 50px;
+        /* Tạo khoảng cách giữa logo và nội dung */
+
+        .left-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 250px;
+            /* Giữ cho logo và nút apply thẳng hàng */
+        }
+
+        .logo-container {
+            width: 200px;
+            height: 200px;
+            background-color: #ccc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            border-radius: 5px;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 5px;
+            }
+        }
+
+        .apply-button {
+            width: 150px;
+            height: 50px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            font-size: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            text-align: center;
+
+            &:hover {
+                background-color: #219150;
+            }
+        }
+
+        .details {
+            flex: 1;
+
+            .project-name {
+                color: #27ae60;
+                font-size: 20px;
+                font-weight: bold;
+                margin-bottom: 10px;
+            }
+
+            .row {
+                display: flex;
+                justify-content: space-between;
+                max-width: 500px;
+                /* Căn chỉnh nội dung theo cột */
+            }
+
+            p {
+                color: #333;
+                font-size: 14px;
+                margin: 10px 0;
+            }
+        }
+    }
+}
