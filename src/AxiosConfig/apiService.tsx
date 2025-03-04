@@ -15,10 +15,12 @@ export const apiService = {
   signup:  (data: {  username: string, fullName:string, email:string, password: string, confirmPassword: string }) => {
     return API.post("/api/AdminAuthen/signUp",data);
   },
-  ///////////////////
-  register: (data: registerUser) => {
-    return API.post("/user/register", data);
+  getListProject: (data: { pageIndex: number; pageSize: number }) => {
+    return API.post("/api/Project/filter", data);
   },
+  
+  ///////////////////
+
   auth: () => {
     return API.get("/auth/isValidToken");
   },

@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { Route, Routes } from "react-router-dom";
+import React, { useEffect, useRef, useState } from "react";
+import { Route, Routes,useLocation} from "react-router-dom";
 import routerManage from "./RouterManage";
 import Header from "../Layouts/Header/Header";
 import Menu from "../Layouts/Menu/Menu";
@@ -11,17 +11,24 @@ import { setTokenHeader } from "../AxiosConfig/axiosConfig";
 import Loading from "../Components/AnimationLoading/Loading";
 import {
   DataLoginType,
-  apiLoginResponse,
+  apiResponse,
 } from "../AxiosConfig/DataType";
 import ReactDOM from "react-dom";
 import Notification from "../Components/NotifiicationForm";
+import { jwtDecode } from "jwt-decode";
+import { profileActions } from "../Reduxs/UserInfor/ProfileSlice";
+
 
 const MainRouter: React.FC = () => {
+  const location = useLocation();
   const dispatch = useAppDispatch();
   const [initCheckLogin, setInitCheckLogin] = useState(true);
   const [loading, setLoading] = useState(false);
   const isAuth = useAppSelector((state) => state.authStore.isAuth);
   const { routerAdmin, routerLogin, routerUser } = routerManage();
+  const isHomePage = location.pathname === "/Home"; 
+  const isUse = location.pathname === "/list-project";
+  const isMenuOpen = useAppSelector((state) => state.statusMenuStore.status);
 
   const fetchingAuth = async () => {
     const refreshToken = sessionStorage.getItem("refreshToken");
@@ -33,10 +40,27 @@ const MainRouter: React.FC = () => {
         const response =
           (await apiService.refresh({
             refreshToken: refreshToken
-          })) as unknown as apiLoginResponse<DataLoginType>;
+          })) as unknown as apiResponse<DataLoginType>;
         if (response.statusCode === "Success") {
           dispatch(authActions.setAuth(true));
           dispatch(authActions.setInfo(response.data));
+          console.log("data sau refresh ",response.data)
+
+
+
+          const info = response.data;
+          const token = response.data.accessToken;
+          const decodedToken = jwtDecode<{ unique_name: string; userId: string }>(token);
+          console.log("đây là mã giải ", decodedToken.unique_name);
+          
+          setTokenHeader(token ? token : "",);
+          dispatch(authActions.setRole(response.data.fullName))
+                dispatch(profileActions.setUnique_name(response.data.fullName))
+                
+               
+                sessionStorage.setItem("refreshToken", response.data.refreshToken)
+                dispatch(authActions.setAuth(true));
+                dispatch(authActions.setInfo(info));
         } else {
           dispatch(authActions.setAuth(false));
         }
@@ -55,9 +79,35 @@ const MainRouter: React.FC = () => {
 
   const [isFormVisible, setIsFormVisible] = useState(false);
   const [notice, setNotice] = useState("");
-  const role = useAppSelector((state) => state.authStore.role);
-
+  const role = useAppSelector((state) => state.authStore.role).toLocaleLowerCase();
+  
  
+  const [isFixed, setIsFixed] = useState(false);
+  const mainRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const mainElement = mainRef.current;
+    
+    if (!mainElement) return;
+  
+    const handleScroll = () => {
+      console.log("Scroll position:", mainElement.scrollTop);
+      console.log(role)
+      if (mainElement.scrollTop > 55) {
+        setIsFixed(true);
+      } else {
+        setIsFixed(false);
+      }
+    };
+  
+    mainElement.addEventListener("scroll", handleScroll);
+    
+    return () => {
+      mainElement.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+  
+  
+  
   useEffect(() => {
     fetchingAuth();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -70,7 +120,7 @@ const MainRouter: React.FC = () => {
   }, [isAuth]);
 
   return (
-    <div className="main-container">
+    <div className="main-container" ref={mainRef}>
       <div className={`Loading-cover ${loading ? "active" : ""}`}>
         {loading && (
           <div className="modal">
@@ -82,12 +132,13 @@ const MainRouter: React.FC = () => {
       {!initCheckLogin ? (
         isAuth ? (
           role === "admin" ? <>
-            <Header />
-            <div className="content">
-              <div className="menu">
+            <Header  />
+            <div className="content" >
+              <div className={`menu ${isFixed ? "fixed-menu" : ""}`}>
                 <Menu />
               </div>
-              <div className="main">
+
+              <div className={`main ${isFixed ? "fixed-main" : ""}`}>
                 <Routes>
                   {routerAdmin.map((route, i) => (
                     <Route {...route} key={i} />
@@ -98,10 +149,10 @@ const MainRouter: React.FC = () => {
           </> :  <>
             <Header />
             <div className="content">
-              <div className="menu">
+            <div className={`menu ${isFixed ? "fixed-menu" : ""}`}>
                 <Menu />
               </div>
-              <div className="main">
+              <div className={`main ${isFixed ? (isMenuOpen ? "fixed-main menuopen" : "fixed-main menuclosed") : ""}`}>
                 <Routes>
                   {routerUser.map((route, i) => (
                     <Route {...route} key={i} />
@@ -115,11 +166,32 @@ const MainRouter: React.FC = () => {
           
          
         ) : (
-          <Routes>
-            {routerLogin.map((route, i) => (
-              <Route {...route} key={i} />
-            ))}
-          </Routes>
+          <>
+          {isHomePage  || isUse ?(
+              <>
+                <Header />
+                <div className="content">
+                  <div className={`menu ${isMenuOpen ? "menu-open" : ""}`}>
+                    <Menu />
+                  </div>
+                  <Routes>
+                    {routerLogin.map((route, i) => (
+                      <Route {...route} key={i} />
+                    ))}
+                  </Routes>
+                </div>
+              </>
+            ) : (
+              
+                <Routes>
+                  {routerLogin.map((route, i) => (
+                    <Route {...route} key={i} />
+                  ))}
+                </Routes>
+            
+            )}
+
+          </>
         )
       ) : (
         <></>

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import ToggleMenu from "../../Assets/Image/toggleMenu.svg";
 import { useNavigate } from "react-router-dom";
 import "./Menu.scss";
@@ -6,6 +6,7 @@ import { filterMenuItemsByRole, useMenuItems } from "./Hooks/useMenuItems";
 import Arrow from "../../Assets/Image/ArrowDown.svg";
 import { useDispatch } from "react-redux";
 import { menuActions } from "../../Reduxs/OptionsMenu/OptionsMenuSlice";
+import { statusMenuActions} from "../../Reduxs/OptionsMenu/StatusMenuSlice";
 import { useAppSelector } from "../../store";
 
 const Menu: React.FC = () => {
@@ -16,27 +17,40 @@ const Menu: React.FC = () => {
     number[]
   >([]); // Mảng để lưu chỉ số subItem được chọn cho từng menu
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [isFixed, setIsFixed] = useState<boolean>(false); // Thêm state kiểm tra fixed
 
   const currentMenuOption = useAppSelector(
     (state) => state.menuStore.indexOption,
   );
 
-  const userRole = useAppSelector((state) => state.authStore.info?.fullName); // chỗ này là role không phải fullname
+  const userRole = useAppSelector((state) => state.authStore.role); 
+  
 
-  const menuItems = useMenuItems(userRole ? userRole : "user");
+  const menuItems = useMenuItems();
   const filteredMenuItems = filterMenuItemsByRole(
     menuItems,
-    userRole ? userRole : "user",
+    userRole ,
   );
 
-  const toggleMenuOptions = (index: number) => {
-    if (openIndexes.includes(index)) {
-      setOpenIndexes(openIndexes.filter((i) => i !== index));
+  const handleMenuOptions = (index: number) => {
+    const item = filteredMenuItems[index];
+    setIsOpen(true);
+    if (item.subItems && item.subItems.length > 0) {
+      // Nếu có subItems thì toggle mở/đóng
+      setOpenIndexes((prev) =>
+        prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]
+      );
+    } else if (item.path) {
+      // Nếu không có subItems, điều hướng trực tiếp
+      console.log("Điều hướng đến:", item.path);
+      navigate(item.path);
+      dispatch(menuActions.setIndexOption(index));
     } else {
-      setOpenIndexes([...openIndexes, index]);
-      setIsOpen(true);
+      console.log("Lỗi: Không có đường dẫn để điều hướng!");
     }
   };
+  
+ 
 
   const handleSubItemClick = (
     path: string,
@@ -57,23 +71,50 @@ const Menu: React.FC = () => {
 
   const toggleMenuBottom = () => {
     if (isOpen) {
-      setOpenIndexes([]);
+      setOpenIndexes([]); 
       // setSelectedSubItemIndexes([]); // Reset khi đóng menu
     }
     setIsOpen((prev) => !prev);
+    
     if (!isOpen) {
       setOpenIndexes([currentMenuOption ? currentMenuOption : 0]);
     }
+   
+    // setIsFixed(true)
+    // console.log("fixx",isFixed)
   };
 
+  const menuRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const handleScroll = () => {
+      if (menuRef.current) {
+        const { top } = menuRef.current.getBoundingClientRect();
+        setIsFixed(top <= 0); // Khi menu chạm đỉnh viewport thì fixed
+
+      }
+     
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+  //  dispatch(statusMenuActions.setMenustatus(isOpen));
+  useEffect(() => {
+    dispatch(statusMenuActions.setMenustatus(isOpen));
+  }, [isOpen, dispatch]);
+  
+
   return (
-    <div className={`menu-container-${isOpen ? "open" : "closed"}`}>
-      <div className={`menu-${isOpen ? "open" : "closed"}`}>
+    // <div className={`menu-container-${isOpen ? "open" : "closed"}`}>
+    //   <div className={`menu-${isOpen ? "open" : "closed"}`}>
+    <div ref={menuRef} className={`menu-container-${isOpen ? "open" : "closed"} ${isFixed ? "fixed" : ""}`}>
+    <div className={`menu-${isOpen ? "open" : "closed"} ${isFixed ? "fixed-menu" : ""}`}>
+  
         {filteredMenuItems.map((item, index) => (
           <div key={index} className="menu-item">
             <div
               className="menu-title"
-              onClick={() => toggleMenuOptions(index)}
+              onClick={() => handleMenuOptions(index)}
             >
               <div className="title">
                 <span className="menu-icon">{item.icon}</span>
@@ -84,7 +125,7 @@ const Menu: React.FC = () => {
                   openIndexes.includes(index) ? "icon-open" : "icon-close"
                 }`}
               >
-                <img src={Arrow} alt="arrow" />
+             {item.arrow === true && <img src={Arrow} alt="arrow" />}
               </span>
             </div>
 
@@ -110,9 +151,10 @@ const Menu: React.FC = () => {
                           : "close"
                       }`}
                     >
-                      {subIndex < item.subItems.length - 1 && (
-                        <div className="overlay" />
-                      )}
+                    {subIndex < item.subItems?.length! - 1 && (
+                      <div className="overlay" />
+                    )}
+
                       <div
                         className={`title-text-${
                           openIndexes.includes(index) && item.subItems
@@ -141,7 +183,7 @@ const Menu: React.FC = () => {
           </div>
         ))}
       </div>
-      <div className="icon-bottom-menu">
+      <div className={`icon-bottom-menu ${isFixed ? "fixed" : ""}`}>
         <img src={ToggleMenu} alt="Menu" onClick={toggleMenuBottom} />
       </div>
     </div>

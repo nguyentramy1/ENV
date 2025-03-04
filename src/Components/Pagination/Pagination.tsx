@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
 import "./Pagination.scss";
-import GoStart from "../../Assets/Svg/start_arrow.svg";
-import Previous from "../../Assets/Svg/previous_arrow.svg";
-import Next from "../../Assets/Svg/next_arrow.svg";
-import End from "../../Assets/Svg/end_arrow.svg";
+import GoStart from "../../Assets/Image/start_arrow.svg";
+import Previous from "../../Assets/Image/previous_arrow.svg";
+import Next from "../../Assets/Image/next_arrow.svg";
+import End from "../../Assets/Image/end_arrow.svg";
 import Input from "../Input/Input";
 
 type Props = {
@@ -128,7 +128,7 @@ const Pagination: React.FC<Props> = ({
                     onClick={() => pageIndex(pageNum as number)}
                     style={{
                       backgroundColor:
-                        currentPageIndex === pageNum ? "#009AE3" : "",
+                        currentPageIndex === pageNum ? "#1CB4A2" : "",
                       color: currentPageIndex === pageNum ? "white" : "",
                     }}
                   >
@@ -152,15 +152,10 @@ const Pagination: React.FC<Props> = ({
           <img src={End} alt="End" />
         </div>
       </div>
-      <div className="total-data">
-        <p className="label-total-data">Số lượng bản ghi:</p>
-        <Input
-          placeHolder="No data"
-          value={totalData.toString()}
-          className="input-total-data"
-          disable
-        />
-      </div>
+      {/* <div className="total-data">
+        <p className="label-total-data">Số lượng bản ghi: {totalData.toString()} </p>
+        
+      </div> */}
     </div>
   );
 };

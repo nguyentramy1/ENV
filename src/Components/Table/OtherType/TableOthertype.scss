@@ -29,7 +29,7 @@
     }
 
     .table-header {
-      background-color: #e7f1f5;
+      background-color: #D4FDDA;
       th {
         border-bottom: 1px solid #ddd;
         border-left: 1px solid #ddd;
@@ -66,18 +66,17 @@
               transition: color 0.3s ease;
             }
             .label:hover {
-              color: #035c85;
+              color: #850303;
             }
           }
           .Editbutton {
-            .icon-edit {
-              display: flex;
-              mask-image: url(./assets/add.png);
-              mask-size: contain; // Đảm bảo kích thước icon đúng
-              width: 20px; // Kích thước icon
-              height: 20px; // Chiều cao icon
-              background-color: #009ae3;
-              margin-right: 10px; // Khoảng cách giữa icon và button
+            .Pending {
+              color: #ff1919;
+              font-size: 14px;
+            }
+            .Done-approval {
+              color: #001f2d;
+              font-size: 14px;
             }
           }
           .delete-button:hover {
@@ -98,14 +97,5 @@
     }
   }
 
-  // @media (max-width: 480px) {
-  //   .main-table {
-  //     th,
-  //     td {
-  //       display: block; // Chuyển thành block
-  //       width: 100%; // Đảm bảo chiều rộng là 100%
-  //       box-sizing: border-box; // Đảm bảo padding không làm tăng chiều rộng
-  //     }
-  //   }
-  // }
+ 
 }
