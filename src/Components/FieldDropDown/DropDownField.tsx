@@ -3,7 +3,7 @@ import "./DropDownField.scss";
 import Button from "../Button/Button";
 import useOnChange from "./hooks/useOnChange";
 import useClickOutSide from "./hooks/useClickOutSide";
-import Remove from "../../Assets/Svg/remove.svg";
+import Remove from "../../Assets/Image/remove.svg";
 import Input from "../Input/Input";
 
 export interface optionType {

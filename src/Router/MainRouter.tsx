@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes,useLocation} from "react-router-dom";
 import routerManage from "./RouterManage";
 import Header from "../Layouts/Header/Header";
 import Menu from "../Layouts/Menu/Menu";
@@ -11,7 +11,7 @@ import { setTokenHeader } from "../AxiosConfig/axiosConfig";
 import Loading from "../Components/AnimationLoading/Loading";
 import {
   DataLoginType,
-  apiLoginResponse,
+  apiResponse,
 } from "../AxiosConfig/DataType";
 import ReactDOM from "react-dom";
 import Notification from "../Components/NotifiicationForm";
@@ -20,12 +20,14 @@ import { profileActions } from "../Reduxs/UserInfor/ProfileSlice";
 
 
 const MainRouter: React.FC = () => {
+  const location = useLocation();
   const dispatch = useAppDispatch();
   const [initCheckLogin, setInitCheckLogin] = useState(true);
   const [loading, setLoading] = useState(false);
   const isAuth = useAppSelector((state) => state.authStore.isAuth);
   const { routerAdmin, routerLogin, routerUser } = routerManage();
-  
+  const isHomePage = location.pathname === "/Home"; 
+  const isUse = location.pathname === "/list-project";
   const isMenuOpen = useAppSelector((state) => state.statusMenuStore.status);
 
   const fetchingAuth = async () => {
@@ -38,7 +40,7 @@ const MainRouter: React.FC = () => {
         const response =
           (await apiService.refresh({
             refreshToken: refreshToken
-          })) as unknown as apiLoginResponse<DataLoginType>;
+          })) as unknown as apiResponse<DataLoginType>;
         if (response.statusCode === "Success") {
           dispatch(authActions.setAuth(true));
           dispatch(authActions.setInfo(response.data));
@@ -164,11 +166,32 @@ const MainRouter: React.FC = () => {
           
          
         ) : (
-          <Routes>
-            {routerLogin.map((route, i) => (
-              <Route {...route} key={i} />
-            ))}
-          </Routes>
+          <>
+          {isHomePage  || isUse ?(
+              <>
+                <Header />
+                <div className="content">
+                  <div className={`menu ${isMenuOpen ? "menu-open" : ""}`}>
+                    <Menu />
+                  </div>
+                  <Routes>
+                    {routerLogin.map((route, i) => (
+                      <Route {...route} key={i} />
+                    ))}
+                  </Routes>
+                </div>
+              </>
+            ) : (
+              
+                <Routes>
+                  {routerLogin.map((route, i) => (
+                    <Route {...route} key={i} />
+                  ))}
+                </Routes>
+            
+            )}
+
+          </>
         )
       ) : (
         <></>

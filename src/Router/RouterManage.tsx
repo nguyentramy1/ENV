@@ -2,14 +2,13 @@ import { Navigate } from "react-router-dom";
 import LoginPage from "../Views/Login/LoginPage";
 import SignUpPage from "../Views/Login/signup";
 import ComingSoon from "../Views/ComingSoon/ComingSoon";
-import { useAppSelector } from "../store";
 import ErrorPage from "../Views/Error/error-page";
 import ListProject from "../Views/AdminScreen/ProjectManagement/ListProject";
+import ListMember from "../Views/AdminScreen/ProjectManagement/ListMember";
 import Home from "../Views/UserScreen/Home/Home";
 import Welcome from "../Views/Welcome/Welcome";
 const routerManage = () => {
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const role = useAppSelector((state) => state.authStore.info?.fullName);// này là role không phải fullname
+
 
   const routerAdmin = [
     {
@@ -22,7 +21,7 @@ const routerManage = () => {
     },
     {
       path: "/signup",
-      element: <Navigate to={"/ListProject"} />,
+      element: <Navigate to={"/Welcome"} />,
     },
     {
       path: "/MyProject",
@@ -39,6 +38,10 @@ const routerManage = () => {
     {
       path: "/Welcome",
       element: <Welcome />,
+    },
+    {
+      path: "/ListMember/:ProjectId",
+      element: <ListMember />,
     }
   ];
   const routerUser = [
@@ -77,7 +80,11 @@ const routerManage = () => {
     {
       path: "/signup",
       element: <SignUpPage />,
-    }
+    },
+    {
+      path: "/Home",
+      element: <Home />,
+    },
   ];
 
   return { routerLogin, routerAdmin, routerUser };

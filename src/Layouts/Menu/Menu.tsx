@@ -98,7 +98,11 @@ const Menu: React.FC = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-   dispatch(statusMenuActions.setMenustatus(isOpen));
+  //  dispatch(statusMenuActions.setMenustatus(isOpen));
+  useEffect(() => {
+    dispatch(statusMenuActions.setMenustatus(isOpen));
+  }, [isOpen, dispatch]);
+  
 
   return (
     // <div className={`menu-container-${isOpen ? "open" : "closed"}`}>
