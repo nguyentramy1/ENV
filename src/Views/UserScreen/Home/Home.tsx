@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import "./Home.scss";
 import Banner from "../img/Green Creative Save Our Earth Banner - Copy.png";
 import Call from "../img/image 3.svg";
@@ -10,7 +11,10 @@ import { fakeData } from "../../AdminScreen/ProjectManagement/fakedata/fakelistp
 
 
 const Home = () => {
+    const navigate = useNavigate();
+
     return (
+
         <div className="home">
             {/* Banner */}
             <div className="banner">
@@ -32,6 +36,7 @@ const Home = () => {
                                     `Location: ${project.Address}`,
                                     `Campaign: ${project.Campaign}`,
                                 ]}
+                                onClick={() => navigate(`/ProjectDetails/${project.Id}`)} // Chuyển hướng khi click
                             />
                         ))}
                     </div>

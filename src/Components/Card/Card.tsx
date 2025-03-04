@@ -5,11 +5,12 @@ interface CardProps {
     imageSrc: string;
     title: string;
     details: string[];
+    onClick?: () => void; // Thêm onClick (tùy chọn)
 }
 
-const Card: React.FC<CardProps> = ({ imageSrc, title, details }) => {
+const Card: React.FC<CardProps> = ({ imageSrc, title, details, onClick }) => {
     return (
-        <div className="card">
+        <div className="card" onClick={onClick} style={{ cursor: "pointer" }}>
             <div className="image-placeholder">
                 <img src={imageSrc} alt={title} />
             </div>

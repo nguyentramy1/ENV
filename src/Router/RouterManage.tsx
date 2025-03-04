@@ -68,9 +68,10 @@ const routerManage = () => {
       element: <Home />,
     },
     {
-      path: "/ProjectDetails",
+      path: "/ProjectDetails/:ProjectId",
       element: <ProjectDetails />,
     }
+
   ];
 
   const routerLogin = [
