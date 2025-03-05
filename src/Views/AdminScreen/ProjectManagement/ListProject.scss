@@ -12,7 +12,7 @@
         z-index: -1;
       }
       &.open {
-        z-index: 1000;
+        z-index:   999999; ;
       }
     }
     .notice-success {
@@ -120,9 +120,6 @@
         max-width: 90%;
         overflow-x: auto; /* Thêm thanh cuộn ngang nếu bảng bị tràn */
 
-      }
-      .pagination-container {
-        margin-bottom: 22px;
       }
     }
   

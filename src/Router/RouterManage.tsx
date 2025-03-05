@@ -17,11 +17,11 @@ const routerManage = () => {
       element: <ErrorPage />,
     },
     {
-      path: "/login",
+      path: "/Login",
       element: <Navigate to={"/Welcome"} />,
     },
     {
-      path: "/signup",
+      path: "/Signup",
       element: <Navigate to={"/Welcome"} />,
     },
     {
@@ -29,11 +29,11 @@ const routerManage = () => {
       element: <ComingSoon />,
     },
     {
-      path: "/comingsoon",
+      path: "/Comingsoon",
       element: <ComingSoon />,
     },
     {
-      path: "/list-project",
+      path: "/List-project",
       element: <ListProject />,
     },
     {
@@ -51,15 +51,15 @@ const routerManage = () => {
       element: <ErrorPage />,
     },
     {
-      path: "/login",
+      path: "/Login",
       element: <Navigate to={"/Home"} />,
     },
     {
-      path: "/signup",
-      element: <Navigate to={"/comingsoon"} />,
+      path: "/Signup",
+      element: <Navigate to={"/Comingsoon"} />,
     },
     {
-      path: "/comingsoon",
+      path: "/Comingsoon",
       element: <ComingSoon />,
     },
     ,
@@ -77,16 +77,21 @@ const routerManage = () => {
   const routerLogin = [
     {
       path: "*",
-      element: <Navigate to={"/login"} />,
+      element: <Navigate to={"/Login"} />,
     },
     {
-      path: "/login",
+      path: "/Login",
       element: <LoginPage />,
     },
     {
-      path: "/signup",
+      path: "/Signup",
       element: <SignUpPage />,
     },
+    {
+      path: "/Home",
+      element: <Home />,
+    },
+    
   ];
 
   return { routerLogin, routerAdmin, routerUser };
