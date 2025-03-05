@@ -87,7 +87,10 @@ const routerManage = () => {
       path: "/signup",
       element: <SignUpPage />,
     },
-    
+    {
+      path: "/Home",
+      element: <Home />,
+    },
     
   ];
 
