@@ -30,54 +30,46 @@
       text-align: center;
     }
   }
-  
 .content {
   position: relative; //để hiển thị tooltip menu
   display: flex;
   flex: 1;
   height: calc(100vh - 55px);
-}
-
-.menu {
-  height: calc(100vh - 55px);
-  background-color: #f4f4f4;
+  .menu {
+    position: fixed;
+    margin-top: 55px;
+    height: calc(100vh - 55px);
+    background-color: #f4f4f4;
+    z-index: 99999;
   
-
-}
-.fixed-menu {
-  position: fixed;
-  top: 0;
-  left: 0;
-  // background: #fff; // Màu nền để không bị trong suốt
-  z-index: 1000;
-  // box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-  .menu-container-open {
-    height: 100vh;}
-    .menu-container-closed {
-      height: 100vh;
-      
+  }
+  
+  .main {
+    margin-top: 55px;
+    flex: 1; /* Chiếm toàn bộ không gian còn lại */
+    display: flex;
+    flex-direction: row;
+    .fakemenu-open {
+      background-color: #ff0000;
+      transition: width 0.3s ease;
+      width: 310px !important;
     }
-}
-
-.main {
-  flex: 1; /* Chiếm toàn bộ không gian còn lại */
-  // overflow: auto; /* Đảm bảo có thể cuộn */
-  // height: 100vh; /* Đặt chiều cao cho phép cuộn */
-}
-
-.fixed-main {
-  position: relative;
   
-}
-.menuopen {
-  padding-left: 310px;
-  transition: padding-left 0.3s ease-in-out;
+    .fakemenu-close {
+      background-color: #ff0000;
+      transition: width 0.3s ease;
+      width: 55px !important;
+    }
+  }
+  
+
 }
 
-.menuclosed {
-  padding-left: 55px;
-  transition: padding-left 0.3s ease-in-out;
-}
+
+
+
+
+
 
 
 &::-webkit-scrollbar {

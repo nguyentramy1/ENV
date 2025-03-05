@@ -84,20 +84,9 @@ const Menu: React.FC = () => {
     // console.log("fixx",isFixed)
   };
 
-  const menuRef = useRef<HTMLDivElement | null>(null);
-  useEffect(() => {
-    const handleScroll = () => {
-      if (menuRef.current) {
-        const { top } = menuRef.current.getBoundingClientRect();
-        setIsFixed(top <= 0); // Khi menu chạm đỉnh viewport thì fixed
 
-      }
-     
-    };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+
   //  dispatch(statusMenuActions.setMenustatus(isOpen));
   useEffect(() => {
     dispatch(statusMenuActions.setMenustatus(isOpen));
@@ -107,8 +96,8 @@ const Menu: React.FC = () => {
   return (
     // <div className={`menu-container-${isOpen ? "open" : "closed"}`}>
     //   <div className={`menu-${isOpen ? "open" : "closed"}`}>
-    <div ref={menuRef} className={`menu-container-${isOpen ? "open" : "closed"} ${isFixed ? "fixed" : ""}`}>
-    <div className={`menu-${isOpen ? "open" : "closed"} ${isFixed ? "fixed-menu" : ""}`}>
+    <div className={`menu-container-${isOpen ? "open" : "closed"} `}>
+    <div className={`menu-${isOpen ? "open" : "closed"}`}>
   
         {filteredMenuItems.map((item, index) => (
           <div key={index} className="menu-item">
@@ -183,7 +172,7 @@ const Menu: React.FC = () => {
           </div>
         ))}
       </div>
-      <div className={`icon-bottom-menu ${isFixed ? "fixed" : ""}`}>
+      <div className={`icon-bottom-menu`}>
         <img src={ToggleMenu} alt="Menu" onClick={toggleMenuBottom} />
       </div>
     </div>

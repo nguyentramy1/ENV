@@ -83,28 +83,28 @@ const MainRouter: React.FC = () => {
   
  
   const [isFixed, setIsFixed] = useState(false);
-  const mainRef = useRef<HTMLDivElement | null>(null);
-  useEffect(() => {
-    const mainElement = mainRef.current;
+  // const mainRef = useRef<HTMLDivElement | null>(null);
+  // useEffect(() => {
+  //   const mainElement = mainRef.current;
     
-    if (!mainElement) return;
+  //   if (!mainElement) return;
   
-    const handleScroll = () => {
-      console.log("Scroll position:", mainElement.scrollTop);
-      console.log(role)
-      if (mainElement.scrollTop > 55) {
-        setIsFixed(true);
-      } else {
-        setIsFixed(false);
-      }
-    };
+  //   const handleScroll = () => {
+  //     console.log("Scroll position:", mainElement.scrollTop);
+  //     console.log(role)
+  //     if (mainElement.scrollTop > 55) {
+  //       setIsFixed(true);
+  //     } else {
+  //       setIsFixed(false);
+  //     }
+  //   };
   
-    mainElement.addEventListener("scroll", handleScroll);
+  //   mainElement.addEventListener("scroll", handleScroll);
     
-    return () => {
-      mainElement.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+  //   return () => {
+  //     mainElement.removeEventListener("scroll", handleScroll);
+  //   };
+  // }, []);
   
   
   
@@ -120,7 +120,7 @@ const MainRouter: React.FC = () => {
   }, [isAuth]);
 
   return (
-    <div className="main-container" ref={mainRef}>
+    <div className="main-container" >
       <div className={`Loading-cover ${loading ? "active" : ""}`}>
         {loading && (
           <div className="modal">
@@ -134,11 +134,12 @@ const MainRouter: React.FC = () => {
           role === "admin" ? <>
             <Header  />
             <div className="content" >
-              <div className={`menu ${isFixed ? "fixed-menu" : ""}`}>
+            <div className={`menu`}>
                 <Menu />
               </div>
 
-              <div className={`main ${isFixed ? "fixed-main" : ""}`}>
+              <div className={`main`}>
+                <div className={`fakemenu-${isMenuOpen ? "open" : "close"}`}>   </div>
                 <Routes>
                   {routerAdmin.map((route, i) => (
                     <Route {...route} key={i} />
@@ -149,10 +150,11 @@ const MainRouter: React.FC = () => {
           </> :  <>
             <Header />
             <div className="content">
-            <div className={`menu ${isFixed ? "fixed-menu" : ""}`}>
+            <div className={`menu`}>
                 <Menu />
               </div>
-              <div className={`main ${isFixed ? (isMenuOpen ? "fixed-main menuopen" : "fixed-main menuclosed") : ""}`}>
+              <div className={`main`}>
+              <div className={`fakemenu-${isMenuOpen ? "open" : "close"}`}>   </div>
                 <Routes>
                   {routerUser.map((route, i) => (
                     <Route {...route} key={i} />
@@ -171,14 +173,18 @@ const MainRouter: React.FC = () => {
               <>
                 <Header />
                 <div className="content">
-                  <div className={`menu ${isMenuOpen ? "menu-open" : ""}`}>
+                  <div className={`menu`}>
                     <Menu />
                   </div>
-                  <Routes>
-                    {routerLogin.map((route, i) => (
-                      <Route {...route} key={i} />
-                    ))}
-                  </Routes>
+                  <div className={`main`}>
+                    <div className={`fakemenu-${isMenuOpen ? "open" : "close"}`}>   </div>
+                    <Routes>
+                      {routerLogin.map((route, i) => (
+                        <Route {...route} key={i} />
+                      ))}
+                    </Routes>
+                  </div>
+                  
                 </div>
               </>
             ) : (

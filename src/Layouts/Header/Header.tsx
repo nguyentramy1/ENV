@@ -39,13 +39,6 @@ const Header = () => {
       setTokenHeader(null);
       sessionStorage.removeItem("token");
       sessionStorage.removeItem("refreshToken");
-      // if (isLogout.code === 200) {
-      //   console.log("Đăng xuất thành công!");
-      //   sessionStorage.removeItem("token");
-      //   sessionStorage.removeItem("refreshToken");
-      // } else {
-      //   console.log("Token không đúng!");
-      // }
     } catch {
       alert("Có lỗi xảy ra!");
     }

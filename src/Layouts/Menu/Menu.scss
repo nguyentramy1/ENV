@@ -9,10 +9,7 @@
   justify-content: space-between;
   position: relative;
 
-  &.fixed {
-    position: fixed;
-    width: 310px;
-  }
+
   .menu-open {
     width: 100%;
     max-height: 840px;
@@ -20,10 +17,7 @@
     overflow-y: auto;
     overflow-x: hidden;
     transition: all 0.3s linear;
-    &.fixed-menu {
-      position: fixed;
-      width: 310px;
-         }
+
     .menu-item {
       transition: all 0.3s linear;
 
@@ -220,10 +214,7 @@
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  &.fixed {
-    position: fixed;
-  
-  }
+
 
   .menu-closed {
     height: 100%;
@@ -373,11 +364,7 @@
     background-color: white;
     border-top: 1px solid #ccc;
     cursor: pointer;
-    &.fixed {
-      position: fixed;
-      bottom: 0;
-      
-    }
+
     img {
       padding: 16px;
       transform: rotateY(180deg);

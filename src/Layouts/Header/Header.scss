@@ -4,7 +4,9 @@
   justify-content: space-between;
   height: 55px;
   padding: 0 20px 0 5px;
-  position: relative;
+  position: fixed;
+  z-index: 999999;
+  width: 100%;
 
   .LogoWeb {
     cursor: pointer;

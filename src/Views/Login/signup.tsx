@@ -28,7 +28,10 @@ const SignupPage: React.FC = () => {
     setUserName(e);
   };
   const OnchangeFullName = (e: string) => {
+    const regex = /^[a-zA-ZÀ-Ỹà-ỹ\s]+$/; // Chỉ cho phép chữ cái và khoảng trắng
+  if (regex.test(e) || e === "") {
     setFullName(e);
+  }
   };
   const OnchangeEmail = (e: string) => {
     setEmail(e);
@@ -58,26 +61,11 @@ const SignupPage: React.FC = () => {
       return;
     }
 
-    
-    // if (username.trim() === "") {
-    //   setError("Yêu cầu nhập đầy đủ tên tài khoản!");
-    //   setShowError(true);
-    //   setTimeout(() => {
-    //     setError("");
-    //     setShowError(false);
-    //   }, 5000);
-    //   return;
-    // }
+  
     try {
           const signup =
             (await apiService.signup(data)) as unknown as apiResponse<nullData>;
-          // if (isLogout.code === 200) {
-          //   console.log("Đăng xuất thành công!");
-          //   sessionStorage.removeItem("token");
-          //   sessionStorage.removeItem("refreshToken");
-          // } else {
-          //   console.log("Token không đúng!");
-          // }
+
           navigate("/login");
         } catch {
           alert("Có lỗi xảy ra!");
