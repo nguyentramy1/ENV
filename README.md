@@ -21,6 +21,9 @@ Phần mềm quản lý dự án môi trường là một hệ thống giúp cá
 - **Front-end**: ReactJS – Xây dựng giao diện người dùng, tối ưu trải nghiệm người dùng.  
 - **Cơ sở dữ liệu**: MS SQL Server .  
 - **Authentication**: JWT – Đảm bảo tính bảo mật và xác thực người dùng.  
-- **Triển khai & Hosting**: Docker, AWS hoặc Firebase – Triển khai và vận hành hệ thống trên môi trường cloud.    
+- **Triển khai & Hosting**: Docker, AWS hoặc Firebase – Triển khai và vận hành hệ thống trên môi trường cloud.
+
+### 4. Quản lí dự án
+**Link Trello quản lí dự án**: [Quản lí dự án](https://trello.com/b/TCcdagUl/web-qli-d%E1%BB%B1-%C3%A1n-m%C3%B4i-tr%C6%B0%E1%BB%9Dng)
 
 ---
