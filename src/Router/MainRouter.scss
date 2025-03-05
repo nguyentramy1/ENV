@@ -1,7 +1,7 @@
 .main-container {
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  height: 100%;
   font-family: Arial, sans-serif;
   overflow-x: hidden;
   overflow-y: auto;
@@ -39,6 +39,7 @@
 }
 
 .menu {
+  height: calc(100vh - 55px);
   background-color: #f4f4f4;
   
 

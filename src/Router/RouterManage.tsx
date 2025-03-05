@@ -87,6 +87,8 @@ const routerManage = () => {
       path: "/signup",
       element: <SignUpPage />,
     },
+    
+    
   ];
 
   return { routerLogin, routerAdmin, routerUser };

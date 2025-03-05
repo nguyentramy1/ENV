@@ -2,7 +2,7 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { AuthInfor, DataLoginType } from "../../AxiosConfig/DataType";
 
 const initialState: AuthInfor = {
-  isAuth: true,
+  isAuth: false,
   info: null,
   role: ""
 };
