@@ -1,70 +1,29 @@
-# Getting Started with Create React App
+# Đề tài "Phần mềm quản lý dự án môi trường"   
+---
+## Repo: Phần Frontend
+### 1. Giới thiệu thành viên
+1. Nguyễn Thị Xuân  
+2. Nguyễn Trà My  
+3. Nguyễn Diệu Linh  
+4. Kiều Xuân Trường  
+5. Trần Việt Tài  
+---
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+### 2. Mô tả tổng quan về dự án  
+Phần mềm quản lý dự án môi trường là một hệ thống giúp các tổ chức, cá nhân theo dõi và quản lý các dự án của họ một cách dễ dàng. Ứng dụng cung cấp các tính năng chính như:  
+- **Giao diện quản lý dự án**: Hiển thị danh sách dự án, chi tiết dự án và cập nhật trạng thái.  
+- **Quản lý tài khoản người dùng**: Đăng nhập, đăng ký, chỉnh sửa thông tin cá nhân.  
+- **Báo cáo & Thống kê**: Trực quan hóa dữ liệu bằng biểu đồ, giúp người dùng theo dõi tiến độ dự án.  
+---
 
-## Available Scripts
+### 3. Công nghệ sử dụng  
+- **Back-end**: .Net Core Web API – Xây dựng API, quản lý dữ liệu và xử lý nghiệp vụ.  
+- **Front-end**: ReactJS – Xây dựng giao diện người dùng, tối ưu trải nghiệm người dùng.  
+- **Cơ sở dữ liệu**: MS SQL Server .  
+- **Authentication**: JWT – Đảm bảo tính bảo mật và xác thực người dùng.  
+- **Triển khai & Hosting**: Docker, AWS hoặc Firebase – Triển khai và vận hành hệ thống trên môi trường cloud.
 
-In the project directory, you can run:
+### 4. Quản lí dự án
+**Link Trello quản lí dự án**: [Quản lí dự án](https://trello.com/b/TCcdagUl/web-qli-d%E1%BB%B1-%C3%A1n-m%C3%B4i-tr%C6%B0%E1%BB%9Dng)
 
-### `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
