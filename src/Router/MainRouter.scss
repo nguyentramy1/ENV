@@ -50,15 +50,20 @@
     display: flex;
     flex-direction: row;
     .fakemenu-open {
-      background-color: #ff0000;
+      background-color: #ffffff;
       transition: width 0.3s ease;
       width: 310px !important;
+      height: 100vh;
     }
   
     .fakemenu-close {
-      background-color: #ff0000;
+      background-color: #ffffff;
       transition: width 0.3s ease;
       width: 55px !important;
+      height: 100vh;
+    }
+    .main-content{
+      flex: 1;
     }
   }
   
