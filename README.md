@@ -1,15 +1,26 @@
-# 🌱 Environment Volunteer Frontend
+# Đề tài "Phần mềm quản lý dự án môi trường"   
+---
+## Repo: Phần Frontend
+### 1. Giới thiệu thành viên
+1. Nguyễn Thị Xuân  
+2. Nguyễn Trà My  
+3. Nguyễn Diệu Linh  
+4. Kiều Xuân Trường  
+5. Trần Việt Tài  
+---
 
-## Giới thiệu
+### 2. Mô tả tổng quan về dự án  
+Phần mềm quản lý dự án môi trường là một hệ thống giúp các tổ chức, cá nhân theo dõi và quản lý các dự án của họ một cách dễ dàng. Ứng dụng cung cấp các tính năng chính như:  
+- **Giao diện quản lý dự án**: Hiển thị danh sách dự án, chi tiết dự án và cập nhật trạng thái.  
+- **Quản lý tài khoản người dùng**: Đăng nhập, đăng ký, chỉnh sửa thông tin cá nhân.  
+- **Báo cáo & Thống kê**: Trực quan hóa dữ liệu bằng biểu đồ, giúp người dùng theo dõi tiến độ dự án.  
+---
 
-Đây là Frontend của dự án Environment Volunteer, một nền tảng hỗ trợ kết nối tình nguyện viên với các hoạt động bảo vệ môi trường.
+### 3. Công nghệ sử dụng  
+- **Back-end**: .Net Core Web API – Xây dựng API, quản lý dữ liệu và xử lý nghiệp vụ.  
+- **Front-end**: ReactJS – Xây dựng giao diện người dùng, tối ưu trải nghiệm người dùng.  
+- **Cơ sở dữ liệu**: MS SQL Server .  
+- **Authentication**: JWT – Đảm bảo tính bảo mật và xác thực người dùng.  
+- **Triển khai & Hosting**: Docker, AWS hoặc Firebase – Triển khai và vận hành hệ thống trên môi trường cloud.    
 
-## Công nghệ sử dụng
-
-React.js + TypeScript
-
-Redux Toolkit (Quản lý trạng thái)
-
-React Router (Điều hướng)
-
-**Đây là link đến backend của dự án:** [Environment-Volunteer-FrontEnd](https://github.com/tentoilatai/Environment-Volunteer-BackEnd.git)
+---
