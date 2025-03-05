@@ -140,11 +140,14 @@ const MainRouter: React.FC = () => {
 
               <div className={`main`}>
                 <div className={`fakemenu-${isMenuOpen ? "open" : "close"}`}>   </div>
-                <Routes>
-                  {routerAdmin.map((route, i) => (
-                    <Route {...route} key={i} />
-                  ))}
-                </Routes>
+                <div className="main-content">
+                   <Routes>
+                    {routerAdmin.map((route, i) => (
+                      <Route {...route} key={i} />
+                    ))}
+                  </Routes>
+                  </div>
+               
               </div>
             </div>
           </> :  <>
@@ -155,11 +158,14 @@ const MainRouter: React.FC = () => {
               </div>
               <div className={`main`}>
               <div className={`fakemenu-${isMenuOpen ? "open" : "close"}`}>   </div>
-                <Routes>
+              <div className="main-content">
+              <Routes>
                   {routerUser.map((route, i) => (
                     <Route {...route} key={i} />
                   ))}
                 </Routes>
+              </div>
+                
               </div>
             </div>
           </>
@@ -178,11 +184,14 @@ const MainRouter: React.FC = () => {
                   </div>
                   <div className={`main`}>
                     <div className={`fakemenu-${isMenuOpen ? "open" : "close"}`}>   </div>
-                    <Routes>
-                      {routerLogin.map((route, i) => (
-                        <Route {...route} key={i} />
-                      ))}
-                    </Routes>
+                    <div className="main-content">
+                      <Routes>
+                        {routerLogin.map((route, i) => (
+                          <Route {...route} key={i} />
+                        ))}
+                      </Routes>
+                    </div>
+                    
                   </div>
                   
                 </div>
