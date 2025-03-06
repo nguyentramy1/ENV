@@ -27,9 +27,9 @@ Phần mềm quản lý dự án môi trường là một hệ thống giúp cá
 ### 5. Cách cài đặt 
 ```bash
 # Clone repository
-git clone https://github.com/tentoilatai/Environment-Volunteer-BackEnd.git
+git clone https://github.com/tentoilatai/Environment-Volunteer-FrontEnd.git
 
-cd Environment-Volunteer-BackEnd
+cd Environment-Volunteer-FrontEnd
 
 # Cài đặt dependencies
 npm install  # hoặc dùng yarn install
@@ -47,9 +47,10 @@ npm start  # hoặc yarn start
 #### Cấu hình
 Kiểm tra và chỉnh sửa file `.env` với các biến môi trường như:
 ```env
-PORT=5000
-DATABASE_URL=mssql://username:password@localhost:1433/environment_volunteer
-JWT_SECRET=secret_key
+VITE_API_URL=backend_api_url
+VITE_FIREBASE_API_KEY=firebase_api_key
 ```
+Ứng dụng sẽ chạy tại http://localhost:3000
+
 📌 Đây là link đến backend của dự án:  
 [Environment-Volunteer-BackEnd](https://github.com/tentoilatai/Environment-Volunteer-BackEnd.git)
