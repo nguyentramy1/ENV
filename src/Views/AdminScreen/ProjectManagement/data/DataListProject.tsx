@@ -3,13 +3,16 @@ import { apiService } from "../../../../AxiosConfig/apiService"; // Nhập dịc
 import { setTokenHeader } from "../../../../AxiosConfig/axiosConfig"; // Nhập hàm để thiết lập token
 import { apiResponse, ProjectList } from "../../../../AxiosConfig/DataType";
 import { data } from "react-router-dom";
+import { useAppSelector } from "../../../../store";
 
 const useProjectData = () => {
   const [ProjectData, setProjectData] = useState<ProjectList>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  
-  const fetchProjectList = async (data: { pageIndex: 1; pageSize: 10 }) => {
+  const currentPageIndex = useAppSelector(
+    (state) => state.searchStore.currentPageIndexST
+  );
+  const fetchProjectList = async (data: { pageIndex: number; pageSize: 10 }) => {
     
     setTokenHeader(sessionStorage.getItem("token")); // Thiết lập token
     try {
@@ -28,14 +31,14 @@ const useProjectData = () => {
   };
 
   useEffect(() => {
-    fetchProjectList({ pageIndex: 1, pageSize: 10 });
+    fetchProjectList({ pageIndex: currentPageIndex?currentPageIndex:1, pageSize: 10 });
   }, []); // Gọi một lần khi component mount
-
+  const refetch = () => fetchProjectList({ pageIndex: currentPageIndex || 1, pageSize: 10 });
   return {
     ProjectData,
     loading,
     error,
-    refetch: fetchProjectList, // Cung cấp hàm refetch
+    refetch, // Cung cấp hàm refetch
   };
 };
 
