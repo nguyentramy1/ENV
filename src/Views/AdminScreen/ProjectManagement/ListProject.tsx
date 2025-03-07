@@ -188,6 +188,7 @@ const pageData = fakeData.slice(
               AmountDataPerPage={7}
               currentPageIndex={currentPageIndex}
               onPageChange={setCurrentPageIndex}
+              refresh={refetch}
             />
         </div>
 

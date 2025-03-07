@@ -134,6 +134,20 @@
             }
           }
           .password {
+            .input-container {
+              padding-left: 10px;
+              border-radius: 20px;
+              width: 463.68px;
+              height: 57.42px;
+              input {
+                height: 40px;
+                font-size: 20px;
+                width: 400px;
+              }
+              img {
+                width: 24px;
+              }
+            }
             p {
               top: 15px;
               position: relative;

@@ -12,6 +12,7 @@ import { useState } from "react";
 import { searchAction } from "../../../Reduxs/FilterTable/SearchSlice";
 import Pagination from "../../../Components/Pagination/Pagination";
 import DropDownField from "../../../Components/FieldDropDown/DropDownField";
+import useProjectData from "./data/DataListProject";
 export interface Project {
   Id: string;
   UserId: string;
@@ -91,6 +92,7 @@ const filterMultiData = fakeData.filter((a) => {
 
   return matchesSearch && matchesCampaign && matchesStart && matchesEnd;
 });
+const {ProjectData,loading, refetch} = useProjectData();
 //pagination
 const [windowDimensions, setWindowDimensions] = useState({
   width: window.innerWidth,
@@ -184,6 +186,7 @@ const pageData = fakeData.slice(
               AmountDataPerPage={AmountDataPerPage}
               currentPageIndex={currentPageIndex}
               onPageChange={setCurrentPageIndex}
+              refresh={refetch}
             />
         </div>
 
