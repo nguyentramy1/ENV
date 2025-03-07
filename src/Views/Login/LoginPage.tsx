@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import "./LoginPage.scss";
 import Logo from "../../Assets/Image/logo.png";
 import Input from "../../Components/Input/Input";
+import InputPassword from "../../Components/Input/Input-password";
 import { useNavigate } from "react-router-dom";
 import Button from "../../Components/Button/Button";
 import NoticeError from "../../Components/Notification/ErrorAlert/NoticeError";
@@ -131,7 +132,7 @@ const LoginPage: React.FC = () => {
               </div>
               <div className="password" style={{ position: "relative" }}>
                 <p>Password</p>
-                <Input
+                <InputPassword
                   onChange={handleOnchangePassword}
                   placeHolder="Password"
                   value={password}
