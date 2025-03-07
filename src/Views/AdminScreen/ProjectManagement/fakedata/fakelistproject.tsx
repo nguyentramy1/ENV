@@ -44,7 +44,8 @@ const fakeData = [
     UserId: "U004",
     Title: "Rửa cống sông Hồng",
     Logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQx1Jd3es7AQv1pbnn4_jhhQaJr-OPdeEqdiw&s",
-    Description: "Yêu cầu độ tuổi từ 18-30, có thể tham gia trực tiếp, yêu cầu từng có kinh nghiệm tham gia các dự án tương tự",
+    Description:
+      "Yêu cầu độ tuổi từ 18-30, có thể tham gia trực tiếp, yêu cầu từng có kinh nghiệm tham gia các dự án tương tự",
     StartDate: "21-2-2025",
     EndDate: "3-3-2025",
     Address: "12 Đường Láng, Hà Nội",
@@ -57,7 +58,8 @@ const fakeData = [
     UserId: "U005",
     Title: "Nhặt rác xunh quanh sông Tô Lịch",
     Logo: "https://images-platform.99static.com//D2CeTd7AtniZOsk7xh-7hUoH5uA=/369x369:1650x1650/fit-in/500x500/99designs-contests-attachments/102/102378/attachment_102378453",
-    Description: "Quyên góp ủng hộ, có chứng nhận tham gia hoạt động, yêu cầu từng có kinh nghiệm tham gia các dự án tương tự",
+    Description:
+      "Quyên góp ủng hộ, có chứng nhận tham gia hoạt động, yêu cầu từng có kinh nghiệm tham gia các dự án tương tự",
     StartDate: "24-2-2025",
     EndDate: "3-3-2025",
     Address: "12 Đường Láng, Hà Nội",

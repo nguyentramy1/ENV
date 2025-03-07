@@ -9,13 +9,12 @@ export interface DataLoginType {
   fullName: string;
   role: string;
 }
-export interface AuthInfor  {
+export interface AuthInfor {
   isAuth: boolean;
   info: DataLoginType | null;
   role: string;
-
 }
-export interface Profile  {
+export interface Profile {
   unique_name: string;
   userId: string;
 }
@@ -34,10 +33,7 @@ export interface Project {
 }
 export type ProjectList = Project[];
 
-
-
 ///////////
-
 
 export type apiResponseListData<T> = {
   success: boolean;

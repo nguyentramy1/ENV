@@ -4,7 +4,7 @@ import { AuthInfor, DataLoginType } from "../../AxiosConfig/DataType";
 const initialState: AuthInfor = {
   isAuth: false,
   info: null,
-  role: ""
+  role: "",
 };
 
 const authSlice = createSlice({
@@ -20,8 +20,6 @@ const authSlice = createSlice({
     setRole: (state, action: PayloadAction<string | "">) => {
       state.role = action.payload;
     },
-
-
   },
 });
 

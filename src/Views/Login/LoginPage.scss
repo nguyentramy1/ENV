@@ -61,7 +61,7 @@
       border-radius: 8px;
       position: relative;
       .logoLogin {
-        text-align: center; 
+        text-align: center;
         img {
           display: block;
           margin: auto;
@@ -70,7 +70,7 @@
           display: block;
           font-weight: bold;
           font-size: 32px;
-          color: #47E5A8;
+          color: #47e5a8;
         }
       }
 
@@ -80,7 +80,7 @@
         }
 
         .input-field {
-          height: 200px;
+          height: 300px;
           display: flex;
           align-items: center;
           flex-direction: column;
@@ -181,7 +181,6 @@
       }
       .btn-container {
         position: relative;
-        top: 100px;
         left: 60px;
         display: flex;
         justify-content: space-between; // Đẩy hai phần tử ra hai bên
@@ -225,7 +224,7 @@
       border-radius: 8px;
       position: relative;
       .logoLogin {
-        text-align: center; 
+        text-align: center;
         img {
           display: block;
           margin: auto;
@@ -234,13 +233,13 @@
           display: block;
           font-weight: bold;
           font-size: 32px;
-          color: #47E5A8;
+          color: #47e5a8;
         }
       }
 
       .input-area {
         position: relative;
-        top:-10px;
+        top: -10px;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -304,9 +303,9 @@
                 opacity: 0;
               }
             }
-          }}
-         
-        
+          }
+        }
+
         .password-container {
           display: flex;
           justify-content: space-between;
@@ -359,11 +358,11 @@
               }
             }
           }
-        }}
+        }
+      }
       .btn-container {
-        
         position: relative;
-        top:30px;
+        top: 30px;
         display: flex;
         justify-content: center; // Đẩy hai phần tử ra hai bên
         gap: 50px;

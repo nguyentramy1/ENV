@@ -6,19 +6,25 @@ export const apiService = {
   login: (data: { username: string; password: string }) => {
     return API.post("/api/AdminAuthen/login", data);
   },
-  refresh: (data: {refreshToken: string }) => {
+  refresh: (data: { refreshToken: string }) => {
     return API.post("/api/AdminAuthen/refresh", data);
   },
   logout: () => {
     return API.post("/api/AdminAuthen/logout");
   },
-  signup:  (data: {  username: string, fullName:string, email:string, password: string, confirmPassword: string }) => {
-    return API.post("/api/AdminAuthen/signUp",data);
+  signup: (data: {
+    username: string;
+    fullName: string;
+    email: string;
+    password: string;
+    confirmPassword: string;
+  }) => {
+    return API.post("/api/AdminAuthen/signUp", data);
   },
   getListProject: (data: { pageIndex: number; pageSize: number }) => {
     return API.post("/api/Project/filter", data);
   },
-  
+
   ///////////////////
 
   auth: () => {
@@ -33,7 +39,7 @@ export const apiService = {
   updatePassword: (data: { oldPassword: string; newPassword: string }) => {
     return API.put("/user/updatePassword", data);
   },
-  
+
   getAllDepartment: () => {
     return API.get("/department/getAllDepartment");
   },
