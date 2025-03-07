@@ -30,11 +30,7 @@ const ConfirmForm: React.FC<Props> = ({
         </div>
         <div className="form-btn">
           <Button label="Cancel" onClick={onClose} className="btn-exit" />
-          <Button
-            label="OK"
-            onClick={() => confirm()}
-            className="btn-delete"
-          />
+          <Button label="OK" onClick={() => confirm()} className="btn-delete" />
         </div>
       </div>
     </div>

@@ -5,7 +5,7 @@ export interface statusMenu {
 }
 
 const initialState: statusMenu = {
-    status: true
+  status: true,
 };
 
 const statusMenuSlice = createSlice({

@@ -29,7 +29,7 @@
     }
 
     .table-header {
-      background-color: #D4FDDA;
+      background-color: #d4fdda;
       th {
         border-bottom: 1px solid #ddd;
         border-left: 1px solid #ddd;
@@ -56,9 +56,7 @@
 
           .edit-button {
             background-color: transparent;
-            transition:
-              background-color 0.3s ease,
-              color 0.3s ease;
+            transition: background-color 0.3s ease, color 0.3s ease;
 
             .label {
               color: #009ae3;
@@ -74,13 +72,62 @@
               color: #ff1919;
               font-size: 14px;
             }
-            .Done-approval {
+            .Completed {
               color: #001f2d;
+              font-size: 14px;
+            }
+            .InProgress {
+              color: #007109;
+              font-size: 14px;
+            }
+            .Rejected {
+              color: #575752;
               font-size: 14px;
             }
           }
           .delete-button:hover {
             background-color: #adadad;
+          }
+
+          .btn-actions {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            .delete :hover {
+              background-color: #adadad;
+            }
+            .edit :hover {
+              background-color: #adadad;
+            }
+
+            .result {
+              background-color: #1cb4a2;
+              .resultcomponent {
+                width: 84px;
+                height: 29px;
+                padding: 5px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 5px;
+                .view-icon {
+                  mask-image: url(../../../Assets/Image/view.svg);
+                  mask-size: cover;
+                  width: 20px;
+                  height: auto;
+                  background: white;
+                  aspect-ratio: 1;
+                }
+                span {
+                  font-size: 14px;
+                }
+              }
+            }
+            .result:hover {
+              background-color: #168c7f;
+            }
           }
         }
       }
@@ -96,6 +143,4 @@
       }
     }
   }
-
- 
 }

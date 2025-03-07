@@ -16,8 +16,6 @@ const profileSlice = createSlice({
     setUnique_name: (state, action: PayloadAction<string>) => {
       state.unique_name = action.payload;
     },
-    
-   
   },
 });
 

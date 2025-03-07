@@ -11,7 +11,7 @@ type Props = {
   AmountDataPerPage: number;
   currentPageIndex?: number;
   onPageChange: (page: number) => void;
-  refresh:()=>Promise<void>;
+  refresh: () => Promise<void>;
 };
 
 const Pagination: React.FC<Props> = ({
@@ -19,7 +19,8 @@ const Pagination: React.FC<Props> = ({
   AmountDataPerPage,
   currentPageIndex = 1,
   onPageChange,
-  refresh}) => {
+  refresh,
+}) => {
   const [page, setPage] = useState(currentPageIndex); //đặt trạng được chọn truyền từ thẻ cha vào component này cho pageIndex()
   const totalPages = Math.ceil(totalData / AmountDataPerPage); //làm tròn lên số trang chứa dữ liệu
   const [canPressEnd, setCanPressEnd] = useState(true);
@@ -30,7 +31,7 @@ const Pagination: React.FC<Props> = ({
     if (pageNumber >= 1 && pageNumber <= totalPages) {
       setPage(pageNumber);
       onPageChange(pageNumber);
-      console.log("số trang", pageNumber)
+      console.log("số trang", pageNumber);
       refresh();
     }
   };

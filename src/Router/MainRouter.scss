@@ -30,67 +30,57 @@
       text-align: center;
     }
   }
-.content {
-  position: relative; //để hiển thị tooltip menu
-  display: flex;
-  flex: 1;
-  height: calc(100vh - 55px);
-  .menu {
-    position: fixed;
-    margin-top: 55px;
-    height: calc(100vh - 55px);
-    background-color: #f4f4f4;
-    z-index: 99999;
-  
-  }
-  
-  .main {
-    margin-top: 55px;
-    flex: 1; /* Chiếm toàn bộ không gian còn lại */
+  .content {
+    position: relative; //để hiển thị tooltip menu
     display: flex;
-    flex-direction: row;
-    .fakemenu-open {
-      background-color: #ffffff;
-      transition: width 0.3s ease;
-      width: 310px !important;
-      height: auto;
+    flex: 1;
+    height: calc(100vh - 55px);
+    .menu {
+      position: fixed;
+      margin-top: 55px;
+      height: calc(100vh - 55px);
+      background-color: #f4f4f4;
+      z-index: 99999;
     }
-  
-    .fakemenu-close {
-      background-color: #ffffff;
-      transition: width 0.3s ease;
-      width: 55px !important;
-      height: auto;
-    }
-    .main-content{
-      flex: 1;
+
+    .main {
+      margin-top: 55px;
+      flex: 1; /* Chiếm toàn bộ không gian còn lại */
+      display: flex;
+      flex-direction: row;
+      .fakemenu-open {
+        background-color: #ffffff;
+        transition: width 0.3s ease;
+        width: 310px !important;
+        height: auto;
+      }
+
+      .fakemenu-close {
+        background-color: #ffffff;
+        transition: width 0.3s ease;
+        width: 55px !important;
+        height: auto;
+      }
+      .main-content {
+        flex: 1;
+      }
     }
   }
-  
 
-}
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
 
+  &::-webkit-scrollbar-track {
+    background: transparent; // Không có màu nền
+  }
 
+  &::-webkit-scrollbar-thumb {
+    background: #585858;
+    border-radius: 8px;
+  }
 
-
-
-
-
-
-&::-webkit-scrollbar {
-  width: 4px;
-}
-
-&::-webkit-scrollbar-track {
-  background: transparent; // Không có màu nền
-}
-
-&::-webkit-scrollbar-thumb {
-  background: #585858;
-  border-radius: 8px;
-}
-
-&::-webkit-scrollbar-thumb:hover {
-  background: #000000;
-}
+  &::-webkit-scrollbar-thumb:hover {
+    background: #000000;
+  }
 }

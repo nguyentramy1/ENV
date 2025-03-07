@@ -5,7 +5,7 @@ interface Option {
   label: string;
   active?: boolean;
 }
- const fakeData = [
+const fakeData = [
   {
     Id: "1",
     UserId: "U1001",
@@ -16,7 +16,7 @@ interface Option {
     StartDate: "2024-01-01",
     EndDate: "2024-06-30",
     Address: "123 Tech Street, New York",
-    Member:8,
+    Member: 8,
     LimitedMember: 10,
     Status: "Pending",
   },
@@ -204,7 +204,6 @@ interface Option {
   },
 ];
 
-
 const tableHeaders = [
   { label: "ID", value: "Id" },
   { label: "User ID", value: "UserId" },
@@ -230,8 +229,7 @@ const fakeCampaigns: Option[] = [
   { value: "camp7", label: "Campaign 7", active: false },
   { value: "camp8", label: "Campaign 8", active: true },
   { value: "camp9", label: "Campaign 9", active: false },
-  { value: "camp10", label: "Campaign 10", active: true }
+  { value: "camp10", label: "Campaign 10", active: true },
 ];
 
-
-export { fakeData, tableHeaders,fakeCampaigns };
+export { fakeData, tableHeaders, fakeCampaigns };

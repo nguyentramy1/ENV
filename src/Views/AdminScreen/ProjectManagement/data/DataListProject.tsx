@@ -10,13 +10,17 @@ const useProjectData = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const currentPageIndex = useAppSelector(
-    (state) => state.searchStore.currentPageIndexST
+    (state) => state.searchStore.currentPageIndexST,
   );
-  const fetchProjectList = async (data: { pageIndex: number; pageSize: 10 }) => {
-    
+  const fetchProjectList = async (data: {
+    pageIndex: number;
+    pageSize: 10;
+  }) => {
     setTokenHeader(sessionStorage.getItem("token")); // Thiết lập token
     try {
-      const response = (await apiService.getListProject(data) ) as unknown as apiResponse<ProjectList>;
+      const response = (await apiService.getListProject(
+        data,
+      )) as unknown as apiResponse<ProjectList>;
 
       if (response?.statusCode && response.data) {
         setProjectData(response.data);
@@ -31,9 +35,13 @@ const useProjectData = () => {
   };
 
   useEffect(() => {
-    fetchProjectList({ pageIndex: currentPageIndex?currentPageIndex:1, pageSize: 10 });
+    fetchProjectList({
+      pageIndex: currentPageIndex ? currentPageIndex : 1,
+      pageSize: 10,
+    });
   }, []); // Gọi một lần khi component mount
-  const refetch = () => fetchProjectList({ pageIndex: currentPageIndex || 1, pageSize: 10 });
+  const refetch = () =>
+    fetchProjectList({ pageIndex: currentPageIndex || 1, pageSize: 10 });
   return {
     ProjectData,
     loading,

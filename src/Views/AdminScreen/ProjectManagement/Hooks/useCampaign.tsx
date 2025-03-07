@@ -17,7 +17,6 @@ const useDepartment = () => {
       setDepartment(result.departmentName);
       setUserDepartmentName(result.departmentName);
       setUserDepartmentId(result.departmentId.toString());
-
     } catch (error) {
       console.log(error);
     }
