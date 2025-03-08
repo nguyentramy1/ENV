@@ -24,6 +24,46 @@ export const apiService = {
   getListProject: (data: { pageIndex: number; pageSize: number }) => {
     return API.post("/api/Project/filter", data);
   },
+  addproject: (data: {
+    title: string;
+    logo: string;
+    description: string;
+    owner: string;
+    campaignTitle: string;
+    duration: string;
+    startDate: string;
+    endDate: string;
+    address: string;
+    limitedMember: number;
+    member: number;
+    status: number;
+    userId: string;
+    campaignId: string;
+  }) => {
+    return API.post("/api/Project/add", data);
+  },
+  editproject: (
+    id: string,
+    data: {
+      title: string;
+      logo: string;
+      description: string;
+      owner: string;
+      campaignTitle: string;
+      duration: string;
+      startDate: string;
+      endDate: string;
+      address: string;
+      limitedMember: number;
+      member: number;
+      status: number;
+    }
+  ) => {
+    return API.put(`/api/Project/edit/${id}`, data);
+  },
+  getProject: (id: string) => {
+    return API.get(`/api/Project/${id}`);
+  },
 
   ///////////////////
 
@@ -88,7 +128,7 @@ export const apiService = {
       name: string | undefined;
       department: { departmentId: number | undefined };
       salaryPeriod: { salaryPeriodId: number | undefined };
-    },
+    }
   ) => {
     return API.put(`/api/salary/${id}`, data);
   },
@@ -108,11 +148,11 @@ export const apiService = {
     id: string,
     data: {
       employeeIds: string[];
-    },
+    }
   ) => {
     return API.put(
       `/department/deleteExistingEmployeeFromDepartment/${id}`,
-      data,
+      data
     );
   },
   getEmployees: () => {
@@ -135,7 +175,7 @@ export const apiService = {
       email?: string;
       department?: { departmentId?: number };
       active: boolean;
-    },
+    }
   ) => {
     return API.put(`/api/employees/updateEmployee/${id}`, data);
   },
@@ -148,11 +188,11 @@ export const apiService = {
   updateWorkDay: (
     employeeId: number,
     salaryId: number,
-    data: { workDay: number },
+    data: { workDay: number }
   ) => {
     return API.put(
       `/api/salary_details/update?employeeId=${employeeId}&salaryId=${salaryId}`,
-      data,
+      data
     );
   },
   ExportDetail: (id: number) => {

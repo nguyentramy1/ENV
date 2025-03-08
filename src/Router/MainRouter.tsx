@@ -47,11 +47,11 @@ const MainRouter: React.FC = () => {
             unique_name: string;
             userId: string;
           }>(token);
-          console.log("đây là mã giải ", decodedToken.unique_name);
 
           setTokenHeader(token ? token : "");
           dispatch(authActions.setRole(response.data.fullName));
           dispatch(profileActions.setUnique_name(response.data.fullName));
+          dispatch(profileActions.setUserId(decodedToken.userId));
 
           sessionStorage.setItem("refreshToken", response.data.refreshToken);
           dispatch(authActions.setAuth(true));
@@ -75,7 +75,7 @@ const MainRouter: React.FC = () => {
   const [isFormVisible, setIsFormVisible] = useState(false);
   const [notice, setNotice] = useState("");
   const role = useAppSelector(
-    (state) => state.authStore.role,
+    (state) => state.authStore.role
   ).toLocaleLowerCase();
 
   const [isFixed, setIsFixed] = useState(false);
@@ -212,7 +212,7 @@ const MainRouter: React.FC = () => {
           onClose={() => setIsFormVisible(false)}
           Notification={notice}
         />,
-        document.body,
+        document.body
       )}
     </div>
   );

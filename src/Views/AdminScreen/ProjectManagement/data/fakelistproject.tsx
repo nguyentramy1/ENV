@@ -220,16 +220,24 @@ const tableHeaders = [
 ];
 
 const fakeCampaigns: Option[] = [
-  { value: "camp1", label: "Campaign 1", active: true },
-  { value: "camp2", label: "Campaign 2", active: false },
-  { value: "camp3", label: "Campaign 3", active: true },
-  { value: "camp4", label: "Campaign 4", active: false },
-  { value: "camp5", label: "Campaign 5", active: true },
-  { value: "camp6", label: "Campaign 6", active: true },
-  { value: "camp7", label: "Campaign 7", active: false },
-  { value: "camp8", label: "Campaign 8", active: true },
-  { value: "camp9", label: "Campaign 9", active: false },
-  { value: "camp10", label: "Campaign 10", active: true },
+  {
+    value: "8b1e28c2-1d85-4200-a8a5-8e56e4fd9386",
+    label: "Campaign 42",
+  },
+  {
+    value: "86084d49-34cd-41fb-a6db-f77db558194f",
+    label: "Campaign 29",
+  },
+  {
+    value: "e10c76f4-fa13-41cc-9932-a6c8e8376cd7",
+    label: "Campaign 6",
+  },
+];
+const fixedStatus: Option[] = [
+  { value: "0", label: "Pending" },
+  { value: "1", label: "InProgress" },
+  { value: "2", label: "Completed" },
+  { value: "3", label: "Rejected" },
 ];
 
-export { fakeData, tableHeaders, fakeCampaigns };
+export { fakeData, tableHeaders, fakeCampaigns, fixedStatus };

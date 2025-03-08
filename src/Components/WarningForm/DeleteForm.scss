@@ -1,4 +1,4 @@
-.Noti {
+.Noti-delete {
   .overlay {
     position: fixed;
     top: 0;
@@ -12,9 +12,7 @@
     z-index: 1000;
     width: 100%;
     visibility: hidden;
-    transition:
-      opacity 0.3s ease,
-      visibility 0.3s ease;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
 
     &.open {
       opacity: 1;
@@ -47,7 +45,6 @@
       h1 {
         font-size: 18px;
         color: #003e5b;
-        border-bottom: 1px solid #ccc;
         padding: 10px 20px;
       }
 
@@ -57,7 +54,6 @@
         max-height: 300px;
         padding-left: 20px;
         padding-bottom: 10px;
-        border-bottom: 1px solid #ccc;
 
         h2 {
           display: flex;

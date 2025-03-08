@@ -2,16 +2,11 @@ import React, { useState, useEffect } from "react";
 import "./TableOthertype.scss";
 import { useAppSelector } from "../../../store";
 import Button from "../../Button/Button";
-import trashicon from "./assets/trash.png";
-import editicon from "./assets/edit.png";
-import view from "../../../Assets/Image/view.png";
-
-import add from "./assets/add.png";
+import trashicon from "./assets/trash.svg";
+import editicon from "./assets/edit-contained.svg";
 import DeleteWarning from "../../WarningForm/deleteWarning";
 import ReactDOM from "react-dom";
-// import EditDay from "../../../Views/Details/Form/EditDay";
-// import AddDay from "../../../Views/Details/Form/AddDay";
-import Resizetable from "./Resizetable"; // Nhập khẩu component ResizableHeader
+import FormUpdate from "../../../Views/AdminScreen/ProjectManagement/Form/FormUpdate";
 
 export interface headerType<T = any> {
   label: React.ReactNode;
@@ -41,21 +36,8 @@ const Table: React.FC<Props> = ({
   editField,
   idSelect,
   idTable,
-  hiddenColumns,
   columnWidth,
 }) => {
-  const [screenSize, setScreenSize] = useState(window.innerWidth);
-  const [columnWidths, setColumnWidths] = useState<number[]>(
-    headers.map(() => columnWidth)
-  ); // Chiều rộng mặc định cho các cột
-  const [isIndeterminate, setIsIndeterminate] = useState<boolean>(false);
-
-  useEffect(() => {
-    const handleResize = () => setScreenSize(window.innerWidth);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
   const currentIndex = useAppSelector(
     (state) => state.searchStore.currentPageIndexST
   );
@@ -65,46 +47,31 @@ const Table: React.FC<Props> = ({
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [isEdit, setIsEdit] = useState<boolean>(false);
   const [isAdd, setIsAdd] = useState<boolean>(false);
-  const [currentDay, setCurrentDay] = useState<number | null>(null);
+  const [IdEdit, setIdEdit] = useState<string>("");
   const [employeeId, setemployeeId] = useState<number | null>(null);
 
   if (!data || data.length === 0) {
     return <div>Không có dữ liệu</div>;
   }
 
-  const handleResize = (delta: number, columnIndex: number) => {
-    setColumnWidths((prevWidths) => {
-      const newWidths = [...prevWidths];
-      newWidths[columnIndex] += delta; // Thay đổi kích thước cột hiện tại
-
-      // Kiểm tra cột bên phải
-      if (columnIndex < newWidths.length - 1) {
-        newWidths[columnIndex + 1] -= delta; // Giảm chiều rộng cột bên phải
-      }
-
-      return newWidths;
-    });
-  };
-
   const handleDeleteClick = (id: number) => {
     setCurrentIdToDelete(id);
+
     setIsOpen(true);
   };
 
-  const handleEditClick = (id: number, employeeId: number) => {
-    setCurrentDay(id);
-    setIsEdit(true);
-    setemployeeId(employeeId);
-  };
-
-  const handleAddClick = (employeeId: number) => {
-    setIsAdd(true);
-    setemployeeId(employeeId);
+  const handleEditClick = (id?: string) => {
+    if (id && id !== "") {
+      console.log("id để update", id);
+      setIdEdit(id);
+      setIsEdit(true);
+    } else {
+      console.error("ID bị thiếu!");
+    }
   };
 
   const handleCloseModal = () => {
     setCurrentIdToDelete(null);
-    setCurrentDay(null);
     setIsOpen(false);
     setIsEdit(false);
     setIsAdd(false);
@@ -202,9 +169,19 @@ const Table: React.FC<Props> = ({
                     <div className="edit">
                       <img
                         src={editicon}
-                        onClick={() => handleDeleteClick(row[idSelect])}
+                        onClick={() => {
+                          if (row[idSelect]) {
+                            handleEditClick(row[idSelect]);
+                          } else {
+                            console.error("ID không hợp lệ!", row);
+                          }
+                        }}
                         alt="change"
-                        style={{ cursor: "pointer" }}
+                        style={{
+                          cursor: "pointer",
+                          width: "24",
+                          height: "24px",
+                        }}
                       />
                     </div>
                     <div className="delete">
@@ -212,7 +189,11 @@ const Table: React.FC<Props> = ({
                         src={trashicon}
                         onClick={() => handleDeleteClick(row[idSelect])}
                         alt="delete"
-                        style={{ cursor: "pointer" }}
+                        style={{
+                          cursor: "pointer",
+                          width: "24",
+                          height: "24px",
+                        }}
                       />
                     </div>
                     <Button
@@ -242,6 +223,14 @@ const Table: React.FC<Props> = ({
           dataType={dataTabletype}
           iditem={currentIdToDelete !== null ? [currentIdToDelete] : []}
           id={idTable ? idTable : undefined}
+        />,
+        document.body
+      )}
+      {ReactDOM.createPortal(
+        <FormUpdate
+          isOpen={isEdit}
+          onClose={handleCloseModal}
+          idProject={IdEdit}
         />,
         document.body
       )}

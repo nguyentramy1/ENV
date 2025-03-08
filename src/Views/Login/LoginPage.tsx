@@ -62,13 +62,14 @@ const LoginPage: React.FC = () => {
       const info = response.data;
       const token = response.data.accessToken;
       const decodedToken = jwtDecode<{ unique_name: string; userId: string }>(
-        token,
+        token
       );
-      console.log("đây là mã giải ", decodedToken.unique_name);
+      console.log("mã giải ", decodedToken.userId);
 
       setTokenHeader(token ? token : "");
       dispatch(authActions.setRole(response.data.role));
-      dispatch(profileActions.setUnique_name(response.data.fullName));
+      dispatch(profileActions.setUnique_name(decodedToken.unique_name));
+      dispatch(profileActions.setUserId(decodedToken.userId));
 
       sessionStorage.setItem("refreshToken", response.data.refreshToken);
       dispatch(authActions.setAuth(true));
@@ -108,7 +109,6 @@ const LoginPage: React.FC = () => {
           showError={showError}
         />
       </div>
-      {/* <div className="form-background"></div> */}
       <div className="form-login">
         <div className="modal-login">
           <div className="logoLogin">
