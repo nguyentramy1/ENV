@@ -2,6 +2,7 @@
   display: flex;
   flex-direction: column;
   padding: 0 20px;
+
   height: 100%;
   .notice-error {
     position: absolute;
@@ -28,43 +29,88 @@
       z-index: 1000;
     }
   }
+  .content {
+    font-size: 20px;
+    font-weight: bold;
+    color: #000000;
+    margin: 5px;
+  }
   .filter-container {
     display: flex;
     justify-content: space-between;
-    margin-top: 10px;
-    width: 100%;
+    flex-direction: column;
+    width: 93.7vw;
+    gap: 10px;
+    .enter-input {
+      width: 355px;
+    }
     .input-search {
       display: flex;
       flex-direction: row;
-      gap: 10px;
       margin-bottom: 10px;
-
-      .dropdown-area {
-        width: 298px;
-        .input-dropdown {
+      width: 100%;
+      justify-content: space-between;
+      align-items: flex-end;
+      .dropdown-container {
+        display: flex;
+        flex-direction: row;
+        gap: 15px;
+        .dropdown-area {
           width: 298px;
-          .input-show {
-            &:hover {
-              background-color: white;
-              border-color: #009ae3;
+          .input-dropdown {
+            width: 298px;
+            .input-show {
+              &:hover {
+                background-color: white;
+                border-color: #009ae3;
+              }
+            }
+
+            .input-show-close {
+              border-color: #d6d6d6;
+            }
+
+            .dropdown-list {
+              max-height: fit-content;
             }
           }
 
-          .input-show-close {
-            border-color: #d6d6d6;
+          .dropdown-field {
+            width: 50%;
+            padding: 10px;
           }
-
-          .dropdown-list {
-            max-height: fit-content;
+          &.hidden {
+            display: none;
           }
         }
+      }
 
-        .dropdown-field {
-          width: 50%;
-          padding: 10px;
-        }
-        &.hidden {
-          display: none;
+      .btn-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+
+        gap: 10px;
+        .btn {
+          background-color: #1cb4a2;
+          width: 32px;
+          height: 32px;
+          .icon-add {
+            mask-image: url(../../../Assets/Image/add.svg);
+            mask-size: cover;
+            width: 18px;
+            height: auto;
+            background: #ffffff;
+            aspect-ratio: 1;
+          }
+          .icon-export {
+            mask-image: url(../../../Assets/Image/download.svg);
+            mask-size: cover;
+            width: 18px;
+            height: auto;
+            background: #ffffff;
+            aspect-ratio: 1;
+          }
         }
       }
     }
@@ -114,9 +160,8 @@
     flex-direction: column;
     justify-content: space-between;
 
+    width: 104vw;
     .table-father {
-      width: 103vw;
-
       max-width: 90%;
       overflow-x: auto; /* Thêm thanh cuộn ngang nếu bảng bị tràn */
     }

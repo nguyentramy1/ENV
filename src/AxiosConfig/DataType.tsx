@@ -15,7 +15,7 @@ export interface AuthInfor {
   role: string;
 }
 export interface Profile {
-  unique_name: string;
+  fullname: string;
   userId: string;
 }
 export interface Project {
@@ -24,14 +24,25 @@ export interface Project {
   logo: string;
   description: string;
   owner: string;
+  campaignTitle: string;
   duration: string;
   startDate: string;
   endDate: string;
   address: string;
   limitedMember: number;
-  status: boolean;
+  member: number;
+  status: number;
 }
+
 export type ProjectList = Project[];
+export type ResponeProjectList<T> = {
+  items: T;
+  pageNumber: number;
+  totalPages: number;
+  totalCount: number;
+  hasPreviousPage: false;
+  hasNextPage: true;
+};
 
 ///////////
 
