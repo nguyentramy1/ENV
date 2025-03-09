@@ -60,7 +60,7 @@ export const useMenuItems = (): MenuItem[] => [
   {
     title: "User Management",
     icon: <img src={User} alt="User" />,
-    subItems: [{ title: "List Account", path: "/list-project" }],
+    subItems: [{ title: "List Account", path: "/list-account" }],
     role: "Admin",
     arrow: true,
   },
@@ -93,7 +93,7 @@ export const useMenuItems = (): MenuItem[] => [
 // Hàm lọc Options theo role
 export const filterMenuItemsByRole = (
   menuItems: MenuItem[],
-  userRole: string,
+  userRole: string
 ): MenuItem[] => {
   // Nếu userRole không phải 'admin' hoặc 'user', gán mặc định là 'user'
   const normalizedRole = ["admin", "user"].includes(userRole.toLowerCase())
@@ -107,7 +107,7 @@ export const filterMenuItemsByRole = (
         ? item.subItems.filter(
             (subItem) =>
               !subItem.role ||
-              subItem.role.toLowerCase() === userRole.toLowerCase(),
+              subItem.role.toLowerCase() === userRole.toLowerCase()
           ) // Lọc subItems
         : undefined,
     }));

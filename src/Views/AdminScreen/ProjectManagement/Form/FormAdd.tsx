@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Button from "../../../../Components/Button/Button";
 import { apiResponse, nullData } from "../../../../AxiosConfig/DataType";
 import { apiService } from "../../../../AxiosConfig/apiService";
@@ -7,11 +7,10 @@ import { useDispatch } from "react-redux";
 import { noticeActions } from "../../../../Reduxs/Notification/Notification";
 import "./Form.scss";
 import Input from "../../../../Components/Input/Input";
-import InputDate from "../../../../Components/Input/Input-date";
 import DropDownField, {
   optionType,
 } from "../../../../Components/FieldDropDown/DropDownField";
-import { fixedStatus, fakeCampaigns } from "../data/fakelistproject";
+import { fixedStatusAdmin, fakeCampaigns } from "../data/fakelistproject";
 import { useAppSelector } from "../../../../store";
 type Props = {
   onClose: () => void;
@@ -80,10 +79,16 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
     Addproject();
   };
   const ClosedModal = () => {
-    // console.log("userid", IDUser);
+    console.log("role trong add", role);
+    setSelectedStatus(null);
+    setSelectedCampaign(null);
     setTitle("");
     setStartDate(null);
     setEndDate(null);
+    setLimittedMember(null);
+    setDescription("");
+    setDuration("");
+    setAddress("");
     onClose();
   };
   const data = {
@@ -133,6 +138,9 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
       ClosedModal();
     }
   };
+  const role = useAppSelector((state) => state.authStore.role)
+    .toLocaleLowerCase()
+    .trim();
 
   return (
     <div className="Noti">
@@ -209,10 +217,13 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
                       Status<span style={{ color: "red" }}>*</span>
                     </h2>
                     <DropDownField
-                      options={fixedStatus}
+                      options={fixedStatusAdmin}
                       onChange={setSelectedStatus}
-                      selected={SelectedStatus?.label}
+                      selected={
+                        role !== "admin" ? "Pending" : SelectedStatus?.label
+                      }
                       placeHolder={"Status"}
+                      disable={role != "admin"}
                     />
                   </div>
                   <div className="item-input">
