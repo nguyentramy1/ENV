@@ -39,7 +39,7 @@ const MainRouter: React.FC = () => {
         if (response.statusCode === "Success") {
           dispatch(authActions.setAuth(true));
           dispatch(authActions.setInfo(response.data));
-          console.log("data sau refresh ", response.data);
+          // console.log("data sau refresh ", response.data);
 
           const info = response.data;
           const token = response.data.accessToken;

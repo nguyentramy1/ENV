@@ -32,6 +32,8 @@ export interface Project {
   limitedMember: number;
   member: number;
   status: number;
+  userId: string;
+  campaignId: string;
 }
 
 export type ProjectList = Project[];

@@ -10,8 +10,6 @@ const useOneProjectData = (id: string) => {
   const fetchDetailsProject = async () => {
     setTokenHeader(sessionStorage.getItem("token")); // Thiết lập token
     try {
-      console.log("này là trong chỗ lấy dữ liệu", id, typeof id);
-
       const response = (await apiService.getProject(
         id
       )) as unknown as apiResponse<Project>; // Gọi API để lấy chi tiết lương
@@ -28,10 +26,10 @@ const useOneProjectData = (id: string) => {
   };
   useEffect(() => {
     if (id) {
-      console.log("📌 ok");
+      //   console.log("📌 ok");
       fetchDetailsProject(); // Gọi hàm lấy chi tiết khi id thay đổi
     } else {
-      console.log("📌 bỏ qua id vì rỗbg");
+      //   console.log("📌 bỏ qua id vì rỗbg");
     }
   }, []);
 

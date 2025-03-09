@@ -35,8 +35,6 @@ const Table: React.FC<Props> = ({
   dataTabletype,
   editField,
   idSelect,
-  idTable,
-  columnWidth,
 }) => {
   const currentIndex = useAppSelector(
     (state) => state.searchStore.currentPageIndexST
@@ -46,9 +44,7 @@ const Table: React.FC<Props> = ({
   );
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [isEdit, setIsEdit] = useState<boolean>(false);
-  const [isAdd, setIsAdd] = useState<boolean>(false);
   const [IdEdit, setIdEdit] = useState<string>("");
-  const [employeeId, setemployeeId] = useState<number | null>(null);
 
   if (!data || data.length === 0) {
     return <div>Không có dữ liệu</div>;
@@ -56,13 +52,13 @@ const Table: React.FC<Props> = ({
 
   const handleDeleteClick = (id: number) => {
     setCurrentIdToDelete(id);
-
+    console.log("id pj", id);
     setIsOpen(true);
   };
 
   const handleEditClick = (id?: string) => {
     if (id && id !== "") {
-      console.log("id để update", id);
+      // console.log("id để update", id);
       setIdEdit(id);
       setIsEdit(true);
     } else {
@@ -74,7 +70,6 @@ const Table: React.FC<Props> = ({
     setCurrentIdToDelete(null);
     setIsOpen(false);
     setIsEdit(false);
-    setIsAdd(false);
   };
 
   return (
@@ -221,8 +216,7 @@ const Table: React.FC<Props> = ({
           isOpen={isOpen}
           onClose={handleCloseModal}
           dataType={dataTabletype}
-          iditem={currentIdToDelete !== null ? [currentIdToDelete] : []}
-          id={idTable ? idTable : undefined}
+          idProject={currentIdToDelete?.toString() ?? ""}
         />,
         document.body
       )}

@@ -233,11 +233,17 @@ const fakeCampaigns: Option[] = [
     label: "Campaign 6",
   },
 ];
-const fixedStatus: Option[] = [
+const fixedStatusAdmin: Option[] = [
   { value: "0", label: "Pending" },
   { value: "1", label: "InProgress" },
   { value: "2", label: "Completed" },
   { value: "3", label: "Rejected" },
 ];
+const fixedStatus: Option[] = [
+  // { value: "0", label: "Pending" },
+  { value: "1", label: "InProgress" },
+  { value: "2", label: "Completed" },
+  // { value: "3", label: "Rejected" },
+];
 
-export { fakeData, tableHeaders, fakeCampaigns, fixedStatus };
+export { fakeData, tableHeaders, fakeCampaigns, fixedStatus, fixedStatusAdmin };

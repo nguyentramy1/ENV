@@ -201,6 +201,7 @@ const ListProject = () => {
           idSelect="id"
           columnWidth={50}
           editField="status"
+          dataTabletype="this project"
         />
 
         <Pagination

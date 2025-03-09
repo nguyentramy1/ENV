@@ -32,7 +32,11 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
   const [endDate, setEndDate] = useState<string | null>(null);
   const [SelectedStatus, setSelectedStatus] = useState<optionType | null>(null);
   const [description, setTexDescription] = useState("");
-
+  const [IdUser, setIdUser] = useState("");
+  const [FullName, setFullName] = useState("");
+  const statusValue = SelectedStatus?.value
+    ? Number(SelectedStatus.value)
+    : null;
   const setTitle = (e: string) => {
     setTexTitle(e);
   };
@@ -82,22 +86,31 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
     }
     return date.toISOString().split("T")[0]; // Cắt phần thời gian, chỉ lấy "yyyy-MM-dd"
   };
-  const fullname = useAppSelector((state) => state.ProfileStore.fullname);
+  // const fullname = useAppSelector((state) => state.ProfileStore.fullname);
+  // const IDUser = useAppSelector((state) => state.ProfileStore.userId);
+  const [initialData, setInitialData] = useState({} as typeof data);
 
   const handleOnchange = () => {
-    console.log("ProjectData?.startDate", ProjectData?.startDate);
+    console.log("Data to updtae", data);
+    console.log("data ban đầu", initialData);
   };
   const ClosedModal = () => {
+    setSelectedStatus(null);
+    setSelectedCampaign(null);
     setTitle("");
     setStartDate(null);
     setEndDate(null);
+    setLimittedMember(null);
+    setDescription("");
+    setDuration("");
+    setAddress("");
     onClose();
   };
   const data = {
     title: Title,
     logo: Title,
     description: description,
-    owner: fullname,
+    owner: FullName,
     campaignTitle: SelectedCampaign?.label || "",
     duration: duration,
     startDate: startDate || "",
@@ -105,7 +118,41 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
     address: address,
     limitedMember: limitedMember || 0,
     member: 1,
-    status: 0,
+    status: statusValue ?? ProjectData?.status ?? 0,
+    userId: IdUser,
+    campaignId: SelectedCampaign?.value.toString() || "",
+  };
+  const dispatch = useDispatch(); // Sử dụng useDispatch để gọi action
+  const Editproject = async () => {
+    setTokenHeader(sessionStorage.getItem("token"));
+
+    try {
+      console.log("Editrojectdta ", data);
+      const response = (await apiService.editproject(
+        idProject,
+        data
+      )) as unknown as apiResponse<nullData>;
+      if (!response) {
+        throw new Error("Network response was not ok");
+      }
+
+      // Gọi action để hiển thị thông báo
+      dispatch(
+        noticeActions.setNotificationSuccess("Edit project successfully")
+      );
+      dispatch(noticeActions.setIsShowNoticeSuccess(true));
+    } catch (error) {
+      console.error("Erorr message:", error);
+      let message = "Something went wrong!";
+      if (error && typeof error === "object" && "message" in error) {
+        message = (error as Error).message;
+      }
+      dispatch(noticeActions.setNotification(message));
+      dispatch(noticeActions.setIsShowNotice(true));
+    } finally {
+      refetch();
+      ClosedModal();
+    }
   };
   useEffect(() => {
     if (isOpen) {
@@ -117,6 +164,74 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
     1: "InProgress",
     2: "Completed",
     3: "Rejected",
+  };
+  useEffect(() => {
+    if (ProjectData) {
+      //set dữ liệu đầu vào
+      setTexTitle(ProjectData.title);
+      setAddress(ProjectData.address);
+      setDuration(ProjectData.duration);
+      const foundCampaign = fakeCampaigns.find(
+        (c) =>
+          c.label.toLocaleLowerCase().trim() ===
+          ProjectData.campaignTitle?.toLocaleLowerCase().trim()
+      );
+
+      setSelectedCampaign(foundCampaign || null); // Nếu không tìm thấy, gán `null`
+
+      // Cập nhật SelectedStatus dựa vào ProjectData.status
+      const foundStatus = fixedStatus.find(
+        (s) => s.label === statusLabels[ProjectData?.status ?? 0]
+      );
+      setSelectedStatus(foundStatus || null);
+
+      // Cập nhật limitedMember (tránh lỗi undefined hoặc null)
+      setLimittedMember(ProjectData.limitedMember ?? "");
+      setStartDate(
+        ProjectData.startDate ? formatDate(ProjectData.startDate) : ""
+      );
+      setEndDate(ProjectData.endDate ? formatDate(ProjectData.endDate) : "");
+      setDescription(ProjectData.description);
+      setIdUser(ProjectData.userId);
+      setFullName(ProjectData.owner);
+      //set vào biến
+      const formattedData = {
+        title: ProjectData.title || "",
+        logo: ProjectData.title || "",
+        description: ProjectData.description || "",
+        owner: ProjectData.owner,
+        campaignTitle: ProjectData.campaignTitle || "",
+        duration: ProjectData.duration || "",
+        startDate: startDate ?? "", // Chắc chắn giá trị luôn là string
+        endDate: endDate ?? "", // Chắc chắn giá trị luôn là string
+        address: ProjectData.address || "",
+        limitedMember: ProjectData.limitedMember || 0,
+        member: 1,
+        status: ProjectData.status || 0,
+        userId: ProjectData.userId,
+        campaignId: ProjectData.campaignId,
+      };
+
+      setInitialData(formattedData);
+    }
+  }, [ProjectData]); // Chạy lại khi ProjectData thay đổi
+  const hasChanges = () => {
+    // console.log("data", data);
+    // console.log("data ban đầu", initialData);
+    return (
+      Title !== initialData.title ||
+      description !== initialData.description ||
+      SelectedCampaign?.label !== initialData.campaignTitle ||
+      duration !== initialData.duration ||
+      startDate !== initialData.startDate ||
+      endDate !== initialData.endDate ||
+      address !== initialData.address ||
+      limitedMember !== initialData.limitedMember ||
+      SelectedStatus?.label !==
+        (initialData.status !== undefined
+          ? statusLabels[initialData.status]
+          : "")
+    );
   };
 
   return (
@@ -136,10 +251,10 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                 ID: <span>{idProject}</span>
               </div>
               <div className="item">
-                User ID: <span>-</span>
+                User ID: <span>{ProjectData?.userId}</span>
               </div>
               <div className="item">
-                Member: <span>-</span>
+                Member: <span>{ProjectData?.member}</span>
               </div>
             </div>
             <div className="form-input">
@@ -152,7 +267,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                     <Input
                       onChange={setTexTitle}
                       placeHolder=""
-                      value={Title === "" ? ProjectData?.title : Title}
+                      value={Title}
                     />
                   </div>
                   <div className="item-input">
@@ -162,7 +277,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                     <Input
                       onChange={setAddress}
                       placeHolder=""
-                      value={address === "" ? ProjectData?.address : address}
+                      value={address}
                     />
                   </div>
                   <div className="item-input">
@@ -172,7 +287,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                     <Input
                       onChange={setDuration}
                       placeHolder=""
-                      value={duration === "" ? ProjectData?.duration : duration}
+                      value={duration}
                     />
                   </div>
                   <div className="item-input">
@@ -182,16 +297,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                     <DropDownField
                       options={fakeCampaigns}
                       onChange={setSelectedCampaign}
-                      selected={
-                        SelectedCampaign?.label ??
-                        fakeCampaigns.find(
-                          (c) =>
-                            c.label.toLocaleLowerCase().trim() ===
-                            ProjectData?.campaignTitle
-                              .toLocaleLowerCase()
-                              .trim()
-                        )?.label
-                      }
+                      selected={SelectedCampaign?.label}
                       placeHolder="Choose campaign"
                     />
                   </div>
@@ -205,11 +311,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                     <DropDownField
                       options={fixedStatus}
                       onChange={setSelectedStatus}
-                      selected={
-                        SelectedStatus?.label && SelectedStatus?.label !== ""
-                          ? SelectedStatus?.label
-                          : statusLabels[ProjectData?.status ?? 0] // Mặc định Pending nếu không có giá trị
-                      }
+                      selected={SelectedStatus?.label}
                       placeHolder={"Status"}
                     />
                   </div>
@@ -221,9 +323,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       onChange={setLimitted}
                       placeHolder=""
                       value={
-                        limitedMember !== undefined && limitedMember !== null
-                          ? limitedMember.toString()
-                          : ProjectData?.limitedMember.toString()
+                        limitedMember !== null ? limitedMember.toString() : ""
                       }
                     />
                   </div>
@@ -234,12 +334,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                     <Input
                       onChange={setStartdate}
                       placeHolder=""
-                      value={
-                        startDate ??
-                        (ProjectData?.startDate
-                          ? formatDate(ProjectData?.startDate)?.toString()
-                          : "")
-                      }
+                      value={startDate ? startDate : ""}
                       type="date"
                     />
                   </div>
@@ -250,12 +345,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                     <Input
                       onChange={setEnddate}
                       placeHolder=""
-                      value={
-                        endDate ??
-                        (ProjectData?.endDate
-                          ? formatDate(ProjectData?.endDate)?.toString()
-                          : "")
-                      }
+                      value={endDate ? endDate : ""}
                       type="date"
                     />
                   </div>
@@ -269,11 +359,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                     as="textarea"
                     onChange={setDescription}
                     placeHolder=""
-                    value={
-                      description === ""
-                        ? ProjectData?.description
-                        : description
-                    }
+                    value={description}
                   />
                 </div>
               </div>
@@ -286,6 +372,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
               label="Save"
               onClick={handleOnchange}
               className="btn-delete"
+              dis={!hasChanges()}
             />
           </div>
         </div>
