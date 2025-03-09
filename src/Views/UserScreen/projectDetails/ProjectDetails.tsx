@@ -29,7 +29,7 @@ const ProjectDetails = () => {
                 {/* Thông tin dự án */}
                 <div className="details">
                     <h3 className="project-name">{project.Title}</h3>
-                    <p><strong>Owner:{project.UserId}</strong></p>
+                    <p><strong>Owner: {project.UserId}</strong></p>
                     <div className="row">
                         <div className="column"><strong>Duration:</strong></div>
                         <div className="column"><strong>Address: {project.Address}</strong></div>
