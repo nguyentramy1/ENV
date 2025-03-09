@@ -9,14 +9,13 @@ export interface DataLoginType {
   fullName: string;
   role: string;
 }
-export interface AuthInfor  {
+export interface AuthInfor {
   isAuth: boolean;
   info: DataLoginType | null;
   role: string;
-
 }
-export interface Profile  {
-  unique_name: string;
+export interface Profile {
+  fullname: string;
   userId: string;
 }
 export interface Project {
@@ -25,19 +24,29 @@ export interface Project {
   logo: string;
   description: string;
   owner: string;
+  campaignTitle: string;
   duration: string;
   startDate: string;
   endDate: string;
   address: string;
   limitedMember: number;
-  status: boolean;
+  member: number;
+  status: number;
+  userId: string;
+  campaignId: string;
 }
+
 export type ProjectList = Project[];
-
-
+export type ResponeProjectList<T> = {
+  items: T;
+  pageNumber: number;
+  totalPages: number;
+  totalCount: number;
+  hasPreviousPage: false;
+  hasNextPage: true;
+};
 
 ///////////
-
 
 export type apiResponseListData<T> = {
   success: boolean;

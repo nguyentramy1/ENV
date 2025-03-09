@@ -1,9 +1,11 @@
 import ErrorNotFound from "../../Assets/Image/404.png";
 import "./ListProject.scss";
 import Table from "../../../Components/Table/OtherType/TableCheckbox-delete";
-import { fakeData, tableHeaders , fakeCampaigns} from "./data/fakelistproject";
+import { fakeData, tableHeaders, fakeCampaigns } from "./data/fakelistproject";
 import { useAppDispatch, useAppSelector } from "../../../store";
-import MultiDropDown, { optionType } from "../../../Components/FieldDropDown/Dropdown/Dropdown-multi";
+import MultiDropDown, {
+  optionType,
+} from "../../../Components/FieldDropDown/Dropdown/Dropdown-multi";
 import Input from "../../../Components/Input/Input";
 import NoticeError from "../../../Components/Notification/ErrorAlert/NoticeError";
 import NoticeSuccess from "../../../Components/Notification/SuccessAlert/NoticeSuccess";
@@ -12,6 +14,7 @@ import { useState } from "react";
 import { searchAction } from "../../../Reduxs/FilterTable/SearchSlice";
 import Pagination from "../../../Components/Pagination/Pagination";
 import DropDownField from "../../../Components/FieldDropDown/DropDownField";
+import useProjectData from "./data/DataListProject";
 export interface Project {
   Id: string;
   UserId: string;
@@ -24,39 +27,41 @@ export interface Project {
 }
 
 const ListMember = () => {
-const dispatch = useAppDispatch();
-const error = useAppSelector((state) => state.noticeStore.notifiaction);
-const success = useAppSelector(
-  (state) => state.noticeStore.notifiactionSuccess
-);
+  const dispatch = useAppDispatch();
+  const error = useAppSelector((state) => state.noticeStore.notifiaction);
+  const success = useAppSelector(
+    (state) => state.noticeStore.notifiactionSuccess,
+  );
 
-const isShowNoticeError = useAppSelector(
-  (state) => state.noticeStore.isShowNotice
-);
-const isShowNoticeSuccess = useAppSelector(
-  (state) => state.noticeStore.isShowNoticeSuccess
-);
-const handleCloseNotice = () => {
-  dispatch(noticeActions.setIsShowNotice(false));
-  dispatch(noticeActions.setIsShowNoticeSuccess(false));
-};
+  const isShowNoticeError = useAppSelector(
+    (state) => state.noticeStore.isShowNotice,
+  );
+  const isShowNoticeSuccess = useAppSelector(
+    (state) => state.noticeStore.isShowNoticeSuccess,
+  );
+  const handleCloseNotice = () => {
+    dispatch(noticeActions.setIsShowNotice(false));
+    dispatch(noticeActions.setIsShowNoticeSuccess(false));
+  };
 
-/// filter
-const [search, setTextSearch] = useState("");
-const CampaignOptions = fakeCampaigns;
+  /// filter
+  const [search, setTextSearch] = useState("");
+  const CampaignOptions = fakeCampaigns;
 
-const setSearch = (e: string) => {
-  setTextSearch(e);
-  dispatch(searchAction.setCurrentPageIndexST(1));
-};
+  const setSearch = (e: string) => {
+    setTextSearch(e);
+    dispatch(searchAction.setCurrentPageIndexST(1));
+  };
   const dropData = useAppSelector((state) => state.searchStore.dropString);
 
-  // Trạng thái để lưu trữ các tùy chọn đã chọn 
-  const [SelectedCampain, setSelectedCampain] = useState<string[]>(
-    []
+  // Trạng thái để lưu trữ các tùy chọn đã chọn
+  const [SelectedCampain, setSelectedCampain] = useState<string[]>([]);
+  const [SelectedStartDate, setSelectedStartDate] = useState<optionType | null>(
+    null,
   );
-  const [SelectedStartDate, setSelectedStartDate] = useState<optionType | null>(null);
-  const [SelectedEndDate, setSelectedEndDate] =useState<optionType | null>(null);
+  const [SelectedEndDate, setSelectedEndDate] = useState<optionType | null>(
+    null,
+  );
 
   const setMultiCampaignDrop = (selectedOptions: optionType[]) => {
     const selectedValues = selectedOptions.map((option) => option.label);
@@ -65,51 +70,50 @@ const setSearch = (e: string) => {
     dispatch(searchAction.setCurrentPageIndexST(1)); // Đặt lại trang
   };
 
+  const filterMultiData = fakeData.filter((a) => {
+    // Kiểm tra a.address có tồn tại
+    const matchesSearch =
+      a.Address && a.Status.toLowerCase().includes(search.trim().toLowerCase());
 
+    // Kiểm tra a.campaign có tồn tại
+    const matchesCampaign =
+      SelectedCampain.length === 0 ||
+      (a.CampaignID &&
+        SelectedCampain.includes(a.CampaignID.toString().toLowerCase()));
 
-const filterMultiData = fakeData.filter((a) => {
-  // Kiểm tra a.address có tồn tại
-  const matchesSearch =
-    a.Address && a.Status.toLowerCase().includes(search.trim().toLowerCase());
+    // Kiểm tra a.Start có tồn tại
+    const matchesStart =
+      a.StartDate &&
+      SelectedStartDate?.label.includes(a.StartDate.toString().toLowerCase());
 
-  // Kiểm tra a.campaign có tồn tại
-  const matchesCampaign =
-    SelectedCampain.length === 0 ||
-    (a.CampaignID &&
-      SelectedCampain.includes(a.CampaignID.toString().toLowerCase()));
+    // Kiểm tra a.End có tồn tại
+    const matchesEnd =
+      a.StartDate &&
+      SelectedStartDate?.label.includes(a.StartDate.toString().toLowerCase());
 
-  // Kiểm tra a.Start có tồn tại
-  const matchesStart =
-  (a.StartDate &&
-    SelectedStartDate?.label.includes(a.StartDate.toString().toLowerCase()));
-
-  
-  // Kiểm tra a.End có tồn tại
-  const matchesEnd =
-  (a.StartDate &&
-    SelectedStartDate?.label.includes(a.StartDate.toString().toLowerCase()));
-
-  return matchesSearch && matchesCampaign && matchesStart && matchesEnd;
-});
-//pagination
-const [windowDimensions, setWindowDimensions] = useState({
-  width: window.innerWidth,
-  height: window.innerHeight,
-});
-const AmountDataPerPage = Math.floor((windowDimensions.height - 240) / 55);
-const currentPageIndex = useAppSelector(
-  (state) => state.searchStore.currentPageIndexST
-);
-const setCurrentPageIndex = (e: number) => {
-  dispatch(searchAction.setCurrentPageIndexST(e));
-};
-const pageData = fakeData.slice(
-  (currentPageIndex ? currentPageIndex - 1 : 0) * AmountDataPerPage,
-  currentPageIndex ? currentPageIndex * AmountDataPerPage : AmountDataPerPage
-);
+    return matchesSearch && matchesCampaign && matchesStart && matchesEnd;
+  });
+  const { ProjectData, loading, refetch } = useProjectData();
+  //pagination
+  const [windowDimensions, setWindowDimensions] = useState({
+    width: window.innerWidth,
+    height: window.innerHeight,
+  });
+  const AmountDataPerPage = Math.floor((windowDimensions.height - 240) / 55);
+  const currentPageIndex = useAppSelector(
+    (state) => state.searchStore.currentPageIndexST,
+  );
+  const setCurrentPageIndex = (e: number) => {
+    dispatch(searchAction.setCurrentPageIndexST(e));
+  };
+  const pageData = fakeData.slice(
+    (currentPageIndex ? currentPageIndex - 1 : 0) * AmountDataPerPage,
+    currentPageIndex ? currentPageIndex * AmountDataPerPage : AmountDataPerPage,
+  );
   return (
     <div className="ListProject-Container">
-      <div className={`notice-success ${isShowNoticeSuccess ? "open" : "close"}`}
+      <div
+        className={`notice-success ${isShowNoticeSuccess ? "open" : "close"}`}
       >
         <NoticeSuccess
           successNotice={success ? success : ""}
@@ -136,7 +140,7 @@ const pageData = fakeData.slice(
           </div>
           <div className="dropdown-area">
             <MultiDropDown
-              options={ CampaignOptions}
+              options={CampaignOptions}
               onChange={setMultiCampaignDrop}
               selected={
                 dropData
@@ -153,7 +157,7 @@ const pageData = fakeData.slice(
           </div>
           <div className="dropdown-area">
             <DropDownField
-              options={ CampaignOptions}
+              options={CampaignOptions}
               onChange={setSelectedStartDate}
               selected={SelectedStartDate?.label}
               placeHolder={"Start form"}
@@ -161,33 +165,32 @@ const pageData = fakeData.slice(
           </div>
           <div className="dropdown-area">
             <DropDownField
-              options={ CampaignOptions}
+              options={CampaignOptions}
               onChange={setSelectedEndDate}
               selected={SelectedEndDate?.label}
               placeHolder={"Start form"}
             />
           </div>
         </div>
-        </div>
-        <div className="table-area">
-          <Table
+      </div>
+      <div className="table-area">
+        <Table
           data={pageData}
           headers={tableHeaders}
           amountDataPerPage={5}
           needNo={false}
           idSelect="Id"
-          columnWidth= {50}
-          editField= "Status"
-          />
-          <Pagination
-              totalData={fakeData.length}
-              AmountDataPerPage={AmountDataPerPage}
-              currentPageIndex={currentPageIndex}
-              onPageChange={setCurrentPageIndex}
-            />
-        </div>
-
-     
+          columnWidth={50}
+          editField="Status"
+        />
+        <Pagination
+          totalData={fakeData.length}
+          AmountDataPerPage={AmountDataPerPage}
+          currentPageIndex={currentPageIndex}
+          onPageChange={setCurrentPageIndex}
+          refresh={refetch}
+        />
+      </div>
     </div>
   );
 };

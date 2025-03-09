@@ -14,7 +14,7 @@ import ConfirmForm from "../../Components/Notification/ModalNotice/ConfirmForm";
 const Header = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const fullname = useAppSelector((state) => state.ProfileStore.unique_name);
+  const fullname = useAppSelector((state) => state.ProfileStore.fullname);
   const [confirmLogout, setConfirmLogout] = useState(false);
   const [isLoading, setLoading] = useState(false);
 
@@ -82,7 +82,7 @@ const Header = () => {
             confirm={handleLogout}
             dataType="logout"
           />,
-          document.body,
+          document.body
         )}
       </div>
     </div>

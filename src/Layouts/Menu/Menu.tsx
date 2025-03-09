@@ -6,7 +6,7 @@ import { filterMenuItemsByRole, useMenuItems } from "./Hooks/useMenuItems";
 import Arrow from "../../Assets/Image/ArrowDown.svg";
 import { useDispatch } from "react-redux";
 import { menuActions } from "../../Reduxs/OptionsMenu/OptionsMenuSlice";
-import { statusMenuActions} from "../../Reduxs/OptionsMenu/StatusMenuSlice";
+import { statusMenuActions } from "../../Reduxs/OptionsMenu/StatusMenuSlice";
 import { useAppSelector } from "../../store";
 
 const Menu: React.FC = () => {
@@ -23,14 +23,10 @@ const Menu: React.FC = () => {
     (state) => state.menuStore.indexOption,
   );
 
-  const userRole = useAppSelector((state) => state.authStore.role); 
-  
+  const userRole = useAppSelector((state) => state.authStore.role);
 
   const menuItems = useMenuItems();
-  const filteredMenuItems = filterMenuItemsByRole(
-    menuItems,
-    userRole ,
-  );
+  const filteredMenuItems = filterMenuItemsByRole(menuItems, userRole);
 
   const handleMenuOptions = (index: number) => {
     const item = filteredMenuItems[index];
@@ -38,7 +34,9 @@ const Menu: React.FC = () => {
     if (item.subItems && item.subItems.length > 0) {
       // Nếu có subItems thì toggle mở/đóng
       setOpenIndexes((prev) =>
-        prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]
+        prev.includes(index)
+          ? prev.filter((i) => i !== index)
+          : [...prev, index],
       );
     } else if (item.path) {
       // Nếu không có subItems, điều hướng trực tiếp
@@ -49,8 +47,6 @@ const Menu: React.FC = () => {
       console.log("Lỗi: Không có đường dẫn để điều hướng!");
     }
   };
-  
- 
 
   const handleSubItemClick = (
     path: string,
@@ -71,34 +67,29 @@ const Menu: React.FC = () => {
 
   const toggleMenuBottom = () => {
     if (isOpen) {
-      setOpenIndexes([]); 
+      setOpenIndexes([]);
       // setSelectedSubItemIndexes([]); // Reset khi đóng menu
     }
     setIsOpen((prev) => !prev);
-    
+
     if (!isOpen) {
       setOpenIndexes([currentMenuOption ? currentMenuOption : 0]);
     }
-   
+
     // setIsFixed(true)
     // console.log("fixx",isFixed)
   };
-
-
-
 
   //  dispatch(statusMenuActions.setMenustatus(isOpen));
   useEffect(() => {
     dispatch(statusMenuActions.setMenustatus(isOpen));
   }, [isOpen, dispatch]);
-  
 
   return (
     // <div className={`menu-container-${isOpen ? "open" : "closed"}`}>
     //   <div className={`menu-${isOpen ? "open" : "closed"}`}>
     <div className={`menu-container-${isOpen ? "open" : "closed"} `}>
-    <div className={`menu-${isOpen ? "open" : "closed"}`}>
-  
+      <div className={`menu-${isOpen ? "open" : "closed"}`}>
         {filteredMenuItems.map((item, index) => (
           <div key={index} className="menu-item">
             <div
@@ -114,7 +105,7 @@ const Menu: React.FC = () => {
                   openIndexes.includes(index) ? "icon-open" : "icon-close"
                 }`}
               >
-             {item.arrow === true && <img src={Arrow} alt="arrow" />}
+                {item.arrow === true && <img src={Arrow} alt="arrow" />}
               </span>
             </div>
 
@@ -140,9 +131,9 @@ const Menu: React.FC = () => {
                           : "close"
                       }`}
                     >
-                    {subIndex < item.subItems?.length! - 1 && (
-                      <div className="overlay" />
-                    )}
+                      {subIndex < item.subItems?.length! - 1 && (
+                        <div className="overlay" />
+                      )}
 
                       <div
                         className={`title-text-${
