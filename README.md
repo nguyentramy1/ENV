@@ -10,8 +10,9 @@
 
 ### 2. Mô tả tổng quan về dự án  
 Phần mềm quản lý dự án môi trường là một hệ thống giúp các tổ chức, cá nhân theo dõi và quản lý các dự án của họ một cách dễ dàng. Ứng dụng cung cấp các tính năng chính như:  
-- **Giao diện quản lý dự án**: Hiển thị danh sách dự án, chi tiết dự án, cập nhật trạng thái và theo dõi tiến độ.  
-- **Quản lý tài khoản người dùng**: Đăng nhập, đăng ký, chỉnh sửa thông tin cá nhân, phân quyền người dùng.  
+- **Quản lý dự án**: Hiển thị danh sách dự án, chi tiết dự án, cập nhật trạng thái và theo dõi tiến độ.  
+- **Quản lý tài khoản người dùng**: Đăng nhập, đăng ký, chỉnh sửa thông tin cá nhân, phân quyền người dùng.
+- **Quản lí chiến dịch**: Tạo mới, chỉnh sửa, theo dõi các dự án nhỏ bên trong chiến dịch. 
 - **Báo cáo & Thống kê**: Trực quan hóa dữ liệu bằng biểu đồ, giúp người dùng theo dõi tiến độ dự án.  
 
 ### 3. Công nghệ sử dụng  
