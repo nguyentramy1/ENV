@@ -1,0 +1,48 @@
+.project-page {
+
+    padding: 20px;
+
+    .project-header {
+        h2 {
+            color: #33c481;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        display: flex;
+        align-items: center;
+    }
+
+    .search-bar {
+        margin-left: 20%;
+    }
+
+    .filters {
+        margin-left: 20px;
+        display: flex;
+        justify-content: right;
+        gap: 20px;
+        color: #919191;
+
+        .input-container {
+            padding-right: 10px;
+
+            img {
+                width: 0;
+            }
+
+
+        }
+    }
+
+    .project-grid {
+        display: flex;
+        justify-content: center;
+        flex-direction: row;
+        margin: 20px;
+        gap: 50px;
+        flex-wrap: wrap;
+        flex-basis: 50%;
+        flex-grow: 1;
+    }
+}

@@ -8,6 +8,8 @@ import ListMember from "../Views/AdminScreen/ProjectManagement/ListMember";
 import Home from "../Views/UserScreen/Home/Home";
 import Welcome from "../Views/Welcome/Welcome";
 import ProjectDetails from "../Views/UserScreen/projectDetails/ProjectDetails";
+import Profile from "../Views/UserScreen/Profile/Profile";
+import ProjectPage from "../Views/UserScreen/All Project/Allproject";
 const routerManage = () => {
   const routerAdmin = [
     {
@@ -64,6 +66,14 @@ const routerManage = () => {
     {
       path: "/Home",
       element: <Home />,
+    },
+    {
+      path: "/Profile",
+      element: <Profile />,
+    },
+    {
+      path: "/AllProject",
+      element: <ProjectPage />
     },
     {
       path: "/ProjectDetails/:ProjectId",
