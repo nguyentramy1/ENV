@@ -46,7 +46,7 @@ const ListProject = () => {
     dispatch(noticeActions.setIsShowNotice(false));
     dispatch(noticeActions.setIsShowNoticeSuccess(false));
   };
-  const { ProjectData, loading, refetch } = useProjectData();
+  const { ProjectData, refetch } = useProjectData();
   /// filter
   const [search, setTextSearch] = useState("");
   const CampaignOptions = fakeCampaigns;
@@ -172,6 +172,14 @@ const ListProject = () => {
                 onChange={setSelectedEndDate}
                 selected={SelectedEndDate?.label}
                 placeHolder={"Start form"}
+              />
+            </div>
+            <div className="dropdown-area">
+              <DropDownField
+                options={CampaignOptions}
+                onChange={setSelectedEndDate}
+                selected={SelectedEndDate?.label}
+                placeHolder={"Status"}
               />
             </div>
           </div>

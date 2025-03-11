@@ -64,7 +64,7 @@ const Warning: React.FC<Props> = ({ onClose, isOpen, dataType, idProject }) => {
           </div>
 
           <div className="form-btn">
-            <Button label="Thoát" onClick={onClose} className="btn-exit" />
+            <Button label="Cancel" onClick={onClose} className="btn-exit" />
             <Button
               label="OK"
               onClick={handleOnchange}
