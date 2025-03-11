@@ -3,10 +3,10 @@ import "./Home.scss";
 import Banner from "../img/Green Creative Save Our Earth Banner - Copy.png";
 import Call from "../img/image 3.svg";
 import Location from "../img/image 4.svg";
-import Card from "../../../Components/Card/Card";
 import Mail from "../img/image 5.svg";
 import FB from "../img/image 6.svg";
 import ins from "../img/image 7.svg";
+import Card from "../../../Components/Card/Card";
 import { fakeData } from "../../AdminScreen/ProjectManagement/fakedata/fakelistproject";
 
 const Home = () => {
@@ -18,23 +18,24 @@ const Home = () => {
       <div className="banner">
         <img src={Banner} alt="Banner" />
       </div>
+
       {/* Recently Projects */}
       <section className="projects">
-        <h2>Recently project</h2>
+        <h2>Recently Projects</h2>
         <div className="scroll-container">
           <div className="project-list">
             {fakeData.slice(0, 4).map((project) => (
               <Card
                 key={project.Id}
-                imageSrc={project.Logo}
-                title={project.Title}
-                details={[
-                  `StartDate: ${project.StartDate}`,
-                  `EndDate: ${project.EndDate}`,
-                  `Location: ${project.Address}`,
-                  `Campaign: ${project.Campaign}`,
-                ]}
-                onClick={() => navigate(`/ProjectDetails/${project.Id}`)} // Chuyển hướng khi click
+                project={{
+                  id: project.Id,
+                  title: project.Title,
+                  logo: project.Logo,
+                  startDate: project.StartDate,
+                  endDate: project.EndDate,
+                  address: project.Address,
+                }}
+                onClick={() => navigate(`/ProjectDetails/${project.Id}`)}
               />
             ))}
           </div>
@@ -49,9 +50,14 @@ const Home = () => {
             {[...Array(4)].map((_, index) => (
               <Card
                 key={index}
-                imageSrc=""
-                title="Title"
-                details={["Owner: "]}
+                project={{
+                  id: `${index}`,
+                  title: "News Title",
+                  logo: "",
+                  startDate: "N/A",
+                  endDate: "N/A",
+                  address: "N/A",
+                }}
               />
             ))}
           </div>
