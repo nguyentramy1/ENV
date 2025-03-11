@@ -10,9 +10,15 @@ import Input from "../../../../Components/Input/Input";
 import DropDownField, {
   optionType,
 } from "../../../../Components/FieldDropDown/DropDownField";
-import { fixedStatus, fakeCampaigns } from "../data/fakelistproject";
-import { useAppSelector } from "../../../../store";
+import {
+  fixedStatus,
+  fakeCampaigns,
+  fixedStatusAdmin,
+  fixedStatusPending,
+  fixedStatusReject,
+} from "../data/fakelistproject";
 import useOneProjectData from "../data/DataProject";
+import ImageBg from "../../../../Assets/Image/Image-Bg.svg";
 type Props = {
   onClose: () => void;
   isOpen: boolean;
@@ -20,7 +26,7 @@ type Props = {
 };
 
 const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
-  const { ProjectData, loading, refetch } = useOneProjectData(idProject);
+  const { ProjectData, refetch } = useOneProjectData(idProject);
   const [Title, setTexTitle] = useState("");
   const [address, setTexAddress] = useState("");
   const [duration, setTexDuration] = useState("");
@@ -90,10 +96,6 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
   // const IDUser = useAppSelector((state) => state.ProfileStore.userId);
   const [initialData, setInitialData] = useState({} as typeof data);
 
-  const handleOnchange = () => {
-    console.log("Data to updtae", data);
-    console.log("data ban đầu", initialData);
-  };
   const ClosedModal = () => {
     setSelectedStatus(null);
     setSelectedCampaign(null);
@@ -104,20 +106,22 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
     setDescription("");
     setDuration("");
     setAddress("");
+
     onClose();
   };
   const data = {
-    title: Title,
-    logo: Title,
-    description: description,
-    owner: FullName,
+    id: idProject,
+    title: Title.trim(),
+    logo: Title.trim(),
+    description: description.trim(),
+    owner: FullName.trim(),
     campaignTitle: SelectedCampaign?.label || "",
-    duration: duration,
+    duration: duration.trim(),
     startDate: startDate || "",
     endDate: endDate || "",
-    address: address,
+    address: address.trim(),
     limitedMember: limitedMember || 0,
-    member: 1,
+    member: ProjectData?.member || 0,
     status: statusValue ?? ProjectData?.status ?? 0,
     userId: IdUser,
     campaignId: SelectedCampaign?.value.toString() || "",
@@ -158,7 +162,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
     if (isOpen) {
       refetch();
     }
-  }, [isOpen]);
+  }, [isOpen, refetch]);
   const statusLabels: Record<number, string> = {
     0: "Pending",
     1: "InProgress",
@@ -180,13 +184,13 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
       setSelectedCampaign(foundCampaign || null); // Nếu không tìm thấy, gán `null`
 
       // Cập nhật SelectedStatus dựa vào ProjectData.status
-      const foundStatus = fixedStatus.find(
-        (s) => s.label === statusLabels[ProjectData?.status ?? 0]
-      );
+      const foundStatus = fixedStatusAdmin.find((s) => {
+        return s.label === statusLabels[ProjectData?.status];
+      });
       setSelectedStatus(foundStatus || null);
 
       // Cập nhật limitedMember (tránh lỗi undefined hoặc null)
-      setLimittedMember(ProjectData.limitedMember ?? "");
+      setLimittedMember(ProjectData.limitedMember ?? 0);
       setStartDate(
         ProjectData.startDate ? formatDate(ProjectData.startDate) : ""
       );
@@ -196,17 +200,18 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
       setFullName(ProjectData.owner);
       //set vào biến
       const formattedData = {
+        id: idProject,
         title: ProjectData.title || "",
         logo: ProjectData.title || "",
         description: ProjectData.description || "",
         owner: ProjectData.owner,
         campaignTitle: ProjectData.campaignTitle || "",
         duration: ProjectData.duration || "",
-        startDate: startDate ?? "", // Chắc chắn giá trị luôn là string
-        endDate: endDate ?? "", // Chắc chắn giá trị luôn là string
+        startDate: formatDate(ProjectData.startDate) ?? "", // Chắc chắn giá trị luôn là string
+        endDate: formatDate(ProjectData.endDate) ?? "", // Chắc chắn giá trị luôn là string
         address: ProjectData.address || "",
         limitedMember: ProjectData.limitedMember || 0,
-        member: 1,
+        member: ProjectData.member,
         status: ProjectData.status || 0,
         userId: ProjectData.userId,
         campaignId: ProjectData.campaignId,
@@ -233,7 +238,13 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
           : "")
     );
   };
+  const handleOnchange = () => {
+    console.log("Data to updtae", data);
+    console.log("data ban đầu", initialData);
+    // console.log("status", ProjectData?.status);
 
+    Editproject();
+  };
   return (
     <div className="Noti">
       <div
@@ -247,6 +258,22 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
           <h1>Update project</h1>
           <div className="form-container">
             <div className="infor-project">
+              <div className="project-logo">
+                {ProjectData?.logo == null ? (
+                  <img
+                    src={ImageBg}
+                    alt="Project Logo"
+                    className="logo-image"
+                  />
+                ) : (
+                  <img
+                    src={ProjectData?.logo}
+                    alt="Project Logo"
+                    className="logo-image"
+                  />
+                )}
+              </div>
+
               <div className="item">
                 ID: <span>{idProject}</span>
               </div>
@@ -309,7 +336,13 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       Status<span style={{ color: "red" }}>*</span>
                     </h2>
                     <DropDownField
-                      options={fixedStatus}
+                      options={
+                        ProjectData?.status === 3
+                          ? fixedStatusReject
+                          : ProjectData?.status !== 0
+                          ? fixedStatus
+                          : fixedStatusPending
+                      }
                       onChange={setSelectedStatus}
                       selected={SelectedStatus?.label}
                       placeHolder={"Status"}

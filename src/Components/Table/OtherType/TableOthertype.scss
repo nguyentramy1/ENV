@@ -69,19 +69,20 @@
           }
           .Editbutton {
             .Pending {
-              color: #ff1919;
+              color: #192cff;
               font-size: 14px;
+              font-weight: bold;
             }
             .Completed {
-              color: #001f2d;
+              color: #0fa10a;
               font-size: 14px;
             }
             .InProgress {
-              color: #007109;
+              color: #fca000;
               font-size: 14px;
             }
             .Rejected {
-              color: #575752;
+              color: #ff1900;
               font-size: 14px;
             }
           }

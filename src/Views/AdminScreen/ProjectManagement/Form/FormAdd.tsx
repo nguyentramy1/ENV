@@ -12,6 +12,8 @@ import DropDownField, {
 } from "../../../../Components/FieldDropDown/DropDownField";
 import { fixedStatusAdmin, fakeCampaigns } from "../data/fakelistproject";
 import { useAppSelector } from "../../../../store";
+import ImageBg from "../../../../Assets/Image/Image-Bg.svg";
+
 type Props = {
   onClose: () => void;
   isOpen: boolean;
@@ -102,8 +104,8 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
     endDate: endDate || "",
     address: address.trim(),
     limitedMember: limitedMember || 0,
-    member: 1,
-    status: 0,
+    member: 0,
+    status: SelectedStatus?.value || 0,
     userId: IDUser,
     campaignId: SelectedCampaign?.value.toString() || "",
   };
@@ -142,6 +144,25 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
     .toLocaleLowerCase()
     .trim();
 
+  /// Image
+  const [image, setImage] = useState<string>(ImageBg);
+
+  const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (event.target.files && event.target.files[0]) {
+      const file = event.target.files[0];
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        if (e.target?.result) {
+          setImage(e.target.result as string);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleClick = () => {
+    document.getElementById("fileInput")?.click();
+  };
   return (
     <div className="Noti">
       <div
@@ -155,6 +176,21 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
           <h1>Add project</h1>
           <div className="form-container">
             <div className="infor-project">
+              <div className="project-logo">
+                <img
+                  src={ImageBg}
+                  alt="Project Logo"
+                  className="logo-image"
+                  onClick={handleClick}
+                />
+                <input
+                  type="file"
+                  id="fileInput"
+                  style={{ display: "none" }}
+                  accept="image/*"
+                  onChange={handleImageChange}
+                />
+              </div>
               <div className="item">
                 ID: <span>-</span>
               </div>

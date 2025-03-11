@@ -141,7 +141,7 @@ const Table: React.FC<Props> = ({
                               <div className="Rejected">
                                 Rejected
                                 {header.render
-                                  ? header.render(row)
+                                  ? header.render("row")
                                   : row[header.value]}
                               </div>
                             )

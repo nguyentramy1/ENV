@@ -45,6 +45,7 @@ export const apiService = {
   editproject: (
     id: string,
     data: {
+      id: string;
       title: string;
       logo: string;
       description: string;

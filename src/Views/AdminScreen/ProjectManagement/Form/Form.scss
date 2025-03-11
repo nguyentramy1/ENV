@@ -60,6 +60,14 @@
           font-size: 14px;
           font-weight: 700;
           margin-left: 20px;
+          .project-logo {
+            max-width: 200px;
+            max-height: 200px;
+            img {
+              max-width: 200px;
+              max-height: 200px;
+            }
+          }
         }
         .form-input {
           display: flex;
@@ -89,6 +97,7 @@
                 .input-container {
                   height: 43px;
                   width: 195px;
+
                   img {
                     width: 0px;
                   }

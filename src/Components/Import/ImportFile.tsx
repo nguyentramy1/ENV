@@ -87,9 +87,6 @@ const UploadXLSX: React.FC<Props> = ({ onClose, isOpen, salaryID }) => {
               style={{
                 border: dragging ? "2px dashed green" : "2px dashed gray",
               }}
-              //   onDragEnter={handleDragEnter}
-              //   onDragLeave={handleDragLeave}
-              //   onDrop={handleDrop}
             >
               <div className="icon-import" onClick={handleButtonClick}></div>
               <input

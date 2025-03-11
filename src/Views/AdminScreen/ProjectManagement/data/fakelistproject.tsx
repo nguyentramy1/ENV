@@ -245,5 +245,18 @@ const fixedStatus: Option[] = [
   { value: "2", label: "Completed" },
   // { value: "3", label: "Rejected" },
 ];
+const fixedStatusPending: Option[] = [
+  { value: "0", label: "Pending" },
+  { value: "3", label: "Rejected" },
+];
+const fixedStatusReject: Option[] = [{ value: "3", label: "Rejected" }];
 
-export { fakeData, tableHeaders, fakeCampaigns, fixedStatus, fixedStatusAdmin };
+export {
+  fakeData,
+  tableHeaders,
+  fakeCampaigns,
+  fixedStatus,
+  fixedStatusAdmin,
+  fixedStatusPending,
+  fixedStatusReject,
+};
