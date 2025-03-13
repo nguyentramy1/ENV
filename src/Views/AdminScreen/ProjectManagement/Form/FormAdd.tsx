@@ -93,6 +93,9 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
     setAddress("");
     onClose();
   };
+  const statusValue = SelectedStatus?.value
+    ? Number(SelectedStatus.value)
+    : null;
   const data = {
     title: Title.trim(),
     logo: Title.trim(),
@@ -105,7 +108,7 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
     address: address.trim(),
     limitedMember: limitedMember || 0,
     member: 0,
-    status: SelectedStatus?.value || 0,
+    status: statusValue || 0,
     userId: IDUser,
     campaignId: SelectedCampaign?.value.toString() || "",
   };

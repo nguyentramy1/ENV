@@ -10,6 +10,7 @@ import Input from "../../../../Components/Input/Input";
 import DropDownField, {
   optionType,
 } from "../../../../Components/FieldDropDown/DropDownField";
+
 import {
   fixedStatus,
   fakeCampaigns,
@@ -162,7 +163,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
     if (isOpen) {
       refetch();
     }
-  }, [isOpen, refetch]);
+  }, [isOpen]);
   const statusLabels: Record<number, string> = {
     0: "Pending",
     1: "InProgress",
