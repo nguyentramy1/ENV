@@ -15,17 +15,14 @@
   p {
     font-size: 10px;
     color: #666;
-    /* Đổi từ #ccc để dễ đọc hơn */
     font-weight: 600;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     line-clamp: 2;
-    /* Số dòng tối đa trước khi hiển thị "..." */
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
     max-height: 2.5em;
-    /* Điều chỉnh dựa trên font-size */
     white-space: normal;
   }
 
@@ -35,6 +32,7 @@
     display: block;
     object-fit: cover;
     border-radius: 5px;
+    box-shadow: 5px 5px 4px rgba(0, 0, 0, 0.1);
     background: #ccc;
   }
 

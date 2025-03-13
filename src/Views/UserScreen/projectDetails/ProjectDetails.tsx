@@ -1,74 +1,78 @@
 import "./ProjectDetails.scss";
 import Button from "../../../Components/Button/Button";
 import { useParams } from "react-router-dom";
-import { fakeData } from "../../AdminScreen/ProjectManagement/fakedata/fakelistproject";
-
+import { useLocation, useNavigate } from "react-router-dom";
+import useOneProjectData from "../../AdminScreen/ProjectManagement/data/DataProject";
 const ProjectDetails = () => {
-    const { ProjectId } = useParams();
-    const project = fakeData.find((p) => p.Id === ProjectId);
+  const location = useLocation();
+  const { project } = location.state || { project: "null" };
+  const { ProjectData } = useOneProjectData(project.id || "");
 
-    if (!project) {
-        return <h2>Project not found</h2>;
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) {
+      console.error("Ngày không hợp lệ:", dateString);
+      return null;
     }
-    const handleApply = () => {
-        console.log("Apply button clicked!");
-    };
+    return date.toISOString().split("T")[0]; // Cắt phần thời gian, chỉ lấy "yyyy-MM-dd"
+  };
 
-    return (
-        <section className="project-details">
-            <h1 className="title">Project details</h1>
-            <div className="content">
-                {/* Logo + Apply button */}
-                <div className="left-section">
-                    <div className="logo-container">
-                        <div className="logo">
-                            <img src={project.Logo} alt="Logo" />
-                        </div>
-                    </div>
-                    <Button
-                        onClick={handleApply}
-                        label="Apply"
-                        className="apply-button"
-                    />
-                </div>
-
-                {/* Thông tin dự án */}
-                <div className="details">
-                    <h3 className="project-name">{project.Title}</h3>
-                    <p>
-                        <strong>Owner:{project.UserId}</strong>
-                    </p>
-                    <div className="row">
-                        <div className="column">
-                            <strong>Duration:</strong>
-                        </div>
-                        <div className="column">
-                            <strong>Address: {project.Address}</strong>
-                        </div>
-                    </div>
-                    <div className="row">
-                        <div className="column">
-                            <strong>Start date: {project.StartDate}</strong>
-                        </div>
-                        <div className="column">
-                            <strong>End date: {project.EndDate}</strong>
-                        </div>
-                    </div>
-                    <div className="row">
-                        <div className="column">
-                            <strong>Limited member: {project.limitedNumber}</strong>
-                        </div>
-                        <div className="column">
-                            <strong>Campaign: {project.Campaign}</strong>
-                        </div>
-                    </div>
-                    <p>
-                        <strong>Description: {project.Description}</strong>
-                    </p>
-                </div>
+  return (
+    <section className="project-details">
+      <h1 className="title">Project details</h1>
+      <div className="content">
+        {/* Logo + Apply button */}
+        <div className="left-section">
+          <div className="logo-container">
+            <div className="logo">
+              <img src={ProjectData?.logo} alt={ProjectData?.title} />
             </div>
-        </section>
-    );
+          </div>
+          <Button
+            onClick={() => console.log("Apply button clicked!", project)}
+            label="Apply"
+            className="apply-button"
+          />
+        </div>
+
+        {/* Thông tin dự án */}
+        <div className="details">
+          <h3 className="project-name">{ProjectData?.title}</h3>
+          {ProjectData?.owner && (
+            <p>
+              <strong>Owner: {ProjectData?.owner}</strong>
+            </p>
+          )}
+          <div className="row">
+            <div className="column">
+              <strong>Duration: {ProjectData?.duration}</strong>
+            </div>
+            <div className="column">
+              <strong>Address: {ProjectData?.address}</strong>
+            </div>
+          </div>
+          <div className="row">
+            <div className="column">
+              <strong>Start date: {ProjectData?.startDate}</strong>
+            </div>
+            <div className="column">
+              <strong>End date: {ProjectData?.endDate}</strong>
+            </div>
+          </div>
+          {ProjectData?.limitedMember !== undefined && (
+            <div className="row">
+              <div className="column">
+                <strong>Limited members: {ProjectData?.limitedMember}</strong>
+              </div>
+            </div>
+          )}
+          <p>
+            <strong>Description: {ProjectData?.description}</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default ProjectDetails;
