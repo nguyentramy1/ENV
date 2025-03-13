@@ -9,7 +9,7 @@ import Home from "../Views/UserScreen/Home/Home";
 import Welcome from "../Views/Welcome/Welcome";
 import ProjectDetails from "../Views/UserScreen/projectDetails/ProjectDetails";
 import Profile from "../Views/UserScreen/Profile/Profile";
-import ProjectPage from "../Views/UserScreen/All Project/Allproject";
+import ProjectPage from "../Views/UserScreen/All Project/ProjectPage";
 const routerManage = () => {
   const routerAdmin = [
     {
@@ -44,6 +44,15 @@ const routerManage = () => {
       path: "/ListMember/:ProjectId",
       element: <ListMember />,
     },
+
+    {
+      path: "/AllProject",
+      element: <ProjectPage />,
+    },
+    {
+      path: "/ProjectDetails/:ProjectId",
+      element: <ProjectDetails />,
+    },
   ];
   const routerUser = [
     {
@@ -73,7 +82,7 @@ const routerManage = () => {
     },
     {
       path: "/AllProject",
-      element: <ProjectPage />
+      element: <ProjectPage />,
     },
     {
       path: "/ProjectDetails/:ProjectId",
