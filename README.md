@@ -98,7 +98,6 @@ npm install  # hoặc yarn install
 #### Đóng góp và liên hệ:
 - Nếu bạn muốn góp ý hoặc tham gia phát triển, vui lòng mở Pull Request hoặc tạo issue trên GitHub.
 - Liên hệ nhóm phát triển qua email: nxuan2k4@gmail.com
-- 
 #### Giấy phép
 Dự án hiện chưa có giấy phép chính thức. Chúng tôi sẽ cập nhật trong tương lai.
 
