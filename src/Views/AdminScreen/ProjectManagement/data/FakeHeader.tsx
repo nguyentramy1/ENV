@@ -10,8 +10,6 @@ export const useCustomHeaders = () => {
     navigate(`/ListMember/${id}`, { state: { id, name } });
   };
 
-  const MAX_LENGTH = 100;
-
   const headersCustom: headerType<Project>[] = [
     {
       label: "ID",
@@ -41,20 +39,6 @@ export const useCustomHeaders = () => {
         </span>
       ),
     },
-    //   {
-    //     label: "CampaignID",
-    //     value: "CampaignID",
-    //     render: (e: Project) => (
-    //       <span
-    //         style={{
-    //           width: "166px",
-    //           display: "block",
-    //         }}
-    //       >
-    //         {e.CampaignID}
-    //       </span>
-    //     ),
-    //   },
     {
       label: "Title",
       value: "title",
@@ -69,20 +53,6 @@ export const useCustomHeaders = () => {
         </span>
       ),
     },
-    // {
-    //     label: "Description",
-    //     value: "Description",
-    //     render: (e: Project) => (
-    //       <span
-    //         style={{
-    //           width: "150px",
-    //           display: "block",
-    //         }}
-    //       >
-    //         {e.Description}
-    //       </span>
-    //     ),
-    // },
     {
       label: "Duration",
       value: "duration",

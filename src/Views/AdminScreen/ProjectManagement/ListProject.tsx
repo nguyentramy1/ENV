@@ -1,4 +1,5 @@
 import "./ListProject.scss";
+import { Plus, FileText } from "lucide-react";
 import Table from "../../../Components/Table/OtherType/TableCheckbox-delete";
 import { fakeData, tableHeaders, fakeCampaigns } from "./data/fakelistproject";
 import { useCustomHeaders } from "./data/FakeHeader";
@@ -186,17 +187,23 @@ const ListProject = () => {
 
           <div className="btn-container">
             <Button
-              label={<div className="icon-add" title="add project"></div>}
-              onClick={() => {
-                handleOpenAdd();
-              }}
+              label={
+                <div className="icon-add" title="Add project">
+                  <Plus size={18} color="white" />
+                </div>
+              }
+              onClick={handleOpenAdd}
               className="btn"
-            ></Button>
+            />
             <Button
-              label={<div className="icon-export" title="add project"></div>}
+              label={
+                <div className="icon-export" title="Export project">
+                  <FileText size={18} color="white" />
+                </div>
+              }
               onClick={() => {}}
               className="btn"
-            ></Button>
+            />
           </div>
         </div>
       </div>

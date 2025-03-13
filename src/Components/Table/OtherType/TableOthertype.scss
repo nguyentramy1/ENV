@@ -68,22 +68,29 @@
             }
           }
           .Editbutton {
+            cursor: auto;
+            background-color: transparent;
+            transition: background-color 0.3s ease, color 0.3s ease;
             .Pending {
               color: #192cff;
               font-size: 14px;
-              font-weight: bold;
+              font-weight: 700;
+              cursor: pointer;
             }
             .Completed {
               color: #0fa10a;
               font-size: 14px;
+              font-weight: 400;
             }
             .InProgress {
               color: #fca000;
               font-size: 14px;
+              font-weight: 400;
             }
             .Rejected {
               color: #ff1900;
               font-size: 14px;
+              font-weight: 400;
             }
           }
           .delete-button:hover {

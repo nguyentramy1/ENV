@@ -1,6 +1,3 @@
-import PersonsIcon from "../../../Assets/Image/person.png";
-import ListIcon from "../../../Assets/Image/project.svg";
-import ManageDepart from "../../../Assets/Image/my project.svg";
 import Project from "../../../Assets/Image/project.svg";
 import Home from "../../../Assets/Image/home.svg";
 import PJResults from "../../../Assets/Image/pj-result.svg";
@@ -44,16 +41,16 @@ export const useMenuItems = (): MenuItem[] => [
     arrow: true,
   },
   {
-    title: "Project result",
+    title: "Project Result",
     icon: <img src={PJResults} alt="Project result" />,
     path: "/ProjectResult",
     role: "User",
     arrow: false,
   },
   {
-    title: "All project",
+    title: "All Project",
     icon: <img src={AllProject} alt="All project" />,
-    path: "/ProjectResult",
+    path: "/AllProject",
     role: "User",
     arrow: false,
   },
@@ -82,7 +79,7 @@ export const useMenuItems = (): MenuItem[] => [
     arrow: true,
   },
   {
-    title: "Statistics management",
+    title: "Statistics Management",
     icon: <img src={Statistics} alt="Statistics" />,
     subItems: [{ title: "Statistics", path: "/list-Statistics" }],
     role: "Admin",

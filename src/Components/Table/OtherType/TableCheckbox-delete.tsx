@@ -7,6 +7,7 @@ import editicon from "./assets/edit-contained.svg";
 import DeleteWarning from "../../WarningForm/deleteWarning";
 import ReactDOM from "react-dom";
 import FormUpdate from "../../../Views/AdminScreen/ProjectManagement/Form/FormUpdate";
+import FormPending from "../../../Views/AdminScreen/ProjectManagement/Form/FormPending";
 
 export interface headerType<T = any> {
   label: React.ReactNode;
@@ -42,8 +43,9 @@ const Table: React.FC<Props> = ({
   const [currentIdToDelete, setCurrentIdToDelete] = useState<number | null>(
     null
   );
-  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [IsDelete, setIsDelete] = useState<boolean>(false);
   const [isEdit, setIsEdit] = useState<boolean>(false);
+  const [isPending, setIsPending] = useState<boolean>(false);
   const [IdEdit, setIdEdit] = useState<string>("");
 
   if (!data || data.length === 0) {
@@ -53,7 +55,7 @@ const Table: React.FC<Props> = ({
   const handleDeleteClick = (id: number) => {
     setCurrentIdToDelete(id);
     console.log("id pj", id);
-    setIsOpen(true);
+    setIsDelete(true);
   };
 
   const handleEditClick = (id?: string) => {
@@ -65,11 +67,21 @@ const Table: React.FC<Props> = ({
       console.error("ID bị thiếu!");
     }
   };
+  const handlePendingClick = (id?: string) => {
+    if (id && id !== "") {
+      console.log("delete", IsDelete);
+      setIdEdit(id);
+      setIsPending(true);
+    } else {
+      console.error("ID bị thiếu!");
+    }
+  };
 
   const handleCloseModal = () => {
     setCurrentIdToDelete(null);
-    setIsOpen(false);
+    setIsDelete(false);
     setIsEdit(false);
+    setIsPending(false);
   };
 
   return (
@@ -108,47 +120,46 @@ const Table: React.FC<Props> = ({
                         width: "100%", // Đảm bảo div chiếm toàn bộ chiều rộng
                       }}
                     >
-                      <div className="Editbutton">
-                        <Button
-                          onClick={() => {
-                            row.status === 0
-                              ? handleDeleteClick(row[idSelect])
-                              : console.log("Trạng thái hiện tại:", row.status);
-                          }}
-                          label={
-                            row.status === 0 ? (
-                              <div className="Pending">
-                                Pending
-                                {header.render
-                                  ? header.render("")
-                                  : row[header.value]}
-                              </div>
-                            ) : row.status === 1 ? (
-                              <div className="InProgress">
-                                In Progress
-                                {header.render
-                                  ? header.render("")
-                                  : row[header.value]}
-                              </div>
-                            ) : row.status === 2 ? (
-                              <div className="Completed">
-                                Completed
-                                {header.render
-                                  ? header.render("row")
-                                  : row[header.value]}
-                              </div>
-                            ) : (
-                              <div className="Rejected">
-                                Rejected
-                                {header.render
-                                  ? header.render("row")
-                                  : row[header.value]}
-                              </div>
-                            )
-                          }
-                          className="edit-button"
-                        />
-                      </div>
+                      <Button
+                        onClick={() => {}}
+                        label={
+                          row.status === 0 ? (
+                            <div
+                              className="Pending"
+                              onClick={() => {
+                                handlePendingClick(row[idSelect]);
+                              }}
+                            >
+                              Pending
+                              {header.render
+                                ? header.render("")
+                                : row[header.value]}
+                            </div>
+                          ) : row.status === 1 ? (
+                            <div className="InProgress">
+                              In Progress
+                              {header.render
+                                ? header.render("")
+                                : row[header.value]}
+                            </div>
+                          ) : row.status === 2 ? (
+                            <div className="Completed">
+                              Completed
+                              {header.render
+                                ? header.render("row")
+                                : row[header.value]}
+                            </div>
+                          ) : (
+                            <div className="Rejected">
+                              Rejected
+                              {header.render
+                                ? header.render("row")
+                                : row[header.value]}
+                            </div>
+                          )
+                        }
+                        className="Editbutton"
+                      />
                     </div>
                   ) : header.render ? (
                     header.render(row)
@@ -194,14 +205,11 @@ const Table: React.FC<Props> = ({
                     <Button
                       label={
                         <div className="resultcomponent" title="view result">
-                          <div
-                            onClick={() => handleDeleteClick(row[idSelect])}
-                            className="view-icon"
-                          />
+                          <div onClick={() => {}} className="view-icon" />
                           <span>Result</span>
                         </div>
                       }
-                      onClick={() => handleDeleteClick(row[idSelect])}
+                      onClick={() => {}}
                       className="result"
                     ></Button>
                   </div>
@@ -213,7 +221,7 @@ const Table: React.FC<Props> = ({
       </table>
       {ReactDOM.createPortal(
         <DeleteWarning
-          isOpen={isOpen}
+          isOpen={IsDelete}
           onClose={handleCloseModal}
           dataType={dataTabletype}
           idProject={currentIdToDelete?.toString() ?? ""}
@@ -223,6 +231,14 @@ const Table: React.FC<Props> = ({
       {ReactDOM.createPortal(
         <FormUpdate
           isOpen={isEdit}
+          onClose={handleCloseModal}
+          idProject={IdEdit}
+        />,
+        document.body
+      )}
+      {ReactDOM.createPortal(
+        <FormPending
+          isOpen={isPending}
           onClose={handleCloseModal}
           idProject={IdEdit}
         />,
