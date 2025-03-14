@@ -1,8 +1,8 @@
 import "./ProjectDetails.scss";
-import Button from "../../../Components/Button/Button";
+import Button from "../../../../Components/Button/Button";
 import { useParams } from "react-router-dom";
 import { useLocation, useNavigate } from "react-router-dom";
-import useOneProjectData from "../../AdminScreen/ProjectManagement/data/DataProject";
+import useOneProjectData from "../../../AdminScreen/ProjectManagement/data/DataProject";
 const ProjectDetails = () => {
   const location = useLocation();
   const { project } = location.state || { project: "null" };
@@ -12,9 +12,13 @@ const ProjectDetails = () => {
     const date = new Date(dateString);
     if (isNaN(date.getTime())) {
       console.error("Ngày không hợp lệ:", dateString);
-      return null;
+      return "Invalid Date";
     }
-    return date.toISOString().split("T")[0]; // Cắt phần thời gian, chỉ lấy "yyyy-MM-dd"
+    return `${date.getDate().toString().padStart(2, "0")}/${(
+      date.getMonth() + 1
+    )
+      .toString()
+      .padStart(2, "0")}/${date.getFullYear()}`;
   };
 
   return (
@@ -53,10 +57,14 @@ const ProjectDetails = () => {
           </div>
           <div className="row">
             <div className="column">
-              <strong>Start date: {ProjectData?.startDate}</strong>
+              <strong>
+                Start date: {formatDate(ProjectData?.startDate || "")}
+              </strong>
             </div>
             <div className="column">
-              <strong>End date: {ProjectData?.endDate}</strong>
+              <strong>
+                End date: {formatDate(ProjectData?.endDate || "")}
+              </strong>
             </div>
           </div>
           {ProjectData?.limitedMember !== undefined && (
@@ -66,9 +74,12 @@ const ProjectDetails = () => {
               </div>
             </div>
           )}
-          <p>
-            <strong>Description: {ProjectData?.description}</strong>
-          </p>
+          <div>
+            <p>
+              <strong>Description:</strong>
+              <pre className="description-box">{ProjectData?.description}</pre>
+            </p>
+          </div>
         </div>
       </div>
     </section>

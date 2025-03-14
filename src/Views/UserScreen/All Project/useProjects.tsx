@@ -19,19 +19,29 @@ const useProjects = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
-  const fetchProjects = async (pageIndex: number) => {
+  const fetchAllProjects = async () => {
     setLoading(true);
     try {
-      const response = await apiService.getListProject({
-        pageIndex,
-        pageSize: PAGE_SIZE,
-      });
-      if (response.data && response.data.items) {
-        setProjects(response.data.items);
-        setTotalPages(response.data.totalPages || 1);
-      } else {
-        setError("Không có dữ liệu dự án.");
-      }
+      let allProjects: Project[] = [];
+      let pageIndex = 1;
+      let total = 1;
+
+      do {
+        const response = await apiService.getListProject({
+          pageIndex,
+          pageSize: PAGE_SIZE,
+        });
+
+        if (response.data && response.data.items) {
+          allProjects = [...allProjects, ...response.data.items];
+          total = response.data.totalPages || 1;
+        }
+
+        pageIndex++;
+      } while (pageIndex <= total);
+
+      setProjects(allProjects);
+      setTotalPages(total);
     } catch {
       setError("Không thể tải danh sách dự án.");
     } finally {
@@ -40,17 +50,15 @@ const useProjects = () => {
   };
 
   useEffect(() => {
-    fetchProjects(currentPage);
-  }, [currentPage]);
+    fetchAllProjects();
+  }, []);
 
   return {
     projects,
     loading,
     error,
-    currentPage,
     totalPages,
-    setCurrentPage,
-    refetch: () => fetchProjects(currentPage),
+    refetch: fetchAllProjects,
   };
 };
 

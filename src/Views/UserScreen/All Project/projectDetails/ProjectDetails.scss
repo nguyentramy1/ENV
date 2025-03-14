@@ -63,6 +63,19 @@
     .details {
       flex: 1;
 
+      .description-box {
+        width: 100%;
+        max-width: 600px; /* Giới hạn chiều rộng */
+        background-color: #ffffff;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        overflow: hidden;
+        white-space: normal; /* Cho phép xuống dòng khi cần */
+        display: block;
+        color: rgb(0, 0, 0);
+        font-size: 14px;
+      }
+
       .project-name {
         color: #47e5a8;
         font-size: 20px;
@@ -87,7 +100,6 @@
           /* Đảm bảo độ rộng bằng nhau */
         }
       }
-
       p {
         color: #7c7c7c;
         font-size: 14px;
