@@ -1,40 +1,20 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import Banner from "../img/Green Creative Save Our Earth Banner.png";
 import Card from "../../../Components/Card/Card";
 import Input from "../../../Components/Input/Input";
 import useProjects from "./useProjects";
-import Pagination from "../../../Components/Pagination/Pagination"; // Import Pagination
+import Pagination from "../../../Components/Pagination/Pagination";
 import "./ProjectPage.scss";
-
-interface Project {
-  id: string;
-  title: string;
-  logo: string;
-  description: string;
-  campaignTitle: string;
-  duration: string;
-  startDate: string;
-  endDate: string;
-  address: string;
-}
 
 const PAGE_SIZE = 8; // Số lượng dự án trên mỗi trang
 
 const ProjectPage = () => {
   const navigate = useNavigate();
-  const {
-    projects,
-    loading,
-    error,
-    currentPage,
-    totalPages,
-    setCurrentPage,
-    refetch,
-  } = useProjects();
+  const { projects, loading, error, refetch } = useProjects();
   const [searchTerm, setSearchTerm] = useState("");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
 
   // Lọc dự án theo tiêu chí tìm kiếm
   const filteredProjects = projects.filter((project) => {
@@ -56,10 +36,20 @@ const ProjectPage = () => {
     return isTitleMatch && isStartDateMatch && isEndDateMatch;
   });
 
+  // Tính toán dữ liệu cho trang hiện tại
+  const totalPages = Math.ceil(filteredProjects.length / PAGE_SIZE);
+  const startIndex = (currentPage - 1) * PAGE_SIZE;
+  const paginatedProjects = filteredProjects.slice(
+    startIndex,
+    startIndex + PAGE_SIZE
+  );
+
   return (
     <div className="project-page">
       <div className="project-header">
         <h2>All Projects</h2>
+
+        {/* Thanh tìm kiếm */}
         <div className="search-bar">
           <Input
             placeHolder="Search"
@@ -69,7 +59,7 @@ const ProjectPage = () => {
           />
         </div>
 
-        {/* Thanh tìm kiếm & bộ lọc */}
+        {/* Bộ lọc ngày */}
         <div className="filters">
           <Input
             onChange={setStartDate}
@@ -93,7 +83,7 @@ const ProjectPage = () => {
       {!loading && !error && (
         <section className="all-projects">
           <div className="project-grid">
-            {filteredProjects.map((project) => (
+            {paginatedProjects.map((project) => (
               <Card
                 key={project.id}
                 project={project}
@@ -108,8 +98,8 @@ const ProjectPage = () => {
 
           {/* Phân trang */}
           <Pagination
-            totalData={filteredProjects.length}
-            AmountDataPerPage={PAGE_SIZE}
+            totalData={filteredProjects.length} // Tổng số dự án sau khi lọc
+            AmountDataPerPage={PAGE_SIZE} // Số dự án trên mỗi trang
             currentPageIndex={currentPage}
             onPageChange={setCurrentPage}
             refresh={refetch}
