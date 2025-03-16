@@ -1,7 +1,7 @@
 import "./ListProject.scss";
 import { Plus, FileText } from "lucide-react";
 import Table from "../../../Components/Table/OtherType/TableCheckbox-delete";
-import { fakeData, tableHeaders, fakeCampaigns } from "./data/fakelistproject";
+import { fakeData, tableHeaders, fakeCampaigns } from "../FixData";
 import { useCustomHeaders } from "./data/FakeHeader";
 import { useAppDispatch, useAppSelector } from "../../../store";
 import MultiDropDown, {
@@ -11,9 +11,9 @@ import Input from "../../../Components/Input/Input";
 import NoticeError from "../../../Components/Notification/ErrorAlert/NoticeError";
 import NoticeSuccess from "../../../Components/Notification/SuccessAlert/NoticeSuccess";
 import { noticeActions } from "../../../Reduxs/Notification/Notification";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { searchAction } from "../../../Reduxs/FilterTable/SearchSlice";
-import Pagination from "../../../Components/Pagination/Pagination";
+import Pagination from "../../../Components/Pagination/Pagination-nonFunc";
 import DropDownField from "../../../Components/FieldDropDown/DropDownField";
 import useProjectData from "./data/DataListProject";
 import Button from "../../../Components/Button/Button";
@@ -47,7 +47,7 @@ const ListProject = () => {
     dispatch(noticeActions.setIsShowNotice(false));
     dispatch(noticeActions.setIsShowNoticeSuccess(false));
   };
-  const { ProjectData, refetch } = useProjectData();
+  const { ProjectData, refetch, TotalCount } = useProjectData(10);
   /// filter
   const [search, setTextSearch] = useState("");
   const CampaignOptions = fakeCampaigns;
@@ -79,9 +79,7 @@ const ListProject = () => {
   const currentPageIndex = useAppSelector(
     (state) => state.searchStore.currentPageIndexST
   );
-  const setCurrentPageIndex = (e: number) => {
-    dispatch(searchAction.setCurrentPageIndexST(e));
-  };
+
   //fetchdata
   const [fetched, setFetched] = useState(false);
   const needToFetch = () => {
@@ -113,6 +111,13 @@ const ListProject = () => {
   const handleOpenAdd = () => {
     setIsOpen(true);
   };
+  const [GroupLink, setGroupLink] = useState("");
+  const handleOpenGroupLink = (groupLink: string) => {
+    setGroupLink(groupLink);
+    setIsOpen(true);
+  };
+  // Gọi useCustomHeaders trực tiếp trong thân component
+  const { headersCustom } = useCustomHeaders(handleOpenGroupLink);
   return (
     <div className="ListProject-Container">
       <div
@@ -133,14 +138,10 @@ const ListProject = () => {
       </div>
       <div className="content">List Project</div>
       <div className="filter-container">
-        <div className="enter-input">
-          <Input
-            onChange={setSearch}
-            placeHolder="Tìm kiếm..."
-            value={search}
-          />
+        <div className="search-text">
+          <Input onChange={setSearch} placeHolder="Find..." value={search} />
         </div>
-        <div className="input-search">
+        <div className="search-dropdown">
           <div className="dropdown-container">
             <div className="dropdown-area">
               <MultiDropDown
@@ -210,20 +211,23 @@ const ListProject = () => {
       <div className="table-area">
         <Table
           data={ProjectData} // Đảm bảo luôn là mảng
-          headers={useCustomHeaders()}
+          headers={headersCustom}
           amountDataPerPage={5}
           needNo={false}
           idSelect="id"
-          columnWidth={50}
           editField="status"
           dataTabletype="this project"
+          type="project"
+          needDelete={true}
+          needEdit={true}
+          needViewResult={true}
         />
 
         <Pagination
-          totalData={fakeData.length}
+          totalData={TotalCount ?? 0}
           AmountDataPerPage={7}
           currentPageIndex={currentPageIndex}
-          onPageChange={setCurrentPageIndex}
+          // onPageChange={setCurrentPageIndex}
           refresh={refetch}
         />
       </div>

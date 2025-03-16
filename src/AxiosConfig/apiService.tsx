@@ -1,5 +1,4 @@
 import API from "./axiosConfig";
-import { infoType, registerUser } from "./DataType";
 
 export const apiService = {
   // API đăng nhập
@@ -21,6 +20,7 @@ export const apiService = {
   }) => {
     return API.post("/api/AdminAuthen/signUp", data);
   },
+  // Project
   getListProject: (data: { pageIndex: number; pageSize: number }) => {
     return API.post("/api/Project/filter", data);
   },
@@ -71,5 +71,20 @@ export const apiService = {
     return API.delete(`/api/Project/${id}`);
   },
 
-  ///////////////////
+  //Campaign
+  getListCampaign: (data: { pageIndex: number; pageSize: number }) => {
+    return API.post("/api/Campaign/filter", data);
+  },
+  addCampaign: (data: {
+    title: string;
+    description: string;
+    mainOwner: string;
+    contactNumber: string;
+    projectAmount: number;
+    startDate: string;
+    endDate: string;
+    status: number;
+  }) => {
+    return API.post("/api/Campaign/add", data);
+  },
 };

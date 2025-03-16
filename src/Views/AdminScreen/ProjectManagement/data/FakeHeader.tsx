@@ -2,9 +2,11 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { headerType } from "../../../../Components/Table/OtherType/TableCheckbox-delete";
 import "../ListProject.scss";
-import { Project } from "../../../../AxiosConfig/DataType";
+import { Member, Project } from "../../../../AxiosConfig/DataType";
 
-export const useCustomHeaders = () => {
+export const useCustomHeaders = (
+  handleOpenGroupLink?: (link: string) => void
+) => {
   const navigate = useNavigate();
   const handleNavigation = (id: string, name: string) => {
     navigate(`/ListMember/${id}`, { state: { id, name } });
@@ -47,7 +49,14 @@ export const useCustomHeaders = () => {
           style={{
             width: "253px",
             display: "block",
+            color: "#038E54",
+            cursor: "pointer",
+            fontWeight: "600",
+            whiteSpace: "nowrap", // Ngăn không cho tên xuống dòng
+            overflow: "hidden", // Ẩn phần thừa
+            textOverflow: "ellipsis",
           }}
+          onClick={() => handleOpenGroupLink && handleOpenGroupLink(e.title)}
         >
           {e.title}
         </span>
@@ -174,5 +183,77 @@ export const useCustomHeaders = () => {
       ),
     },
   ];
-  return headersCustom;
+  const headersMember: headerType<Member>[] = [
+    {
+      label: "ID",
+      value: "id",
+      render: (e: Member) => (
+        <span
+          style={{
+            width: "139px",
+            display: "block",
+          }}
+        >
+          {e.id}
+        </span>
+      ),
+    },
+    {
+      label: "Project ID",
+      value: "ProjectID",
+      render: (e: Member) => (
+        <span
+          style={{
+            width: "139px",
+            display: "block",
+          }}
+        >
+          {e.projectID}
+        </span>
+      ),
+    },
+    {
+      label: "UserID",
+      value: "UserID",
+      render: (e: Member) => (
+        <span
+          style={{
+            width: "139px",
+            display: "block",
+          }}
+        >
+          {e.UserID}
+        </span>
+      ),
+    },
+    {
+      label: "Project Role",
+      value: "Project Role",
+      render: (e: Member) => (
+        <span
+          style={{
+            width: "139px",
+            display: "block",
+          }}
+        >
+          {e.ProjectRole}
+        </span>
+      ),
+    },
+    {
+      label: "Status",
+      value: "status",
+      render: (e: Member) => (
+        <span
+          style={{
+            width: "150px",
+            display: "block",
+          }}
+        >
+          {e.status}
+        </span>
+      ),
+    },
+  ];
+  return { headersCustom, headersMember };
 };

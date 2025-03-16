@@ -35,6 +35,32 @@ export interface Project {
   userId: string;
   campaignId: string;
 }
+export interface Member {
+  id: string;
+  projectID: string;
+  UserID: string;
+  ProjectRole: string;
+  status: number;
+}
+export interface Campaign {
+  id: string;
+  title: string;
+  description: string;
+  mainOwner: string;
+  contactNumber: string;
+  projectAmount: number;
+  startDate: string;
+  endDate: string;
+  status: number;
+}
+export type apiResponseListData<T> = {
+  items: T[];
+  pageNumber: number;
+  totalPages: number;
+  totalCount: number;
+  hasPreviousPage: boolean;
+  hasNextPage: boolean;
+};
 
 export type ProjectList = Project[];
 export type ResponeProjectList<T> = {
@@ -42,28 +68,8 @@ export type ResponeProjectList<T> = {
   pageNumber: number;
   totalPages: number;
   totalCount: number;
-  hasPreviousPage: false;
-  hasNextPage: true;
-};
-
-///////////
-
-export type apiResponseListData<T> = {
-  success: boolean;
-  code: number;
-  message: string;
-  result: T[];
-};
-
-export type apiResponseUserDetails = {
-  result: infoType | null;
-};
-
-export type dataType = {
-  success: boolean;
-  code: number;
-  message: string;
-  result: infoType;
+  hasPreviousPage: boolean;
+  hasNextPage: boolean;
 };
 
 export type resultType = {
@@ -73,94 +79,3 @@ export type resultType = {
 };
 
 export interface nullData {}
-
-export interface oneline {
-  value: string;
-}
-
-export interface AccountInfo {
-  isAuth: boolean;
-  info: infoType | null;
-  departmentid: string;
-  departmentName: string;
-}
-
-export interface listUser {
-  userId: number;
-  username: string;
-  departmentName: string;
-}
-
-export interface registerUser {
-  fullname: string;
-  national: string | undefined;
-  dob: string;
-  email: string;
-  departmentId: string;
-  gender: string;
-  cccd: string;
-}
-
-export interface infoType {
-  userId?: string;
-  token?: string;
-  username?: string;
-  fullname?: string;
-  dob?: string;
-  national?: string;
-  email?: string;
-  role?: string;
-  active?: boolean;
-  departmentName?: string;
-  gender?: string;
-  cccd?: string;
-  departmentId?: string;
-  password?: string;
-}
-
-export interface Department {
-  departmentId: number;
-  departmentName: string;
-  active?: boolean;
-}
-
-export interface SalaryPeriod {
-  salaryPeriodId: number;
-  period: string;
-  active: boolean;
-}
-
-export interface Salary {
-  salaryId: number;
-  name: string;
-  departmentName: string;
-  period: string;
-}
-export interface SalaryDetail {
-  employeeId: number;
-  employeeName: string;
-  budget: number;
-  workDay: number | null;
-  totalSalary: number | null;
-}
-
-export interface employee {
-  employeeId: number;
-  employeeName: string;
-  budget?: string;
-  email: string;
-  department: Department;
-  active: boolean;
-}
-export interface listEmployeeInDepart<T> {
-  departmentName: string;
-  departmentId: string;
-  employees: T[];
-}
-export interface Employee {
-  employeeName: string;
-  department: string;
-  employeeId: number;
-  email: string;
-  budget: number;
-}

@@ -53,6 +53,14 @@
         }
         td {
           border-bottom: 1px solid #ddd;
+          // Nếu bạn muốn áp dụng trực tiếp lên span bên trong td
+          span {
+            display: inline-block; // Đảm bảo span hoạt động như một khối
+            max-width: 100%; // Giới hạn chiều rộng của span theo td
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
 
           .edit-button {
             background-color: transparent;

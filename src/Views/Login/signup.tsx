@@ -71,7 +71,7 @@ const SignupPage: React.FC = () => {
 
     try {
       const signup = (await apiService.signup(
-        data,
+        data
       )) as unknown as apiResponse<nullData>;
 
       navigate("/login");
@@ -109,7 +109,7 @@ const SignupPage: React.FC = () => {
 
           <div className="input-area">
             <div className="input-field">
-              <div className="username">
+              <div className="input-field-item">
                 <p>Full Name</p>
                 <Input
                   onChange={OnchangeFullName}
@@ -123,11 +123,11 @@ const SignupPage: React.FC = () => {
                   {validFullname}
                 </div>
               </div>
-              <div className="username">
+              <div className="input-field-item">
                 <p>Username</p>
                 <Input
                   onChange={handleOnchangeUser}
-                  placeHolder="Username"
+                  placeHolder="input-field-item"
                   value={username}
                   onEnterPress={handleSignup}
                 />
@@ -135,7 +135,7 @@ const SignupPage: React.FC = () => {
                   {validUser}
                 </div>
               </div>
-              <div className="username">
+              <div className="input-field-item">
                 <p>Email</p>
                 <Input
                   onChange={OnchangeEmail}
@@ -172,7 +172,9 @@ const SignupPage: React.FC = () => {
                   type="password"
                 />
                 <div
-                  className={`tooltip ${validConfirmPass ? "visible" : "hidden"}`}
+                  className={`tooltip ${
+                    validConfirmPass ? "visible" : "hidden"
+                  }`}
                 >
                   {validConfirmPass}
                 </div>

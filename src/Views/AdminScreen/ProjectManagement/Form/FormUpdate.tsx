@@ -17,7 +17,7 @@ import {
   fixedStatusAdmin,
   fixedStatusPending,
   fixedStatusReject,
-} from "../data/fakelistproject";
+} from "../../FixData";
 import useOneProjectData from "../data/DataProject";
 import ImageBg from "../../../../Assets/Image/Image-Bg.svg";
 type Props = {

@@ -7,7 +7,7 @@ import { useDispatch } from "react-redux";
 import { noticeActions } from "../../../../Reduxs/Notification/Notification";
 import "./Form.scss";
 import { optionType } from "../../../../Components/FieldDropDown/DropDownField";
-import { fakeCampaigns, fixedStatusAdmin } from "../data/fakelistproject";
+import { fakeCampaigns, fixedStatusAdmin } from "../../FixData";
 import useOneProjectData from "../data/DataProject";
 import ImageBg from "../../../../Assets/Image/Image-Bg.svg";
 import FormReason from "./FormReason";

@@ -65,7 +65,7 @@ export const useMenuItems = (): MenuItem[] => [
     title: "Project Management",
     icon: <img src={Project} alt="Project" />,
     subItems: [
-      { title: "List Project", path: "/list-project" },
+      { title: "List Project", path: "/List-project" },
       { title: "My Project", path: "/My-project" },
     ],
     role: "Admin",
