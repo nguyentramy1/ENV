@@ -7,7 +7,8 @@ import editicon from "./assets/edit-contained.svg";
 import DeleteWarning from "../../WarningForm/deleteWarning";
 import ReactDOM from "react-dom";
 import FormUpdate from "../../../Views/AdminScreen/ProjectManagement/Form/FormUpdate";
-import FormPending from "../../../Views/AdminScreen/ProjectManagement/Form/FormPending";
+import FormPending from "../../../Views/AdminScreen/ProjectManagement/Form/FormApprove";
+import FormApproveMember from "../../../Views/AdminScreen/ProjectManagement/Form/FormApproveMem";
 
 export interface headerType<T = any> {
   label: React.ReactNode;
@@ -25,7 +26,10 @@ type Props = {
   editField?: string;
   idSelect: string;
   idTable?: number;
-  columnWidth: number;
+  needEdit?: boolean;
+  needDelete?: boolean;
+  needViewResult?: boolean;
+  type: string;
 };
 
 const Table: React.FC<Props> = ({
@@ -36,6 +40,10 @@ const Table: React.FC<Props> = ({
   dataTabletype,
   editField,
   idSelect,
+  needEdit,
+  needDelete,
+  needViewResult,
+  type,
 }) => {
   const currentIndex = useAppSelector(
     (state) => state.searchStore.currentPageIndexST
@@ -46,6 +54,7 @@ const Table: React.FC<Props> = ({
   const [IsDelete, setIsDelete] = useState<boolean>(false);
   const [isEdit, setIsEdit] = useState<boolean>(false);
   const [isPending, setIsPending] = useState<boolean>(false);
+  const [isApproveMem, setIsApproveMem] = useState<boolean>(false);
   const [IdEdit, setIdEdit] = useState<string>("");
 
   if (!data || data.length === 0) {
@@ -69,9 +78,15 @@ const Table: React.FC<Props> = ({
   };
   const handlePendingClick = (id?: string) => {
     if (id && id !== "") {
-      console.log("delete", IsDelete);
-      setIdEdit(id);
-      setIsPending(true);
+      if (type === "member") {
+        console.log("delete", IsDelete);
+        setIdEdit(id);
+        setIsApproveMem(true);
+      } else if (type === "project") {
+        console.log("delete", IsDelete);
+        setIdEdit(id);
+        setIsPending(true);
+      }
     } else {
       console.error("ID bị thiếu!");
     }
@@ -82,6 +97,7 @@ const Table: React.FC<Props> = ({
     setIsDelete(false);
     setIsEdit(false);
     setIsPending(false);
+    setIsApproveMem(false);
   };
 
   return (
@@ -172,46 +188,52 @@ const Table: React.FC<Props> = ({
               {
                 <td>
                   <div className="btn-actions">
-                    <div className="edit">
-                      <img
-                        src={editicon}
-                        onClick={() => {
-                          if (row[idSelect]) {
-                            handleEditClick(row[idSelect]);
-                          } else {
-                            console.error("ID không hợp lệ!", row);
-                          }
-                        }}
-                        alt="change"
-                        style={{
-                          cursor: "pointer",
-                          width: "24",
-                          height: "24px",
-                        }}
-                      />
-                    </div>
-                    <div className="delete">
-                      <img
-                        src={trashicon}
-                        onClick={() => handleDeleteClick(row[idSelect])}
-                        alt="delete"
-                        style={{
-                          cursor: "pointer",
-                          width: "24",
-                          height: "24px",
-                        }}
-                      />
-                    </div>
-                    <Button
-                      label={
-                        <div className="resultcomponent" title="view result">
-                          <div onClick={() => {}} className="view-icon" />
-                          <span>Result</span>
-                        </div>
-                      }
-                      onClick={() => {}}
-                      className="result"
-                    ></Button>
+                    {needEdit && (
+                      <div className="edit">
+                        <img
+                          src={editicon}
+                          onClick={() => {
+                            if (row[idSelect]) {
+                              handleEditClick(row[idSelect]);
+                            } else {
+                              console.error("ID không hợp lệ!", row);
+                            }
+                          }}
+                          alt="change"
+                          style={{
+                            cursor: "pointer",
+                            width: "24",
+                            height: "24px",
+                          }}
+                        />
+                      </div>
+                    )}
+                    {needDelete && (
+                      <div className="delete">
+                        <img
+                          src={trashicon}
+                          onClick={() => handleDeleteClick(row[idSelect])}
+                          alt="delete"
+                          style={{
+                            cursor: "pointer",
+                            width: "24",
+                            height: "24px",
+                          }}
+                        />
+                      </div>
+                    )}
+                    {needViewResult && (
+                      <Button
+                        label={
+                          <div className="resultcomponent" title="view result">
+                            <div onClick={() => {}} className="view-icon" />
+                            <span>Result</span>
+                          </div>
+                        }
+                        onClick={() => {}}
+                        className="result"
+                      ></Button>
+                    )}
                   </div>
                 </td>
               }
@@ -239,6 +261,14 @@ const Table: React.FC<Props> = ({
       {ReactDOM.createPortal(
         <FormPending
           isOpen={isPending}
+          onClose={handleCloseModal}
+          idProject={IdEdit}
+        />,
+        document.body
+      )}
+      {ReactDOM.createPortal(
+        <FormApproveMember
+          isOpen={isApproveMem}
           onClose={handleCloseModal}
           idProject={IdEdit}
         />,

@@ -7,7 +7,7 @@ import { useDispatch } from "react-redux";
 import { noticeActions } from "../../../../Reduxs/Notification/Notification";
 import "./Form.scss";
 import { optionType } from "../../../../Components/FieldDropDown/DropDownField";
-import { fakeCampaigns, fixedStatusAdmin } from "../data/fakelistproject";
+import { fakeCampaigns, fixedStatusAdmin } from "../../FixData";
 import useOneProjectData from "../data/DataProject";
 import ImageBg from "../../../../Assets/Image/Image-Bg.svg";
 import FormReason from "./FormReason";
@@ -56,7 +56,7 @@ const FormPending: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
     title: Title.trim(),
     logo: Title.trim(),
     description: description.trim(),
-    owner: FullName.trim(),
+    owner: ProjectData?.owner || "",
     campaignTitle: SelectedCampaign?.label || "",
     duration: duration.trim(),
     startDate: startDate || "",

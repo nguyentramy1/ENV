@@ -1,6 +1,6 @@
 import React, { ReactNode, useState } from "react";
 import "./Input.scss";
-import Img from "../../Assets/Image/search_icon.png";
+import { Search } from "lucide-react";
 
 type Props = {
   placeHolder: string;
@@ -13,7 +13,7 @@ type Props = {
   onEnterPress?: () => void;
   type?: string;
   disable?: boolean;
-  as?: "input" | "textarea"; // ➕ Thêm prop để chọn input hoặc textarea
+  as?: "input" | "textarea";
 };
 
 const Input: React.FC<Props> = ({
@@ -64,7 +64,7 @@ const Input: React.FC<Props> = ({
         isFocus ? "input-focus" : ""
       } ${className ? className : ""}`}
     >
-      <img src={Img} alt="icon" />
+      <Search className="search-icon" size={20} />
       {as === "textarea" ? (
         <textarea
           onBlur={onBlur}

@@ -1,7 +1,12 @@
 import "./ListProject.scss";
 import { Plus, FileText } from "lucide-react";
 import Table from "../../../Components/Table/OtherType/TableCheckbox-delete";
-import { fakeData, tableHeaders, fakeCampaigns } from "./data/fakelistproject";
+import {
+  fakeData,
+  tableHeaders,
+  fakeCampaigns,
+  fixedStatusAdmin,
+} from "../FixData";
 import { useCustomHeaders } from "./data/FakeHeader";
 import { useAppDispatch, useAppSelector } from "../../../store";
 import MultiDropDown, {
@@ -11,14 +16,17 @@ import Input from "../../../Components/Input/Input";
 import NoticeError from "../../../Components/Notification/ErrorAlert/NoticeError";
 import NoticeSuccess from "../../../Components/Notification/SuccessAlert/NoticeSuccess";
 import { noticeActions } from "../../../Reduxs/Notification/Notification";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { searchAction } from "../../../Reduxs/FilterTable/SearchSlice";
-import Pagination from "../../../Components/Pagination/Pagination";
+import Pagination from "../../../Components/Pagination/Pagination-nonFunc";
 import DropDownField from "../../../Components/FieldDropDown/DropDownField";
 import useProjectData from "./data/DataListProject";
 import Button from "../../../Components/Button/Button";
 import FormAdd from "./Form/FormAdd";
 import ReactDOM from "react-dom";
+import { DatePicker } from "antd";
+import dayjs from "dayjs";
+import customParseFormat from "dayjs/plugin/customParseFormat";
 export interface Project {
   Id: string;
   UserId: string;
@@ -47,7 +55,7 @@ const ListProject = () => {
     dispatch(noticeActions.setIsShowNotice(false));
     dispatch(noticeActions.setIsShowNoticeSuccess(false));
   };
-  const { ProjectData, refetch } = useProjectData();
+  const { ProjectData, refetch, TotalCount } = useProjectData(10);
   /// filter
   const [search, setTextSearch] = useState("");
   const CampaignOptions = fakeCampaigns;
@@ -60,28 +68,38 @@ const ListProject = () => {
 
   // Trạng thái để lưu trữ các tùy chọn đã chọn
   const [SelectedCampain, setSelectedCampain] = useState<string[]>([]);
-  const [SelectedStartDate, setSelectedStartDate] = useState<optionType | null>(
+  const [SelectedStartDate, setSelectedStartDate] = useState<string | null>(
     null
   );
-  const [SelectedEndDate, setSelectedEndDate] = useState<optionType | null>(
-    null
-  );
-
+  const [SelectedEndDate, setSelectedEndDate] = useState<string | null>(null);
+  const [SelectedStatus, setSelectedStatus] = useState<optionType | null>(null);
   const setMultiCampaignDrop = (selectedOptions: optionType[]) => {
     const selectedValues = selectedOptions.map((option) => option.label);
     setSelectedCampain(selectedValues);
     dispatch(searchAction.setFilterMultiDrop(selectedOptions)); // Lưu tất cả các tùy chọn
     dispatch(searchAction.setCurrentPageIndexST(1)); // Đặt lại trang
   };
-
+  // Hàm xử lý khi chọn ngày
+  const handleDateChange = (date: any) => {
+    if (date) {
+      // Định dạng ngày thành chuỗi, ví dụ "DD/MM/YYYY"
+      const formattedDate = date.format("DD/MM/YYYY");
+      setSelectedStartDate(formattedDate);
+      //   console.log(formattedDate);
+    } else {
+      setSelectedStartDate(null); // Nếu người dùng xóa ngày
+    }
+  };
+  dayjs.extend(customParseFormat);
+  const parseDate = (dateString: string | null) => {
+    return dateString ? dayjs(dateString, "DD/MM/YYYY") : null;
+  };
   //pagination
 
   const currentPageIndex = useAppSelector(
     (state) => state.searchStore.currentPageIndexST
   );
-  const setCurrentPageIndex = (e: number) => {
-    dispatch(searchAction.setCurrentPageIndexST(e));
-  };
+
   //fetchdata
   const [fetched, setFetched] = useState(false);
   const needToFetch = () => {
@@ -113,6 +131,13 @@ const ListProject = () => {
   const handleOpenAdd = () => {
     setIsOpen(true);
   };
+  const [GroupLink, setGroupLink] = useState("");
+  const handleOpenGroupLink = (groupLink: string) => {
+    setGroupLink(groupLink);
+    setIsOpen(true);
+  };
+  // Gọi useCustomHeaders trực tiếp trong thân component
+  const { headersCustom } = useCustomHeaders(handleOpenGroupLink);
   return (
     <div className="ListProject-Container">
       <div
@@ -133,15 +158,11 @@ const ListProject = () => {
       </div>
       <div className="content">List Project</div>
       <div className="filter-container">
-        <div className="enter-input">
-          <Input
-            onChange={setSearch}
-            placeHolder="Tìm kiếm..."
-            value={search}
-          />
+        <div className="search-text-campaign">
+          <Input onChange={setSearch} placeHolder="Find..." value={search} />
         </div>
-        <div className="input-search">
-          <div className="dropdown-container">
+        <div className="search-dropdown">
+          <div className="dropdown-container-campaign">
             <div className="dropdown-area">
               <MultiDropDown
                 options={CampaignOptions}
@@ -160,26 +181,26 @@ const ListProject = () => {
               />
             </div>
             <div className="dropdown-area">
-              <DropDownField
-                options={CampaignOptions}
-                onChange={setSelectedStartDate}
-                selected={SelectedStartDate?.label}
-                placeHolder={"Start form"}
+              <DatePicker
+                onChange={handleDateChange}
+                value={parseDate(SelectedStartDate)}
+                placeholder="Start date"
+                format="DD/MM/YYYY"
+              />
+            </div>
+            <div className="dropdown-area">
+              <DatePicker
+                onChange={handleDateChange}
+                value={parseDate(SelectedEndDate)}
+                placeholder="End date"
+                format="DD/MM/YYYY"
               />
             </div>
             <div className="dropdown-area">
               <DropDownField
-                options={CampaignOptions}
-                onChange={setSelectedEndDate}
-                selected={SelectedEndDate?.label}
-                placeHolder={"Start form"}
-              />
-            </div>
-            <div className="dropdown-area">
-              <DropDownField
-                options={CampaignOptions}
-                onChange={setSelectedEndDate}
-                selected={SelectedEndDate?.label}
+                options={fixedStatusAdmin}
+                onChange={setSelectedStatus}
+                selected={SelectedStatus?.label}
                 placeHolder={"Status"}
               />
             </div>
@@ -210,20 +231,23 @@ const ListProject = () => {
       <div className="table-area">
         <Table
           data={ProjectData} // Đảm bảo luôn là mảng
-          headers={useCustomHeaders()}
+          headers={headersCustom}
           amountDataPerPage={5}
           needNo={false}
           idSelect="id"
-          columnWidth={50}
           editField="status"
           dataTabletype="this project"
+          type="project"
+          needDelete={true}
+          needEdit={true}
+          needViewResult={true}
         />
 
         <Pagination
-          totalData={fakeData.length}
+          totalData={TotalCount ?? 0}
           AmountDataPerPage={7}
           currentPageIndex={currentPageIndex}
-          onPageChange={setCurrentPageIndex}
+          // onPageChange={setCurrentPageIndex}
           refresh={refetch}
         />
       </div>

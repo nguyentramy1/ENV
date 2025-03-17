@@ -17,7 +17,7 @@ import {
   fixedStatusAdmin,
   fixedStatusPending,
   fixedStatusReject,
-} from "../data/fakelistproject";
+} from "../../FixData";
 import useOneProjectData from "../data/DataProject";
 import ImageBg from "../../../../Assets/Image/Image-Bg.svg";
 type Props = {
@@ -29,6 +29,7 @@ type Props = {
 const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
   const { ProjectData, refetch } = useOneProjectData(idProject);
   const [Title, setTexTitle] = useState("");
+  const [Owner, setTexOwner] = useState("");
   const [address, setTexAddress] = useState("");
   const [duration, setTexDuration] = useState("");
   const [SelectedCampaign, setSelectedCampaign] = useState<optionType | null>(
@@ -115,7 +116,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
     title: Title.trim(),
     logo: Title.trim(),
     description: description.trim(),
-    owner: FullName.trim(),
+    owner: Owner.trim(),
     campaignTitle: SelectedCampaign?.label || "",
     duration: duration.trim(),
     startDate: startDate || "",
@@ -226,6 +227,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
     // console.log("data ban đầu", initialData);
     return (
       Title !== initialData.title ||
+      Owner !== initialData.owner ||
       description !== initialData.description ||
       SelectedCampaign?.label !== initialData.campaignTitle ||
       duration !== initialData.duration ||
@@ -327,6 +329,16 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       onChange={setSelectedCampaign}
                       selected={SelectedCampaign?.label}
                       placeHolder="Choose campaign"
+                    />
+                  </div>
+                  <div className="item-input">
+                    <h2>
+                      Owner<span style={{ color: "red" }}>*</span>
+                    </h2>
+                    <Input
+                      onChange={setTexOwner}
+                      placeHolder=""
+                      value={Owner}
                     />
                   </div>
                 </div>

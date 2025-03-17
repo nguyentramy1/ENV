@@ -10,7 +10,7 @@ import Input from "../../../../Components/Input/Input";
 import DropDownField, {
   optionType,
 } from "../../../../Components/FieldDropDown/DropDownField";
-import { fixedStatusAdmin, fakeCampaigns } from "../data/fakelistproject";
+import { fixedStatusAdmin, fakeCampaigns } from "../../FixData";
 import { useAppSelector } from "../../../../store";
 import ImageBg from "../../../../Assets/Image/Image-Bg.svg";
 
@@ -22,6 +22,7 @@ type Props = {
 
 const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
   const [Title, setTexTitle] = useState("");
+  const [Owner, setTexOwner] = useState("");
   const [address, setTexAddress] = useState("");
   const [duration, setTexDuration] = useState("");
   const [SelectedCampaign, setSelectedCampaign] = useState<optionType | null>(
@@ -35,6 +36,7 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
   const setTitle = (e: string) => {
     setTexTitle(e);
   };
+
   const setAddress = (e: string) => {
     setTexAddress(e);
   };
@@ -92,6 +94,7 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
     setDuration("");
     setAddress("");
     onClose();
+    setTexOwner("");
   };
   const statusValue = SelectedStatus?.value
     ? Number(SelectedStatus.value)
@@ -100,7 +103,7 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
     title: Title.trim(),
     logo: Title.trim(),
     description: description.trim(),
-    owner: fullname,
+    owner: Owner,
     campaignTitle: SelectedCampaign?.label || "",
     duration: duration.trim(),
     startDate: startDate || "",
@@ -248,6 +251,16 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
                       placeHolder={"Choose campaign"}
                     />
                   </div>
+                  <div className="item-input">
+                    <h2>
+                      Owner<span style={{ color: "red" }}>*</span>
+                    </h2>
+                    <Input
+                      onChange={setTexOwner}
+                      placeHolder=""
+                      value={Owner}
+                    />
+                  </div>
                 </div>
 
                 <div className="input-short">
@@ -324,6 +337,7 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
               className="btn-delete"
               dis={
                 !Title.trim() ||
+                !Owner.trim() ||
                 !address.trim() ||
                 !duration.trim() ||
                 !SelectedCampaign ||

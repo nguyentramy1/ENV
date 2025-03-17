@@ -107,6 +107,9 @@
                   img {
                     width: 0px;
                   }
+                  .search-icon {
+                    display: none;
+                  }
                 }
                 .input-dropdown {
                   height: 43px;
@@ -131,6 +134,9 @@
                   width: 378px;
                   img {
                     width: 0px;
+                  }
+                  .search-icon {
+                    display: none;
                   }
                 }
                 .input-dropdown {
@@ -157,20 +163,21 @@
                 font-weight: 700;
               }
               .input-container {
-                height: 134px;
+                height: 100px;
                 width: 622px;
                 img {
                   width: 0px;
                 }
+                .search-icon {
+                  display: none;
+                }
                 textarea {
-                  height: 124px;
+                  height: 90px;
                   width: 622px;
                   border: none;
                   &:focus {
                     border: none; // Đảm bảo không bị viền bên trong
                     outline: none;
-                  }
-                  span {
                   }
                 }
               }
@@ -209,6 +216,9 @@
                   img {
                     width: 0px;
                   }
+                  .search-icon {
+                    display: none;
+                  }
                 }
                 .input-dropdown {
                   height: 43px;
@@ -235,6 +245,9 @@
                   width: 378px;
                   img {
                     width: 0px;
+                  }
+                  .search-icon {
+                    display: none;
                   }
                 }
                 .input-dropdown {
@@ -269,6 +282,9 @@
                 width: 622px;
                 img {
                   width: 0px;
+                }
+                .search-icon {
+                  display: none;
                 }
                 textarea {
                   height: 124px;
@@ -376,6 +392,9 @@
             width: 697px;
             img {
               width: 0px;
+            }
+            .search-icon {
+              display: none;
             }
             textarea {
               font-size: 16px;
