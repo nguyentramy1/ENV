@@ -1,8 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Button from "../../../../Components/Button/Button";
 import { apiResponse, nullData } from "../../../../AxiosConfig/DataType";
 import { apiService } from "../../../../AxiosConfig/apiService";
-import { setTokenHeader } from "../../../../AxiosConfig/axiosConfig";
 import { useDispatch } from "react-redux";
 import { noticeActions } from "../../../../Reduxs/Notification/Notification";
 import "./Form.scss";
@@ -10,12 +9,12 @@ import Input from "../../../../Components/Input/Input";
 import DropDownField, {
   optionType,
 } from "../../../../Components/FieldDropDown/DropDownField";
-import {
-  fixedStatusAdmin,
-  fakeCampaigns,
-  fixedStatusXCampaign,
-} from "../../FixData";
+import { fixedStatusXCampaign } from "../../FixData";
 import { useAppSelector } from "../../../../store";
+import useOneCampaignData from "../Data/useDataCampaign";
+import dayjs from "dayjs";
+import customParseFormat from "dayjs/plugin/customParseFormat";
+import { DatePicker } from "antd";
 
 type Props = {
   onClose: () => void;
@@ -23,15 +22,16 @@ type Props = {
   id: string;
 };
 
-const FormUpdateCampaign: React.FC<Props> = ({ onClose, isOpen }) => {
-  const [Title, setTexTitle] = useState("");
+const FormUpdateCampaign: React.FC<Props> = ({ onClose, isOpen, id }) => {
+  const { CampaignData } = useOneCampaignData(id);
+  const [Title, setTexTitle] = useState(CampaignData?.title ?? "ko có");
   const [MainOwner, setTexMainOwner] = useState("");
   const [contactNumber, setTexcontactNumber] = useState("");
-
   const [startDate, setStartDate] = useState<string | null>(null);
   const [endDate, setEndDate] = useState<string | null>(null);
   const [SelectedStatus, setSelectedStatus] = useState<optionType | null>(null);
   const [description, setTexDescription] = useState("");
+  const dispatch = useDispatch();
   const setTitle = (e: string) => {
     setTexTitle(e);
   };
@@ -46,32 +46,82 @@ const FormUpdateCampaign: React.FC<Props> = ({ onClose, isOpen }) => {
     setTexDescription(e);
   };
 
-  const setStartdate = (e: string) => {
-    // Kiểm tra tính hợp lệ của ngày
-    const date = new Date(e);
-    if (isNaN(date.getTime())) {
-      console.error("Ngày không hợp lệ");
-      return; // Ngày không hợp lệ, không cập nhật state
+  // Hàm xử lý khi chọn ngày
+  const handleStartDateChange = (date: any) => {
+    if (date) {
+      // Định dạng ngày thành chuỗi, ví dụ "DD/MM/YYYY"
+      const formattedDate = date.format("DD/MM/YYYY");
+      setStartDate(formattedDate);
+      //   console.log(formattedDate);
+    } else {
+      setStartDate(null); // Nếu người dùng xóa ngày
+    }
+  };
+  const handleEndDateChange = (date: any) => {
+    if (date) {
+      // Định dạng ngày thành chuỗi, ví dụ "DD/MM/YYYY"
+      const formattedDate = date.format("DD/MM/YYYY");
+      setEndDate(formattedDate);
+      //   console.log(formattedDate);
+    } else {
+      setEndDate(null); // Nếu người dùng xóa ngày
+    }
+  };
+  dayjs.extend(customParseFormat);
+  // Hàm phân tích ngày từ định dạng ISO hoặc DD/MM/YYYY
+  const parseDate = (dateString: string | null) => {
+    if (!dateString) return null;
+
+    // Thử phân tích định dạng ISO (YYYY-MM-DDTHH:mm:ss)
+    let parsed = dayjs(dateString);
+    if (parsed.isValid()) {
+      return parsed;
     }
 
-    // Nếu ngày hợp lệ, cập nhật state
-    setStartDate(e);
+    // Nếu không phải ISO, thử phân tích định dạng DD/MM/YYYY
+    parsed = dayjs(dateString, "DD/MM/YYYY", true);
+    return parsed.isValid() ? parsed : null;
   };
-  const setEnddate = (e: string) => {
-    // Kiểm tra tính hợp lệ của ngày
-    const date = new Date(e);
-    if (isNaN(date.getTime())) {
-      console.error("Ngày không hợp lệ");
-      return; // Ngày không hợp lệ, không cập nhật state
-    }
+  // Cập nhật state khi CampaignData thay đổi
+  useEffect(() => {
+    if (CampaignData) {
+      setTexTitle(CampaignData.title || "");
+      setTexMainOwner(CampaignData.mainOwner || "");
+      setTexcontactNumber(CampaignData.contactNumber || "");
+      // Phân tích và định dạng ngày bắt đầu từ định dạng ISO
+      if (CampaignData.startDate) {
+        const parsedStartDate = parseDate(CampaignData.startDate);
+        if (parsedStartDate) {
+          handleStartDateChange(parsedStartDate);
+        } else {
+          setStartDate(null);
+        }
+      } else {
+        setStartDate(null);
+      }
 
-    // Nếu ngày hợp lệ, cập nhật state
-    setEndDate(e);
-  };
-  const dispatch = useDispatch(); // Sử dụng useDispatch để gọi action
+      // Phân tích và định dạng ngày kết thúc từ định dạng ISO
+      if (CampaignData.endDate) {
+        const parsedEndDate = parseDate(CampaignData.endDate);
+        if (parsedEndDate) {
+          handleEndDateChange(parsedEndDate);
+        } else {
+          setEndDate(null);
+        }
+      } else {
+        setEndDate(null);
+      }
+      setSelectedStatus(
+        fixedStatusXCampaign.find(
+          (option) => option.value === CampaignData.status.toString()
+        ) || null
+      );
+      setTexDescription(CampaignData.description || "");
+    }
+  }, [isOpen, CampaignData]);
 
   const handleOnchange = () => {
-    Addproject();
+    UpdateCampaign();
   };
   const ClosedModal = () => {
     console.log("role trong add", role);
@@ -89,22 +139,25 @@ const FormUpdateCampaign: React.FC<Props> = ({ onClose, isOpen }) => {
     ? Number(SelectedStatus.value)
     : null;
   const data = {
+    id: id,
     title: Title.trim(),
     description: description.trim(),
     mainOwner: MainOwner.trim(),
     contactNumber: contactNumber.trim(),
     projectAmount: 0,
-    startDate: startDate || "",
-    endDate: endDate || "",
+    startDate: startDate
+      ? dayjs(startDate, "DD/MM/YYYY").format("YYYY-MM-DD")
+      : "",
+    endDate: endDate ? dayjs(endDate, "DD/MM/YYYY").format("YYYY-MM-DD") : "",
     status: statusValue || 0,
   };
 
-  const Addproject = async () => {
-    setTokenHeader(sessionStorage.getItem("token"));
-
+  const UpdateCampaign = async () => {
+    console.log("id", id);
+    console.log("dta", data);
     try {
-      console.log("addprojectdta ", data);
-      const response = (await apiService.addCampaign(
+      const response = (await apiService.editCampaign(
+        id,
         data
       )) as unknown as apiResponse<nullData>;
       if (!response) {
@@ -113,12 +166,12 @@ const FormUpdateCampaign: React.FC<Props> = ({ onClose, isOpen }) => {
 
       // Gọi action để hiển thị thông báo
       dispatch(
-        noticeActions.setNotificationSuccess("Add project successfully")
+        noticeActions.setNotificationSuccess("Update Campaign successfully")
       );
       dispatch(noticeActions.setIsShowNoticeSuccess(true));
     } catch (error) {
       console.error("Erorr message:", error);
-      let message = "Có lỗi xảy ra!";
+      let message = "Something went wrong!";
       if (error && typeof error === "object" && "message" in error) {
         message = (error as Error).message;
       }
@@ -177,22 +230,22 @@ const FormUpdateCampaign: React.FC<Props> = ({ onClose, isOpen }) => {
                     <h2>
                       Start date<span style={{ color: "red" }}>*</span>
                     </h2>
-                    <Input
-                      onChange={setStartdate}
-                      placeHolder=""
-                      value={startDate ? startDate : ""}
-                      type="date"
+                    <DatePicker
+                      onChange={handleStartDateChange}
+                      value={parseDate(startDate)}
+                      placeholder="Start date"
+                      format="DD/MM/YYYY"
                     />
                   </div>
                   <div className="item-input">
                     <h2>
                       End date<span style={{ color: "red" }}>*</span>
                     </h2>
-                    <Input
-                      onChange={setEnddate}
-                      placeHolder=""
-                      value={endDate ? endDate : ""}
-                      type="date"
+                    <DatePicker
+                      onChange={handleEndDateChange}
+                      value={parseDate(endDate)}
+                      placeholder="End date"
+                      format="DD/MM/YYYY"
                     />
                   </div>
                   <div className="item-input">
@@ -214,10 +267,10 @@ const FormUpdateCampaign: React.FC<Props> = ({ onClose, isOpen }) => {
             </div>
             <div className="infor-project">
               <div className="item">
-                ID: <span>-</span>
+                ID: <span>{CampaignData?.id}</span>
               </div>
               <div className="item">
-                Project amount: <span>-</span>
+                Project amount: <span>{CampaignData?.projectAmount}</span>
               </div>
             </div>
             <div className="form-input">
@@ -241,14 +294,6 @@ const FormUpdateCampaign: React.FC<Props> = ({ onClose, isOpen }) => {
               label="Add"
               onClick={handleOnchange}
               className="btn-delete"
-              dis={
-                !Title.trim() ||
-                !MainOwner.trim() ||
-                !contactNumber.trim() ||
-                !SelectedStatus ||
-                !startDate ||
-                !endDate
-              }
             />
           </div>
         </div>

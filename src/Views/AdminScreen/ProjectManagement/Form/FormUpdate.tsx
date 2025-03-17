@@ -130,8 +130,6 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
   };
   const dispatch = useDispatch(); // Sử dụng useDispatch để gọi action
   const Editproject = async () => {
-    setTokenHeader(sessionStorage.getItem("token"));
-
     try {
       console.log("Editrojectdta ", data);
       const response = (await apiService.editproject(

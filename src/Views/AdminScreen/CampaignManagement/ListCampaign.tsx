@@ -84,6 +84,7 @@ const ListCampaign = () => {
   };
   useEffect(() => {
     if (fetched) {
+      refetch();
       setFetched(false); // Reset after fetching
     }
   }, [fetched]);
