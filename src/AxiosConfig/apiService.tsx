@@ -106,4 +106,7 @@ export const apiService = {
   ) => {
     return API.put(`/api/Campaign/edit/${id}`, data);
   },
+  DeleteCampaign: (id: string) => {
+    return API.delete(`/api/Campaign/${id}`);
+  },
 };

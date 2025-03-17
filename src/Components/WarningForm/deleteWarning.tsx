@@ -10,15 +10,20 @@ type Props = {
   onClose: () => void;
   isOpen: boolean;
   dataType?: string; //bảng lương || khác
-  idProject: string;
+  id: string;
 };
 
-const Warning: React.FC<Props> = ({ onClose, isOpen, dataType, idProject }) => {
+const Warning: React.FC<Props> = ({ onClose, isOpen, dataType, id }) => {
   const dispatch = useDispatch(); // Sử dụng useDispatch để gọi action
 
   const handleOnchange = () => {
-    console.log(idProject);
-    deleteProject();
+    console.log(id);
+    if (dataType === "campaign") {
+      DeleteCampaign();
+    } else if (dataType === "project") {
+      deleteProject();
+    }
+
     onClose();
   };
 
@@ -26,7 +31,7 @@ const Warning: React.FC<Props> = ({ onClose, isOpen, dataType, idProject }) => {
     setTokenHeader(sessionStorage.getItem("token"));
     try {
       const response = (await apiService.DeleteProject(
-        idProject
+        id
       )) as unknown as apiResponse<nullData>;
       if (!response) {
         throw new Error("Network response was not ok");
@@ -34,15 +39,36 @@ const Warning: React.FC<Props> = ({ onClose, isOpen, dataType, idProject }) => {
       onClose();
       // Gọi action để hiển thị thông báo
       dispatch(
-        noticeActions.setNotificationSuccess("Xoá bảng lương thành công")
+        noticeActions.setNotificationSuccess("Delete project successfully !")
       );
       dispatch(noticeActions.setIsShowNoticeSuccess(true));
     } catch (error) {
-      console.error("Lỗi delete bảng lương:", error);
+      console.error("Error:", error);
       // Sử dụng type assertion cho error
+      dispatch(noticeActions.setNotification("Fail"));
+      dispatch(noticeActions.setIsShowNotice(true));
+    } finally {
+    }
+  };
+  const DeleteCampaign = async () => {
+    setTokenHeader(sessionStorage.getItem("token"));
+    try {
+      const response = (await apiService.DeleteCampaign(
+        id
+      )) as unknown as apiResponse<nullData>;
+      if (!response) {
+        throw new Error("Network response was not ok");
+      }
+      onClose();
+      // Gọi action để hiển thị thông báo
       dispatch(
-        noticeActions.setNotification("Xoá bảng lương không thành công")
+        noticeActions.setNotificationSuccess("Delete campaign successfully !")
       );
+      dispatch(noticeActions.setIsShowNoticeSuccess(true));
+    } catch (error) {
+      console.error("Error:", error);
+      // Sử dụng type assertion cho error
+      dispatch(noticeActions.setNotification("Fail"));
       dispatch(noticeActions.setIsShowNotice(true));
     } finally {
     }
@@ -58,7 +84,7 @@ const Warning: React.FC<Props> = ({ onClose, isOpen, dataType, idProject }) => {
           <h1>Warning</h1>
           <div className="form-input">
             <h2>
-              Are you sure you want to delete{" "}
+              Are you sure you want to delete this{" "}
               {dataType ? dataType : "this information"}?
             </h2>
           </div>

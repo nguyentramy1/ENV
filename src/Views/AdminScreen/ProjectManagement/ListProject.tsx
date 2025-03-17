@@ -16,7 +16,7 @@ import Input from "../../../Components/Input/Input";
 import NoticeError from "../../../Components/Notification/ErrorAlert/NoticeError";
 import NoticeSuccess from "../../../Components/Notification/SuccessAlert/NoticeSuccess";
 import { noticeActions } from "../../../Reduxs/Notification/Notification";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { searchAction } from "../../../Reduxs/FilterTable/SearchSlice";
 import Pagination from "../../../Components/Pagination/Pagination-nonFunc";
 import DropDownField from "../../../Components/FieldDropDown/DropDownField";
@@ -236,8 +236,7 @@ const ListProject = () => {
           needNo={false}
           idSelect="id"
           editField="status"
-          dataTabletype="this project"
-          type="project"
+          dataTabletype="project"
           needDelete={true}
           needEdit={true}
           needViewResult={true}

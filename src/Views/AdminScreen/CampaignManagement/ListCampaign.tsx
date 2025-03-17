@@ -195,8 +195,7 @@ const ListCampaign = () => {
             needNo={false}
             idSelect="id"
             editField="status"
-            dataTabletype="this campaign"
-            type="campaign"
+            dataTabletype="campaign"
             needDelete={true}
             needEdit={true}
           />
