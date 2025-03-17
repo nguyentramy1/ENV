@@ -1,7 +1,12 @@
 import "./ListProject.scss";
 import { Plus, FileText } from "lucide-react";
 import Table from "../../../Components/Table/OtherType/TableCheckbox-delete";
-import { fakeData, tableHeaders, fakeCampaigns } from "../FixData";
+import {
+  fakeData,
+  tableHeaders,
+  fakeCampaigns,
+  fixedStatusAdmin,
+} from "../FixData";
 import { useCustomHeaders } from "./data/FakeHeader";
 import { useAppDispatch, useAppSelector } from "../../../store";
 import MultiDropDown, {
@@ -19,6 +24,9 @@ import useProjectData from "./data/DataListProject";
 import Button from "../../../Components/Button/Button";
 import FormAdd from "./Form/FormAdd";
 import ReactDOM from "react-dom";
+import { DatePicker } from "antd";
+import dayjs from "dayjs";
+import customParseFormat from "dayjs/plugin/customParseFormat";
 export interface Project {
   Id: string;
   UserId: string;
@@ -60,20 +68,32 @@ const ListProject = () => {
 
   // Trạng thái để lưu trữ các tùy chọn đã chọn
   const [SelectedCampain, setSelectedCampain] = useState<string[]>([]);
-  const [SelectedStartDate, setSelectedStartDate] = useState<optionType | null>(
+  const [SelectedStartDate, setSelectedStartDate] = useState<string | null>(
     null
   );
-  const [SelectedEndDate, setSelectedEndDate] = useState<optionType | null>(
-    null
-  );
-
+  const [SelectedEndDate, setSelectedEndDate] = useState<string | null>(null);
+  const [SelectedStatus, setSelectedStatus] = useState<optionType | null>(null);
   const setMultiCampaignDrop = (selectedOptions: optionType[]) => {
     const selectedValues = selectedOptions.map((option) => option.label);
     setSelectedCampain(selectedValues);
     dispatch(searchAction.setFilterMultiDrop(selectedOptions)); // Lưu tất cả các tùy chọn
     dispatch(searchAction.setCurrentPageIndexST(1)); // Đặt lại trang
   };
-
+  // Hàm xử lý khi chọn ngày
+  const handleDateChange = (date: any) => {
+    if (date) {
+      // Định dạng ngày thành chuỗi, ví dụ "DD/MM/YYYY"
+      const formattedDate = date.format("DD/MM/YYYY");
+      setSelectedStartDate(formattedDate);
+      //   console.log(formattedDate);
+    } else {
+      setSelectedStartDate(null); // Nếu người dùng xóa ngày
+    }
+  };
+  dayjs.extend(customParseFormat);
+  const parseDate = (dateString: string | null) => {
+    return dateString ? dayjs(dateString, "DD/MM/YYYY") : null;
+  };
   //pagination
 
   const currentPageIndex = useAppSelector(
@@ -138,11 +158,11 @@ const ListProject = () => {
       </div>
       <div className="content">List Project</div>
       <div className="filter-container">
-        <div className="search-text">
+        <div className="search-text-campaign">
           <Input onChange={setSearch} placeHolder="Find..." value={search} />
         </div>
         <div className="search-dropdown">
-          <div className="dropdown-container">
+          <div className="dropdown-container-campaign">
             <div className="dropdown-area">
               <MultiDropDown
                 options={CampaignOptions}
@@ -161,26 +181,26 @@ const ListProject = () => {
               />
             </div>
             <div className="dropdown-area">
-              <DropDownField
-                options={CampaignOptions}
-                onChange={setSelectedStartDate}
-                selected={SelectedStartDate?.label}
-                placeHolder={"Start form"}
+              <DatePicker
+                onChange={handleDateChange}
+                value={parseDate(SelectedStartDate)}
+                placeholder="Start date"
+                format="DD/MM/YYYY"
+              />
+            </div>
+            <div className="dropdown-area">
+              <DatePicker
+                onChange={handleDateChange}
+                value={parseDate(SelectedEndDate)}
+                placeholder="End date"
+                format="DD/MM/YYYY"
               />
             </div>
             <div className="dropdown-area">
               <DropDownField
-                options={CampaignOptions}
-                onChange={setSelectedEndDate}
-                selected={SelectedEndDate?.label}
-                placeHolder={"Start form"}
-              />
-            </div>
-            <div className="dropdown-area">
-              <DropDownField
-                options={CampaignOptions}
-                onChange={setSelectedEndDate}
-                selected={SelectedEndDate?.label}
+                options={fixedStatusAdmin}
+                onChange={setSelectedStatus}
+                selected={SelectedStatus?.label}
                 placeHolder={"Status"}
               />
             </div>

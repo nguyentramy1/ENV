@@ -56,7 +56,7 @@ const FormPending: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
     title: Title.trim(),
     logo: Title.trim(),
     description: description.trim(),
-    owner: FullName.trim(),
+    owner: ProjectData?.owner || "",
     campaignTitle: SelectedCampaign?.label || "",
     duration: duration.trim(),
     startDate: startDate || "",
