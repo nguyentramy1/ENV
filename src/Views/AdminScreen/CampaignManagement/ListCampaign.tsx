@@ -18,7 +18,7 @@ import ReactDOM from "react-dom";
 import { fixedStatusXCampaign } from "../FixData";
 import useDataListCampaign from "./Data/useDataListCampaign";
 import DatePicker from "antd/es/date-picker";
-import dayjs, { OptionType } from "dayjs";
+import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 
 const ListCampaign = () => {
@@ -186,22 +186,24 @@ const ListCampaign = () => {
         </div>
       </div>
       <div className="table-area">
-        <Table
-          data={ListCampaign} // Đảm bảo luôn là mảng
-          headers={headersCustom}
-          amountDataPerPage={5}
-          needNo={false}
-          idSelect="id"
-          editField="status"
-          dataTabletype="this campaign"
-          type="campaign"
-          needDelete={true}
-          needEdit={true}
-        />
+        <div className="wrap-table">
+          <Table
+            data={ListCampaign} // Đảm bảo luôn là mảng
+            headers={headersCustom}
+            amountDataPerPage={5}
+            needNo={false}
+            idSelect="id"
+            editField="status"
+            dataTabletype="this campaign"
+            type="campaign"
+            needDelete={true}
+            needEdit={true}
+          />
+        </div>
 
         <Pagination
           totalData={TotalCount ?? 0}
-          AmountDataPerPage={7}
+          AmountDataPerPage={10}
           currentPageIndex={currentPageIndex}
           // onPageChange={setCurrentPageIndex}
           refresh={refetch}

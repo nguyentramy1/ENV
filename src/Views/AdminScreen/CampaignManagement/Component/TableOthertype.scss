@@ -23,7 +23,7 @@
       text-align: left;
       font-size: 14px;
       height: 32.2px;
-      padding: 10px 15px; // Thêm padding cho td
+      padding: 5px; // Thêm padding cho td
       // Sử dụng chiều rộng phần trăm
       color: #001f2d;
     }
@@ -53,6 +53,7 @@
         }
         td {
           border-bottom: 1px solid #ddd;
+
           // Nếu bạn muốn áp dụng trực tiếp lên span bên trong td
           span {
             display: inline-block; // Đảm bảo span hoạt động như một khối
@@ -79,26 +80,14 @@
             cursor: auto;
             background-color: transparent;
             transition: background-color 0.3s ease, color 0.3s ease;
-            .Pending {
-              color: #192cff;
+            .Ongoing {
+              color: #237bff;
               font-size: 14px;
-              font-weight: 700;
               cursor: pointer;
             }
             .Completed {
-              color: #0fa10a;
+              color: #237bff;
               font-size: 14px;
-              font-weight: 400;
-            }
-            .InProgress {
-              color: #fca000;
-              font-size: 14px;
-              font-weight: 400;
-            }
-            .Rejected {
-              color: #ff1900;
-              font-size: 14px;
-              font-weight: 400;
             }
           }
           .delete-button:hover {

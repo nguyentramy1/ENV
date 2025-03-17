@@ -136,7 +136,7 @@ const Table: React.FC<Props> = ({
                         label={
                           row.status === 0 ? (
                             <div
-                              className="Pending"
+                              className="Ongoing"
                               onClick={() => {
                                 handlePendingClick(row[idSelect]);
                               }}
@@ -147,7 +147,7 @@ const Table: React.FC<Props> = ({
                                 : row[header.value]}
                             </div>
                           ) : (
-                            <div className="InProgress">
+                            <div className="Completed">
                               Completed
                               {header.render
                                 ? header.render("")
