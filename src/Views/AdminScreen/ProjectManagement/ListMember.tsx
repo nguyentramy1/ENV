@@ -184,7 +184,7 @@ const ListMember = () => {
           editField="status"
           needEdit={false}
           needDelete={true}
-          type="member"
+          dataTabletype="member"
         />
         <Pagination
           totalData={TotalCount ?? 0}

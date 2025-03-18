@@ -6,8 +6,10 @@ import {
   ResponeProjectList,
 } from "../../../../AxiosConfig/DataType";
 import { useAppSelector } from "../../../../store";
+import { useDispatch } from "react-redux";
 
 const useProjectData = (pagesize: number) => {
+  const dispatch = useDispatch();
   const [ProjectData, setProjectData] = useState<ProjectList>([]);
   const [TotalCount, setTotalCount] = useState<number>();
   const [loading, setLoading] = useState(true);

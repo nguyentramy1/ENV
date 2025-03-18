@@ -1,12 +1,7 @@
 import "./ListProject.scss";
 import { Plus, FileText } from "lucide-react";
 import Table from "../../../Components/Table/OtherType/TableCheckbox-delete";
-import {
-  fakeData,
-  tableHeaders,
-  fakeCampaigns,
-  fixedStatusAdmin,
-} from "../FixData";
+import { fakeCampaigns, fixedStatusAdmin } from "../FixData";
 import { useCustomHeaders } from "./data/FakeHeader";
 import { useAppDispatch, useAppSelector } from "../../../store";
 import MultiDropDown, {
@@ -16,7 +11,7 @@ import Input from "../../../Components/Input/Input";
 import NoticeError from "../../../Components/Notification/ErrorAlert/NoticeError";
 import NoticeSuccess from "../../../Components/Notification/SuccessAlert/NoticeSuccess";
 import { noticeActions } from "../../../Reduxs/Notification/Notification";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { searchAction } from "../../../Reduxs/FilterTable/SearchSlice";
 import Pagination from "../../../Components/Pagination/Pagination-nonFunc";
 import DropDownField from "../../../Components/FieldDropDown/DropDownField";
@@ -27,6 +22,7 @@ import ReactDOM from "react-dom";
 import { DatePicker } from "antd";
 import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
+import useDataListCampaign from "../CampaignManagement/Data/useDataListCampaign";
 export interface Project {
   Id: string;
   UserId: string;
@@ -55,11 +51,13 @@ const ListProject = () => {
     dispatch(noticeActions.setIsShowNotice(false));
     dispatch(noticeActions.setIsShowNoticeSuccess(false));
   };
-  const { ProjectData, refetch, TotalCount } = useProjectData(10);
+  const { ProjectData, refetch, TotalCount } = useProjectData(11);
+  useDataListCampaign(10);
   /// filter
   const [search, setTextSearch] = useState("");
-  const CampaignOptions = fakeCampaigns;
-
+  const campaignOption = useAppSelector(
+    (state) => state.CampaignStore.CampaignOption
+  );
   const setSearch = (e: string) => {
     setTextSearch(e);
     dispatch(searchAction.setCurrentPageIndexST(1));
@@ -165,7 +163,7 @@ const ListProject = () => {
           <div className="dropdown-container-campaign">
             <div className="dropdown-area">
               <MultiDropDown
-                options={CampaignOptions}
+                options={campaignOption}
                 onChange={setMultiCampaignDrop}
                 selected={
                   dropData
@@ -229,19 +227,20 @@ const ListProject = () => {
         </div>
       </div>
       <div className="table-area">
-        <Table
-          data={ProjectData} // Đảm bảo luôn là mảng
-          headers={headersCustom}
-          amountDataPerPage={5}
-          needNo={false}
-          idSelect="id"
-          editField="status"
-          dataTabletype="this project"
-          type="project"
-          needDelete={true}
-          needEdit={true}
-          needViewResult={true}
-        />
+        <div className="wrap-table">
+          <Table
+            data={ProjectData} // Đảm bảo luôn là mảng
+            headers={headersCustom}
+            amountDataPerPage={5}
+            needNo={false}
+            idSelect="id"
+            editField="status"
+            dataTabletype="project"
+            needDelete={true}
+            needEdit={true}
+            needViewResult={true}
+          />
+        </div>
 
         <Pagination
           totalData={TotalCount ?? 0}

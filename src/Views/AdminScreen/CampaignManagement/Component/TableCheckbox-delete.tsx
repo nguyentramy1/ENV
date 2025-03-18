@@ -25,7 +25,6 @@ type Props = {
   idTable?: number;
   needEdit?: boolean;
   needDelete?: boolean;
-  type: string;
 };
 
 const Table: React.FC<Props> = ({
@@ -38,7 +37,6 @@ const Table: React.FC<Props> = ({
   idSelect,
   needEdit,
   needDelete,
-  type,
 }) => {
   const currentIndex = useAppSelector(
     (state) => state.searchStore.currentPageIndexST
@@ -67,21 +65,6 @@ const Table: React.FC<Props> = ({
       // console.log("id để update", id);
       setIdEdit(id);
       setIsEdit(true);
-    } else {
-      console.error("ID bị thiếu!");
-    }
-  };
-  const handlePendingClick = (id?: string) => {
-    if (id && id !== "") {
-      if (type === "member") {
-        console.log("delete", IsDelete);
-        setIdEdit(id);
-        setIsApproveMem(true);
-      } else if (type === "project") {
-        console.log("delete", IsDelete);
-        setIdEdit(id);
-        setIsPending(true);
-      }
     } else {
       console.error("ID bị thiếu!");
     }
@@ -135,12 +118,7 @@ const Table: React.FC<Props> = ({
                         onClick={() => {}}
                         label={
                           row.status === 0 ? (
-                            <div
-                              className="Ongoing"
-                              onClick={() => {
-                                handlePendingClick(row[idSelect]);
-                              }}
-                            >
+                            <div className="Ongoing">
                               Ongoing
                               {header.render
                                 ? header.render("")
@@ -213,7 +191,7 @@ const Table: React.FC<Props> = ({
           isOpen={IsDelete}
           onClose={handleCloseModal}
           dataType={dataTabletype}
-          idProject={currentIdToDelete?.toString() ?? ""}
+          id={currentIdToDelete?.toString() ?? ""}
         />,
         document.body
       )}

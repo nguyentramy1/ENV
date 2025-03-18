@@ -76,7 +76,9 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
     setEndDate(e);
   };
   const dispatch = useDispatch(); // Sử dụng useDispatch để gọi action
-  const fullname = useAppSelector((state) => state.ProfileStore.fullname);
+  const campaignOption = useAppSelector(
+    (state) => state.CampaignStore.CampaignOption
+  );
   const IDUser = useAppSelector((state) => state.ProfileStore.userId);
 
   const handleOnchange = () => {
@@ -245,7 +247,7 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
                       Campaign<span style={{ color: "red" }}>*</span>
                     </h2>
                     <DropDownField
-                      options={fakeCampaigns}
+                      options={campaignOption}
                       onChange={setSelectedCampaign}
                       selected={SelectedCampaign?.label}
                       placeHolder={"Choose campaign"}

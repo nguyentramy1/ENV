@@ -75,6 +75,9 @@ export const apiService = {
   getListCampaign: (data: { pageIndex: number; pageSize: number }) => {
     return API.post("/api/Campaign/filter", data);
   },
+  getCampaign: (id: string) => {
+    return API.get(`/api/Campaign/${id}`);
+  },
   addCampaign: (data: {
     title: string;
     description: string;
@@ -86,5 +89,24 @@ export const apiService = {
     status: number;
   }) => {
     return API.post("/api/Campaign/add", data);
+  },
+  editCampaign: (
+    id: string,
+    data: {
+      id: string;
+      title: string;
+      description: string;
+      mainOwner: string;
+      contactNumber: string;
+      projectAmount: number;
+      startDate: string;
+      endDate: string;
+      status: number;
+    }
+  ) => {
+    return API.put(`/api/Campaign/edit/${id}`, data);
+  },
+  DeleteCampaign: (id: string) => {
+    return API.delete(`/api/Campaign/${id}`);
   },
 };

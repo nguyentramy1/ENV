@@ -54,7 +54,22 @@ const ListCampaign = () => {
   const [SelectedEndDate, setSelectedEndDate] = useState<string | null>(null);
   const [Status, setStatus] = useState<optionType | null>(null);
   // Hàm xử lý khi chọn ngày
-  const handleDateChange = (date: any) => {
+  const handleEndDateChange = (date: any) => {
+    if (date) {
+      // Định dạng ngày thành chuỗi, ví dụ "DD/MM/YYYY"
+      const formattedDate = date.format("DD/MM/YYYY");
+      setSelectedEndDate(formattedDate);
+      //   console.log(formattedDate);
+    } else {
+      setSelectedEndDate(null); // Nếu người dùng xóa ngày
+    }
+  };
+  dayjs.extend(customParseFormat);
+  const parseDate = (dateString: string | null) => {
+    return dateString ? dayjs(dateString, "DD/MM/YYYY") : null;
+  };
+
+  const handleStartDateChange = (date: any) => {
     if (date) {
       // Định dạng ngày thành chuỗi, ví dụ "DD/MM/YYYY"
       const formattedDate = date.format("DD/MM/YYYY");
@@ -63,10 +78,6 @@ const ListCampaign = () => {
     } else {
       setSelectedStartDate(null); // Nếu người dùng xóa ngày
     }
-  };
-  dayjs.extend(customParseFormat);
-  const parseDate = (dateString: string | null) => {
-    return dateString ? dayjs(dateString, "DD/MM/YYYY") : null;
   };
 
   //pagination
@@ -84,6 +95,7 @@ const ListCampaign = () => {
   };
   useEffect(() => {
     if (fetched) {
+      refetch();
       setFetched(false); // Reset after fetching
     }
   }, [fetched]);
@@ -139,7 +151,7 @@ const ListCampaign = () => {
           <div className="dropdown-container-campaign">
             <div className="dropdown-area">
               <DatePicker
-                onChange={handleDateChange}
+                onChange={handleStartDateChange}
                 value={parseDate(SelectedStartDate)}
                 placeholder="Start date"
                 format="DD/MM/YYYY"
@@ -147,7 +159,7 @@ const ListCampaign = () => {
             </div>
             <div className="dropdown-area">
               <DatePicker
-                onChange={handleDateChange}
+                onChange={handleEndDateChange}
                 value={parseDate(SelectedEndDate)}
                 placeholder="End date"
                 format="DD/MM/YYYY"
@@ -194,8 +206,7 @@ const ListCampaign = () => {
             needNo={false}
             idSelect="id"
             editField="status"
-            dataTabletype="this campaign"
-            type="campaign"
+            dataTabletype="campaign"
             needDelete={true}
             needEdit={true}
           />

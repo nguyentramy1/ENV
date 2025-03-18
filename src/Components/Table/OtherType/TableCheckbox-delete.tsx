@@ -22,14 +22,13 @@ type Props = {
   amountDataPerPage: number;
   hiddenColumns?: string[];
   needNo?: boolean;
-  dataTabletype?: string;
+  dataTabletype: string;
   editField?: string;
   idSelect: string;
   idTable?: number;
   needEdit?: boolean;
   needDelete?: boolean;
   needViewResult?: boolean;
-  type: string;
 };
 
 const Table: React.FC<Props> = ({
@@ -43,7 +42,6 @@ const Table: React.FC<Props> = ({
   needEdit,
   needDelete,
   needViewResult,
-  type,
 }) => {
   const currentIndex = useAppSelector(
     (state) => state.searchStore.currentPageIndexST
@@ -78,11 +76,11 @@ const Table: React.FC<Props> = ({
   };
   const handlePendingClick = (id?: string) => {
     if (id && id !== "") {
-      if (type === "member") {
+      if (dataTabletype === "member") {
         console.log("delete", IsDelete);
         setIdEdit(id);
         setIsApproveMem(true);
-      } else if (type === "project") {
+      } else if (dataTabletype === "project") {
         console.log("delete", IsDelete);
         setIdEdit(id);
         setIsPending(true);
@@ -246,7 +244,7 @@ const Table: React.FC<Props> = ({
           isOpen={IsDelete}
           onClose={handleCloseModal}
           dataType={dataTabletype}
-          idProject={currentIdToDelete?.toString() ?? ""}
+          id={currentIdToDelete?.toString() ?? ""}
         />,
         document.body
       )}
