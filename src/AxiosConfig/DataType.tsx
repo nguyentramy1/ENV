@@ -79,3 +79,8 @@ export type resultType = {
 };
 
 export interface nullData {}
+export interface Option {
+  value: string;
+  label: string;
+  active?: boolean;
+}

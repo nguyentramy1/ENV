@@ -9,6 +9,7 @@ import { noticeReducer } from "./Reduxs/Notification/Notification";
 import { NotiFormReducer } from "./Reduxs/NotiForm/NotificationSlice";
 import { dropDownReducer } from "./Reduxs/FilterTable/DropDownSlice";
 import { profileReducer } from "./Reduxs/UserInfor/ProfileSlice";
+import { CampaignReducer } from "./Reduxs/OptionDropdown/CampaignSlice";
 export const store = configureStore({
   reducer: {
     searchStore: searchReducer,
@@ -20,6 +21,7 @@ export const store = configureStore({
     NotiFormStore: NotiFormReducer,
     ProfileStore: profileReducer,
     statusMenuStore: statusMenuReducer,
+    CampaignStore: CampaignReducer,
   },
 });
 

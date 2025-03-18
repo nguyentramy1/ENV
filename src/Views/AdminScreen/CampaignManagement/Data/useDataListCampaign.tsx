@@ -6,8 +6,11 @@ import {
   apiResponseListData,
 } from "../../../../AxiosConfig/DataType";
 import { useAppSelector } from "../../../../store";
+import { CampaignAction } from "../../../../Reduxs/OptionDropdown/CampaignSlice";
+import { useDispatch } from "react-redux";
 
 const useDataListCampaign = (pagesize: number) => {
+  const dispatch = useDispatch();
   const [ListCampaign, setListCampaign] = useState<Campaign[]>([]);
   const [TotalCount, setTotalCount] = useState<number>();
   const [loading, setLoading] = useState(true);
@@ -27,6 +30,12 @@ const useDataListCampaign = (pagesize: number) => {
       if (response?.statusCode && response.data) {
         setListCampaign(response.data.items);
         setTotalCount(response.data.totalCount);
+        const campaign = response.data.items.map((campaign) => ({
+          value: campaign.id,
+          label: campaign.title,
+          active: campaign.status === 0,
+        }));
+        dispatch(CampaignAction.setCampaignOption(campaign));
       } else {
         setError(response?.message || "Failed to load project list");
       }

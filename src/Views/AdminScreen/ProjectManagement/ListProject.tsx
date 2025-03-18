@@ -1,12 +1,7 @@
 import "./ListProject.scss";
 import { Plus, FileText } from "lucide-react";
 import Table from "../../../Components/Table/OtherType/TableCheckbox-delete";
-import {
-  fakeData,
-  tableHeaders,
-  fakeCampaigns,
-  fixedStatusAdmin,
-} from "../FixData";
+import { fakeCampaigns, fixedStatusAdmin } from "../FixData";
 import { useCustomHeaders } from "./data/FakeHeader";
 import { useAppDispatch, useAppSelector } from "../../../store";
 import MultiDropDown, {
@@ -27,6 +22,7 @@ import ReactDOM from "react-dom";
 import { DatePicker } from "antd";
 import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
+import useDataListCampaign from "../CampaignManagement/Data/useDataListCampaign";
 export interface Project {
   Id: string;
   UserId: string;
@@ -56,6 +52,7 @@ const ListProject = () => {
     dispatch(noticeActions.setIsShowNoticeSuccess(false));
   };
   const { ProjectData, refetch, TotalCount } = useProjectData(10);
+  useDataListCampaign(10);
   /// filter
   const [search, setTextSearch] = useState("");
   const CampaignOptions = fakeCampaigns;
