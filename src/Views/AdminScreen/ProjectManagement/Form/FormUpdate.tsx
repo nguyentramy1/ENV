@@ -10,16 +10,18 @@ import Input from "../../../../Components/Input/Input";
 import DropDownField, {
   optionType,
 } from "../../../../Components/FieldDropDown/DropDownField";
-
+import customParseFormat from "dayjs/plugin/customParseFormat";
+import dayjs from "dayjs";
 import {
   fixedStatus,
-  fakeCampaigns,
   fixedStatusAdmin,
   fixedStatusPending,
   fixedStatusReject,
 } from "../../FixData";
 import useOneProjectData from "../data/DataProject";
 import ImageBg from "../../../../Assets/Image/Image-Bg.svg";
+import { useAppSelector } from "../../../../store";
+import { DatePicker } from "antd";
 type Props = {
   onClose: () => void;
   isOpen: boolean;
@@ -41,7 +43,9 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
   const [SelectedStatus, setSelectedStatus] = useState<optionType | null>(null);
   const [description, setTexDescription] = useState("");
   const [IdUser, setIdUser] = useState("");
-  const [FullName, setFullName] = useState("");
+  const campaignOption = useAppSelector(
+    (state) => state.CampaignStore.CampaignOption
+  );
   const statusValue = SelectedStatus?.value
     ? Number(SelectedStatus.value)
     : null;
@@ -64,39 +68,42 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
     setTexDescription(e);
   };
 
-  const setStartdate = (e: string) => {
-    // Kiểm tra tính hợp lệ của ngày
-    const date = new Date(e);
-    if (isNaN(date.getTime())) {
-      console.error("Ngày không hợp lệ");
-      return; // Ngày không hợp lệ, không cập nhật state
+  // Hàm xử lý khi chọn ngày
+  const handleStartDateChange = (date: any) => {
+    if (date) {
+      // Định dạng ngày thành chuỗi, ví dụ "DD/MM/YYYY"
+      const formattedDate = date.format("DD/MM/YYYY");
+      setStartDate(formattedDate);
+      //   console.log(formattedDate);
+    } else {
+      setStartDate(null); // Nếu người dùng xóa ngày
+    }
+  };
+  const handleEndDateChange = (date: any) => {
+    if (date) {
+      // Định dạng ngày thành chuỗi, ví dụ "DD/MM/YYYY"
+      const formattedDate = date.format("DD/MM/YYYY");
+      setEndDate(formattedDate);
+      //   console.log(formattedDate);
+    } else {
+      setEndDate(null); // Nếu người dùng xóa ngày
+    }
+  };
+  dayjs.extend(customParseFormat);
+  // Hàm phân tích ngày từ định dạng ISO hoặc DD/MM/YYYY
+  const parseDate = (dateString: string | null) => {
+    if (!dateString) return null;
+
+    // Thử phân tích định dạng ISO (YYYY-MM-DDTHH:mm:ss)
+    let parsed = dayjs(dateString);
+    if (parsed.isValid()) {
+      return parsed;
     }
 
-    // Nếu ngày hợp lệ, cập nhật state
-    setStartDate(e);
+    // Nếu không phải ISO, thử phân tích định dạng DD/MM/YYYY
+    parsed = dayjs(dateString, "DD/MM/YYYY", true);
+    return parsed.isValid() ? parsed : null;
   };
-  const setEnddate = (e: string) => {
-    // Kiểm tra tính hợp lệ của ngày
-    const date = new Date(e);
-    if (isNaN(date.getTime())) {
-      console.error("Ngày không hợp lệ");
-      return; // Ngày không hợp lệ, không cập nhật state
-    }
-
-    // Nếu ngày hợp lệ, cập nhật state
-    setEndDate(e);
-  };
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    if (isNaN(date.getTime())) {
-      console.error("Ngày không hợp lệ:", dateString);
-      return null;
-    }
-    return date.toISOString().split("T")[0]; // Cắt phần thời gian, chỉ lấy "yyyy-MM-dd"
-  };
-  // const fullname = useAppSelector((state) => state.ProfileStore.fullname);
-  // const IDUser = useAppSelector((state) => state.ProfileStore.userId);
-  const [initialData, setInitialData] = useState({} as typeof data);
 
   const ClosedModal = () => {
     setSelectedStatus(null);
@@ -119,8 +126,10 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
     owner: Owner.trim(),
     campaignTitle: SelectedCampaign?.label || "",
     duration: duration.trim(),
-    startDate: startDate || "",
-    endDate: endDate || "",
+    startDate: startDate
+      ? dayjs(startDate, "DD/MM/YYYY").format("YYYY-MM-DD")
+      : "",
+    endDate: endDate ? dayjs(endDate, "DD/MM/YYYY").format("YYYY-MM-DD") : "",
     address: address.trim(),
     limitedMember: limitedMember || 0,
     member: ProjectData?.member || 0,
@@ -175,7 +184,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
       setTexTitle(ProjectData.title);
       setAddress(ProjectData.address);
       setDuration(ProjectData.duration);
-      const foundCampaign = fakeCampaigns.find(
+      const foundCampaign = campaignOption.find(
         (c) =>
           c.label.toLocaleLowerCase().trim() ===
           ProjectData.campaignTitle?.toLocaleLowerCase().trim()
@@ -191,59 +200,50 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
 
       // Cập nhật limitedMember (tránh lỗi undefined hoặc null)
       setLimittedMember(ProjectData.limitedMember ?? 0);
-      setStartDate(
-        ProjectData.startDate ? formatDate(ProjectData.startDate) : ""
-      );
-      setEndDate(ProjectData.endDate ? formatDate(ProjectData.endDate) : "");
+      if (ProjectData.startDate) {
+        const parsedStartDate = parseDate(ProjectData.startDate);
+        if (parsedStartDate) {
+          handleStartDateChange(parsedStartDate);
+        } else {
+          setStartDate(null);
+        }
+      } else {
+        setStartDate(null);
+      }
+      if (ProjectData.endDate) {
+        const parsedEndDate = parseDate(ProjectData.endDate);
+        if (parsedEndDate) {
+          handleEndDateChange(parsedEndDate);
+        } else {
+          setEndDate(null);
+        }
+      } else {
+        setEndDate(null);
+      }
       setDescription(ProjectData.description);
       setIdUser(ProjectData.userId);
-      setFullName(ProjectData.owner);
-      //set vào biến
-      const formattedData = {
-        id: idProject,
-        title: ProjectData.title || "",
-        logo: ProjectData.title || "",
-        description: ProjectData.description || "",
-        owner: ProjectData.owner,
-        campaignTitle: ProjectData.campaignTitle || "",
-        duration: ProjectData.duration || "",
-        startDate: formatDate(ProjectData.startDate) ?? "", // Chắc chắn giá trị luôn là string
-        endDate: formatDate(ProjectData.endDate) ?? "", // Chắc chắn giá trị luôn là string
-        address: ProjectData.address || "",
-        limitedMember: ProjectData.limitedMember || 0,
-        member: ProjectData.member,
-        status: ProjectData.status || 0,
-        userId: ProjectData.userId,
-        campaignId: ProjectData.campaignId,
-      };
-
-      setInitialData(formattedData);
+      setTexOwner(ProjectData.owner);
     }
-  }, [ProjectData]); // Chạy lại khi ProjectData thay đổi
+  }, [isOpen, ProjectData]); // Chạy lại khi ProjectData thay đổi
   const hasChanges = () => {
-    // console.log("data", data);
-    // console.log("data ban đầu", initialData);
     return (
-      Title !== initialData.title ||
-      Owner !== initialData.owner ||
-      description !== initialData.description ||
-      SelectedCampaign?.label !== initialData.campaignTitle ||
-      duration !== initialData.duration ||
-      startDate !== initialData.startDate ||
-      endDate !== initialData.endDate ||
-      address !== initialData.address ||
-      limitedMember !== initialData.limitedMember ||
+      Title !== ProjectData?.title ||
+      Owner !== ProjectData?.owner ||
+      description !== ProjectData?.description ||
+      SelectedCampaign?.label !== ProjectData?.campaignTitle ||
+      duration !== ProjectData?.duration ||
+      startDate !== ProjectData?.startDate ||
+      endDate !== ProjectData?.endDate ||
+      address !== ProjectData?.address ||
+      limitedMember !== ProjectData?.limitedMember ||
       SelectedStatus?.label !==
-        (initialData.status !== undefined
-          ? statusLabels[initialData.status]
+        (ProjectData?.status !== undefined
+          ? statusLabels[ProjectData?.status]
           : "")
     );
   };
   const handleOnchange = () => {
     console.log("Data to updtae", data);
-    console.log("data ban đầu", initialData);
-    // console.log("status", ProjectData?.status);
-
     Editproject();
   };
   return (
@@ -323,7 +323,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       Campaign<span style={{ color: "red" }}>*</span>
                     </h2>
                     <DropDownField
-                      options={fakeCampaigns}
+                      options={campaignOption}
                       onChange={setSelectedCampaign}
                       selected={SelectedCampaign?.label}
                       placeHolder="Choose campaign"
@@ -375,22 +375,22 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                     <h2>
                       Start date<span style={{ color: "red" }}>*</span>
                     </h2>
-                    <Input
-                      onChange={setStartdate}
-                      placeHolder=""
-                      value={startDate ? startDate : ""}
-                      type="date"
+                    <DatePicker
+                      onChange={handleStartDateChange}
+                      value={parseDate(startDate)}
+                      placeholder="Start date"
+                      format="DD/MM/YYYY"
                     />
                   </div>
                   <div className="item-input">
                     <h2>
                       End date<span style={{ color: "red" }}>*</span>
                     </h2>
-                    <Input
-                      onChange={setEnddate}
-                      placeHolder=""
-                      value={endDate ? endDate : ""}
-                      type="date"
+                    <DatePicker
+                      onChange={handleEndDateChange}
+                      value={parseDate(endDate)}
+                      placeholder="End date"
+                      format="DD/MM/YYYY"
                     />
                   </div>
                 </div>

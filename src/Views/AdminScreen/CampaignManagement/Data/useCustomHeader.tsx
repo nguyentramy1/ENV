@@ -50,7 +50,7 @@ export const useCustomHeaders = (
             display: "block",
           }}
         >
-          {e.title}
+          {e.description}
         </span>
       ),
     },

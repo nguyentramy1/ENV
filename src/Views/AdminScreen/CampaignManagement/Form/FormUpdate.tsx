@@ -144,7 +144,7 @@ const FormUpdateCampaign: React.FC<Props> = ({ onClose, isOpen, id }) => {
     description: description.trim(),
     mainOwner: MainOwner.trim(),
     contactNumber: contactNumber.trim(),
-    projectAmount: 0,
+    projectAmount: CampaignData?.projectAmount ?? 0,
     startDate: startDate
       ? dayjs(startDate, "DD/MM/YYYY").format("YYYY-MM-DD")
       : "",
