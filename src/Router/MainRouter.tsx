@@ -14,6 +14,8 @@ import ReactDOM from "react-dom";
 import Notification from "../Components/NotifiicationForm";
 import { jwtDecode } from "jwt-decode";
 import { profileActions } from "../Reduxs/UserInfor/ProfileSlice";
+import HeaderNotLoggedIn from "../Layouts/Header/HeaderNotLoggedIn";
+import HeaderUser from "../Layouts/Header/HeaderUser";
 
 const MainRouter: React.FC = () => {
   const location = useLocation();
@@ -78,30 +80,6 @@ const MainRouter: React.FC = () => {
     (state) => state.authStore.role
   ).toLocaleLowerCase();
 
-  const [isFixed, setIsFixed] = useState(false);
-  // const mainRef = useRef<HTMLDivElement | null>(null);
-  // useEffect(() => {
-  //   const mainElement = mainRef.current;
-
-  //   if (!mainElement) return;
-
-  //   const handleScroll = () => {
-  //     console.log("Scroll position:", mainElement.scrollTop);
-  //     console.log(role)
-  //     if (mainElement.scrollTop > 55) {
-  //       setIsFixed(true);
-  //     } else {
-  //       setIsFixed(false);
-  //     }
-  //   };
-
-  //   mainElement.addEventListener("scroll", handleScroll);
-
-  //   return () => {
-  //     mainElement.removeEventListener("scroll", handleScroll);
-  //   };
-  // }, []);
-
   useEffect(() => {
     fetchingAuth();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -149,7 +127,7 @@ const MainRouter: React.FC = () => {
             </>
           ) : (
             <>
-              <Header />
+              <HeaderUser />
               <div className="content">
                 <div className={`menu`}>
                   <Menu />
@@ -173,7 +151,7 @@ const MainRouter: React.FC = () => {
           <>
             {isHomePage || isUse ? (
               <>
-                <Header />
+                <HeaderNotLoggedIn />
                 <div className="content">
                   <div className={`menu`}>
                     <Menu />
