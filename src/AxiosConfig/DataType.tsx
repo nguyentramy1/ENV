@@ -18,6 +18,25 @@ export interface Profile {
   fullname: string;
   userId: string;
 }
+export interface UserProfile {
+  id: string;
+  avatar: string;
+  status: number;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phoneNumber: string;
+  dateOfBirth: string;
+  gender: number;
+  address: string;
+  bio: string;
+  language: string;
+  education: string;
+  skill: string;
+  experience: string;
+  certificate: string;
+}
+
 export interface Project {
   id: string;
   title: string;

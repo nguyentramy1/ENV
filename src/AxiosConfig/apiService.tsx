@@ -1,3 +1,4 @@
+import { Upload } from "lucide-react";
 import API from "./axiosConfig";
 
 export const apiService = {
@@ -108,5 +109,40 @@ export const apiService = {
   },
   DeleteCampaign: (id: string) => {
     return API.delete(`/api/Campaign/${id}`);
+  },
+  //UserProfile
+  getListUserProfile: (data: { pageIndex: number; pageSize: number }) => {
+    return API.post("/api/UserProfile/filter", data);
+  },
+  getUserProfile: (id: string) => {
+    return API.get(`/api/UserProfile/${id}`);
+  },
+  UploadAvatar: (id: string, file: File) => {
+    return API.post(`/api/UserProfile/uploadAvatar/${id}`, file);
+  },
+  editUserProfile: (
+    id: string,
+    data: {
+      FirstName: string;
+      LastName: string;
+      DateOfBirth: string;
+      Gender: number;
+      Address: string;
+      PhoneNumber: string;
+      Email: string;
+      Bio: string;
+      Language: string;
+      Education: string;
+      Skill: string;
+      Experience: string;
+      Certificate: string;
+      AvatarFile: File;
+      // status: number;
+    }
+  ) => {
+    return API.put(`/api/UserProfile/edit/${id}`, data);
+  },
+  DeleteAvaterUserProfile: (id: string) => {
+    return API.delete(`/api/UserProfile/deleteAvatar?userId=${id}`);
   },
 };

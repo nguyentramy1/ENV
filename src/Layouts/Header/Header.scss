@@ -96,3 +96,110 @@
     }
   }
 }
+.header-user-container {
+  display: flex;
+  background: linear-gradient(
+      to right,
+      rgba(0, 11, 14, 0.7),
+      rgba(28, 180, 162, 0.7),
+      rgba(247, 255, 163, 0.7),
+      rgba(28, 180, 162, 0.7),
+      rgba(0, 11, 14, 0.7)
+    ),
+    url("../../Assets/Image/header-bg.jpg");
+  justify-content: space-between;
+  height: 55px;
+  padding: 0 20px 0 5px;
+  position: fixed;
+  z-index: 999999;
+  width: 100%;
+
+  .LogoWeb {
+    cursor: pointer;
+    margin-left: 10px;
+    height: 100%;
+    /* Để logo tự co theo chiều cao của header */
+    object-fit: contain;
+    /* Đảm bảo toàn bộ ảnh hiển thị mà không bị cắt */
+  }
+
+  .navigate-control {
+    transition: all 0.3s linear;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    justify-content: center;
+    margin: 10px;
+    gap: 8px;
+    p {
+      color: white;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .login-label {
+      transition: all 0.3s linear;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .Signup-label {
+      transition: all 0.3s linear;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+  }
+  .account-control {
+    transition: all 0.3s linear;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    justify-content: space-between;
+
+    p {
+      color: white;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .account-label {
+      transition: all 0.3s linear;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+
+      .ImgAccount {
+        mask-image: url(../../Assets/Image/account.svg);
+        mask-size: cover;
+        width: 32px;
+        height: auto;
+        background: white;
+        aspect-ratio: 1;
+        margin: 5px;
+        margin-left: 10px;
+      }
+    }
+
+    .logout-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+
+      .logoutIcon {
+        mask-image: url(../../Assets/Image/logout.svg);
+        mask-size: cover;
+        width: 32px;
+        height: auto;
+        background: white;
+        aspect-ratio: 1;
+        margin: 10px;
+        margin-left: 10px;
+      }
+    }
+  }
+}
