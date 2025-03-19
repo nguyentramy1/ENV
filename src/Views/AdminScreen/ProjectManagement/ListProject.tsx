@@ -53,7 +53,7 @@ const ListProject = () => {
     dispatch(noticeActions.setIsShowNoticeSuccess(false));
   };
   const { ProjectData, refetch, TotalCount } = useProjectData(10);
-
+  useDataListCampaign(10);
   /// filter
   const [search, setTextSearch] = useState("");
   const campaignOption = useAppSelector(

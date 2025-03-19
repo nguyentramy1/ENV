@@ -103,3 +103,8 @@ export interface Option {
   label: string;
   active?: boolean;
 }
+export interface Expense {
+  id: string;
+  projectId: string;
+  total: number;
+}

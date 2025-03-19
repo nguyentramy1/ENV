@@ -13,6 +13,7 @@ import ProjectPage from "../Views/UserScreen/All Project/ProjectPage";
 import MyProject from "../Views/UserScreen/My project/MyProject";
 import ListCampaign from "../Views/AdminScreen/CampaignManagement/ListCampaign";
 import MemberProfile from "../Views/AdminScreen/ProjectManagement/MemberProfile";
+import ListExpense from "../Views/AdminScreen/Expense/ListExpense";
 const routerManage = () => {
   const routerAdmin = [
     {
@@ -63,6 +64,10 @@ const routerManage = () => {
     {
       path: "/list-Campaign",
       element: <ListCampaign />,
+    },
+    {
+      path: "/list-budget",
+      element: <ListExpense />,
     },
   ];
   const routerUser = [

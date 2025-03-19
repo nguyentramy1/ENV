@@ -144,4 +144,7 @@ export const apiService = {
   DeleteAvaterUserProfile: (id: string) => {
     return API.delete(`/api/UserProfile/deleteAvatar?userId=${id}`);
   },
+  getListExpensive: (data: { pageIndex: number; pageSize: number }) => {
+    return API.post("/api/Expense/filter", data);
+  },
 };

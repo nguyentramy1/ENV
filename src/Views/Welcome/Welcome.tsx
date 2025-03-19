@@ -2,14 +2,13 @@ import React from "react";
 import "./Welcome.scss";
 import Button from "../../Components/Button/Button";
 import { useNavigate } from "react-router-dom";
-import useDataListCampaign from "../AdminScreen/CampaignManagement/Data/useDataListCampaign";
 
 const Welcome = () => {
   const navigate = useNavigate();
   const handleOnPress = () => {
     return alert("success!");
   };
-  useDataListCampaign(10);
+
   return (
     <div className="Welcome-container">
       <h1 className="title">Welcome !</h1>
