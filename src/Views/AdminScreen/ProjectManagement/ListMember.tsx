@@ -1,6 +1,11 @@
 import "./ListProject.scss";
 import Table from "../../../Components/Table/OtherType/TableCheckbox-delete";
-import { fakeData, tableHeaders, fakeCampaigns } from "../FixData";
+import {
+  fakeData,
+  tableHeaders,
+  fakeCampaigns,
+  fixedStatusMember,
+} from "../FixData";
 import { useAppDispatch, useAppSelector } from "../../../store";
 import MultiDropDown, {
   optionType,
@@ -17,6 +22,9 @@ import useProjectData from "./data/DataListProject";
 import Button from "../../../Components/Button/Button";
 import { Plus, FileText } from "lucide-react";
 import { useCustomHeaders } from "./data/FakeHeader";
+import { DatePicker } from "antd";
+import dayjs from "dayjs";
+import customParseFormat from "dayjs/plugin/customParseFormat";
 export interface Project {
   Id: string;
   UserId: string;
@@ -36,7 +44,9 @@ const ListMember = () => {
   const success = useAppSelector(
     (state) => state.noticeStore.notifiactionSuccess
   );
-
+  const campaignOption = useAppSelector(
+    (state) => state.CampaignStore.CampaignOption
+  );
   const isShowNoticeError = useAppSelector(
     (state) => state.noticeStore.isShowNotice
   );
@@ -50,7 +60,6 @@ const ListMember = () => {
 
   /// filter
   const [search, setTextSearch] = useState("");
-  const CampaignOptions = fakeCampaigns;
 
   const setSearch = (e: string) => {
     setTextSearch(e);
@@ -60,12 +69,11 @@ const ListMember = () => {
 
   // Trạng thái để lưu trữ các tùy chọn đã chọn
   const [SelectedCampain, setSelectedCampain] = useState<string[]>([]);
-  const [SelectedStartDate, setSelectedStartDate] = useState<optionType | null>(
+  const [SelectedStartDate, setSelectedStartDate] = useState<string | null>(
     null
   );
-  const [SelectedEndDate, setSelectedEndDate] = useState<optionType | null>(
-    null
-  );
+  const [SelectedStatus, setSelectedStatus] = useState<optionType | null>(null);
+  const [SelectedEndDate, setSelectedEndDate] = useState<string | null>(null);
 
   const setMultiCampaignDrop = (selectedOptions: optionType[]) => {
     const selectedValues = selectedOptions.map((option) => option.label);
@@ -75,6 +83,32 @@ const ListMember = () => {
   };
 
   const { TotalCount, refetch } = useProjectData(10);
+  // Hàm xử lý khi chọn ngày
+  const handleEndDateChange = (date: any) => {
+    if (date) {
+      // Định dạng ngày thành chuỗi, ví dụ "DD/MM/YYYY"
+      const formattedDate = date.format("DD/MM/YYYY");
+      setSelectedEndDate(formattedDate);
+      //   console.log(formattedDate);
+    } else {
+      setSelectedEndDate(null); // Nếu người dùng xóa ngày
+    }
+  };
+  dayjs.extend(customParseFormat);
+  const parseDate = (dateString: string | null) => {
+    return dateString ? dayjs(dateString, "DD/MM/YYYY") : null;
+  };
+
+  const handleStartDateChange = (date: any) => {
+    if (date) {
+      // Định dạng ngày thành chuỗi, ví dụ "DD/MM/YYYY"
+      const formattedDate = date.format("DD/MM/YYYY");
+      setSelectedStartDate(formattedDate);
+      //   console.log(formattedDate);
+    } else {
+      setSelectedStartDate(null); // Nếu người dùng xóa ngày
+    }
+  };
   //pagination
   const [windowDimensions, setWindowDimensions] = useState({
     width: window.innerWidth,
@@ -108,10 +142,10 @@ const ListMember = () => {
           <Input onChange={setSearch} placeHolder="Find..." value={search} />
         </div>
         <div className="search-dropdown">
-          <div className="dropdown-container">
+          <div className="dropdown-container-campaign">
             <div className="dropdown-area">
               <MultiDropDown
-                options={CampaignOptions}
+                options={campaignOption}
                 onChange={setMultiCampaignDrop}
                 selected={
                   dropData
@@ -127,26 +161,26 @@ const ListMember = () => {
               />
             </div>
             <div className="dropdown-area">
-              <DropDownField
-                options={CampaignOptions}
-                onChange={setSelectedStartDate}
-                selected={SelectedStartDate?.label}
-                placeHolder={"Start form"}
+              <DatePicker
+                onChange={handleStartDateChange}
+                value={parseDate(SelectedStartDate)}
+                placeholder="Start date"
+                format="DD/MM/YYYY"
+              />
+            </div>
+            <div className="dropdown-area">
+              <DatePicker
+                onChange={handleEndDateChange}
+                value={parseDate(SelectedEndDate)}
+                placeholder="End date"
+                format="DD/MM/YYYY"
               />
             </div>
             <div className="dropdown-area">
               <DropDownField
-                options={CampaignOptions}
-                onChange={setSelectedEndDate}
-                selected={SelectedEndDate?.label}
-                placeHolder={"Start form"}
-              />
-            </div>
-            <div className="dropdown-area">
-              <DropDownField
-                options={CampaignOptions}
-                onChange={setSelectedEndDate}
-                selected={SelectedEndDate?.label}
+                options={fixedStatusMember}
+                onChange={setSelectedStatus}
+                selected={SelectedStatus?.label}
                 placeHolder={"Status"}
               />
             </div>
@@ -175,23 +209,27 @@ const ListMember = () => {
         </div>
       </div>
       <div className="table-area">
-        <Table
-          data={fakeData}
-          headers={headersMember}
-          amountDataPerPage={5}
-          needNo={false}
-          idSelect="id"
-          editField="status"
-          needEdit={false}
-          needDelete={true}
-          dataTabletype="member"
-        />
-        <Pagination
-          totalData={TotalCount ?? 0}
-          AmountDataPerPage={AmountDataPerPage}
-          currentPageIndex={currentPageIndex}
-          refresh={refetch}
-        />
+        <div className="wrap-table">
+          <Table
+            data={fakeData}
+            headers={headersMember}
+            amountDataPerPage={5}
+            needNo={false}
+            idSelect="id"
+            editField="status"
+            needEdit={false}
+            needDelete={true}
+            dataTabletype="member"
+          />
+        </div>
+        <div className="wrap-pagination">
+          <Pagination
+            totalData={TotalCount ?? 0}
+            AmountDataPerPage={AmountDataPerPage}
+            currentPageIndex={currentPageIndex}
+            refresh={refetch}
+          />
+        </div>
       </div>
     </div>
   );

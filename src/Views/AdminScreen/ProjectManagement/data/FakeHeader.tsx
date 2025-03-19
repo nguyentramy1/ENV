@@ -12,6 +12,10 @@ export const useCustomHeaders = (
     navigate(`/ListMember/${id}`, { state: { id, name } });
   };
 
+  const handleNavigationProfile = (id: string, idProfile: string) => {
+    navigate(`/ProfileMember/${id}`, { state: { id, idProfile } });
+  };
+
   const headersCustom: headerType<Project>[] = [
     {
       label: "ID",
@@ -220,7 +224,14 @@ export const useCustomHeaders = (
           style={{
             width: "139px",
             display: "block",
+            color: "#038E54",
+            cursor: "pointer",
+            fontWeight: "600",
+            whiteSpace: "nowrap", // Ngăn không cho tên xuống dòng
+            overflow: "hidden", // Ẩn phần thừa
+            textOverflow: "ellipsis",
           }}
+          onClick={() => handleNavigationProfile(e.UserID, e.projectID)}
         >
           {e.UserID}
         </span>

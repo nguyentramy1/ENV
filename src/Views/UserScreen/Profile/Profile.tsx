@@ -3,24 +3,7 @@ import { useEffect, useState } from "react";
 import { FaEdit } from "react-icons/fa";
 import useUserProfile from "../Profile/useUserProfile";
 import { useAppSelector } from "../../../store";
-
-interface UserProfile {
-  id: string;
-  firstName: string;
-  lastName: string;
-  dateOfBirth: string;
-  gender: string;
-  address: string;
-  email: string;
-  phoneNumber: string;
-  avatarUrl: string;
-  education: string;
-  experience: string;
-  certificate: string;
-  skills: string;
-  language: string;
-  bio: string;
-}
+import { UserProfile } from "../../../AxiosConfig/DataType";
 
 const Profile = () => {
   const userId = useAppSelector((state) => state.ProfileStore.userId);
@@ -43,19 +26,21 @@ const Profile = () => {
     firstName: "",
     lastName: "",
     dateOfBirth: "",
-    gender: "Male",
+    gender: 2,
     address: "",
     email: "",
     phoneNumber: "",
-    avatarUrl: "",
+    avatar: "",
     education: "",
     experience: "",
     certificate: "",
-    skills: "",
-    language: "Vietnamese",
+    skill: "",
+    language: "",
     bio: "",
+    status: 0,
   });
-
+  const displayGender = (gender: number) =>
+    gender === 0 ? "Nam" : gender === 1 ? "Nữ" : gender === 2 ? "Khác" : "N/A";
   useEffect(() => {
     if (profile) {
       setFormData({
@@ -63,17 +48,18 @@ const Profile = () => {
         firstName: profile.firstName ?? "",
         lastName: profile.lastName ?? "",
         dateOfBirth: profile.dateOfBirth ?? "",
-        gender: profile.gender?.toString() ?? "Male",
+        gender: profile.gender ?? 2,
         address: profile.address ?? "",
         email: profile.email ?? "",
         phoneNumber: profile.phoneNumber ?? "",
-        avatarUrl: profile.avatarUrl ?? "",
+        avatar: profile.avatar ?? "",
         education: profile.education ?? "",
         experience: profile.experience ?? "",
         certificate: profile.certificate ?? "",
-        skills: profile.skill ?? "",
+        skill: profile.skill ?? "",
         language: profile.language ?? "Vietnamese",
         bio: profile.bio ?? "",
+        status: profile.status ?? 0,
       });
     }
   }, [profile]);
@@ -101,7 +87,7 @@ const Profile = () => {
       <div className="profile-header">
         <div className="avatar">
           <img
-            src={formData.avatarUrl || "/avatar-placeholder.png"}
+            src={formData.avatar || "/avatar-placeholder.png"}
             alt="Profile"
           />
         </div>
@@ -152,7 +138,7 @@ const Profile = () => {
               />
               <select
                 name="gender"
-                value={formData.gender}
+                value={displayGender(formData.gender)}
                 onChange={handleChange}
               >
                 <option value="Male">Male</option>
@@ -242,7 +228,7 @@ const Profile = () => {
             <input
               type="text"
               name="skills"
-              value={formData.skills}
+              value={formData.skill}
               onChange={handleChange}
             />
           </>
@@ -258,7 +244,7 @@ const Profile = () => {
               <strong>Certificate:</strong> {formData.certificate}
             </p>
             <p>
-              <strong>Skills:</strong> {formData.skills}
+              <strong>Skills:</strong> {formData.skill}
             </p>
           </>
         )}

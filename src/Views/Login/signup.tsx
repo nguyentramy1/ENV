@@ -20,7 +20,6 @@ const SignupPage: React.FC = () => {
   const [comfirmpassword, setComfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const dispatch = useDispatch();
   const {
     validUser,
     validPass,
@@ -127,7 +126,7 @@ const SignupPage: React.FC = () => {
                 <p>Username</p>
                 <Input
                   onChange={handleOnchangeUser}
-                  placeHolder="input-field-item"
+                  placeHolder="Username"
                   value={username}
                   onEnterPress={handleSignup}
                 />

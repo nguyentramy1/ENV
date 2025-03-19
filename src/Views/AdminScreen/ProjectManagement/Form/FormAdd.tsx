@@ -10,7 +10,7 @@ import Input from "../../../../Components/Input/Input";
 import DropDownField, {
   optionType,
 } from "../../../../Components/FieldDropDown/DropDownField";
-import { fixedStatusAdmin, fakeCampaigns } from "../../FixData";
+import { fixedStatusAdmin } from "../../FixData";
 import { useAppSelector } from "../../../../store";
 import ImageBg from "../../../../Assets/Image/Image-Bg.svg";
 
