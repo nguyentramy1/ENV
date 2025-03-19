@@ -22,7 +22,7 @@ const FormReason: React.FC<Props> = ({ onClose, isOpen, onSave }) => {
   };
 
   return (
-    <div className="Noti-delete">
+    <div className="Noti">
       <div
         className={`overlay ${isOpen ? "open" : "close"}`}
         onClick={ClosedModal}

@@ -112,7 +112,7 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
     endDate: endDate || "",
     address: address.trim(),
     limitedMember: limitedMember || 0,
-    member: 0,
+    member: 1,
     status: statusValue || 0,
     userId: IDUser,
     campaignId: SelectedCampaign?.value.toString() || "",
@@ -144,7 +144,6 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
       dispatch(noticeActions.setNotification(message));
       dispatch(noticeActions.setIsShowNotice(true));
     } finally {
-      refetch();
       ClosedModal();
     }
   };

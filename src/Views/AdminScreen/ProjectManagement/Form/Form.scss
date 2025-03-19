@@ -453,5 +453,149 @@
         }
       }
     }
+    .modal-link {
+      display: flex;
+      position: relative;
+      background: white;
+      flex-direction: column;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      max-width: 100%;
+      width: 350px;
+      transition: transform 0.3s ease;
+      top: 100px;
+      height: 170px;
+
+      &.open {
+        transform: translateY(-100px);
+      }
+
+      &.close {
+        transform: translateY(100px);
+      }
+
+      h1 {
+        font-size: 20px;
+        color: #1cb4a2;
+        padding-left: 10px;
+        font-size: 30px;
+        margin: 10px;
+      }
+
+      .form-container {
+        display: flex;
+        flex-direction: column; // Thay đổi để chứa input và nút
+        justify-content: center;
+        padding: 0 20px;
+
+        .form-link {
+          display: flex;
+          align-items: center;
+          position: relative;
+
+          h2 {
+            display: flex;
+            justify-content: start;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 400;
+            color: #038e54;
+          }
+
+          .input-container {
+            width: 300px;
+            border-left: none;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+
+            .ant-input {
+              border: 1px solid #d9d9d9; // Thêm viền mặc định cho input
+              border-radius: 4px;
+              padding: 4px 8px;
+            }
+            .link-display {
+              display: inline-block;
+              max-width: 260px; // Để lại chỗ cho icon
+              color: #1cb4a2;
+              text-decoration: underline;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+              padding: 4px 8px;
+            }
+            .edit-icon {
+              margin-left: 8px;
+              cursor: pointer;
+              color: #1cb4a2;
+              font-size: 18px;
+              transition: color 0.3s;
+
+              &:hover {
+                color: #12756a;
+              }
+            }
+          }
+        }
+
+        .form-btn {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 8px;
+          margin-top: 20px;
+
+          .btn-exit {
+            width: 100px;
+            background-color: #ffffff;
+            border: 1px solid #1cb4a2;
+            &:hover {
+              background-color: #ccc;
+            }
+            .label {
+              color: #1cb4a2;
+            }
+            &:disabled {
+              background: #71bab2;
+              .label {
+                color: #ffffff;
+              }
+              cursor: not-allowed;
+            }
+          }
+
+          .btn-delete {
+            width: 100px;
+            background-color: #1cb4a2;
+            &:hover {
+              background-color: #12756a;
+            }
+            &:disabled {
+              background: #71bab2;
+              .label {
+                color: #ffffff;
+              }
+              cursor: not-allowed;
+            }
+          }
+          .btn-ok {
+            width: 70px;
+            background-color: #1cb4a2;
+            &:hover {
+              background-color: #12756a;
+            }
+            &:disabled {
+              background: #71bab2;
+              .label {
+                color: #ffffff;
+              }
+              cursor: not-allowed;
+            }
+          }
+        }
+      }
+    }
   }
 }

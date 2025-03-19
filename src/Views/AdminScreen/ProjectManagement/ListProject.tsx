@@ -2,7 +2,7 @@ import "./ListProject.scss";
 import { Plus, FileText } from "lucide-react";
 import Table from "../../../Components/Table/OtherType/TableCheckbox-delete";
 import { fixedStatusAdmin } from "../FixData";
-import { useCustomHeaders } from "./data/FakeHeader";
+import { useCustomHeaders } from "./data/CustomHeader";
 import { useAppDispatch, useAppSelector } from "../../../store";
 import MultiDropDown, {
   optionType,
@@ -23,6 +23,7 @@ import { DatePicker } from "antd";
 import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 import useDataListCampaign from "../CampaignManagement/Data/useDataListCampaign";
+import FormGroupLink from "./Form/FormLinkGroupInf";
 export interface Project {
   Id: string;
   UserId: string;
@@ -52,7 +53,7 @@ const ListProject = () => {
     dispatch(noticeActions.setIsShowNoticeSuccess(false));
   };
   const { ProjectData, refetch, TotalCount } = useProjectData(10);
-  useDataListCampaign(10);
+
   /// filter
   const [search, setTextSearch] = useState("");
   const campaignOption = useAppSelector(
@@ -134,16 +135,20 @@ const ListProject = () => {
   }, [isShowNoticeError, isShowNoticeSuccess]);
   //modell
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [isOpenLink, setIsOpenLink] = useState<boolean>(false);
   const handleCloseModal = () => {
     setIsOpen(false);
+    setIsOpenLink(false);
   };
   const handleOpenAdd = () => {
     setIsOpen(true);
   };
-  const [GroupLink, setGroupLink] = useState("");
-  const handleOpenGroupLink = (groupLink: string) => {
+  const [GroupLink, setGroupLink] = useState<string>("");
+  const [OwnerID, setOwnerID] = useState<string>("");
+  const handleOpenGroupLink = (groupLink: string, OwnerID: string) => {
     setGroupLink(groupLink);
-    setIsOpen(true);
+    setOwnerID(OwnerID);
+    setIsOpenLink(true);
   };
   // Gọi useCustomHeaders trực tiếp trong thân component
   const { headersCustom } = useCustomHeaders(handleOpenGroupLink);
@@ -257,7 +262,6 @@ const ListProject = () => {
           totalData={TotalCount ?? 0}
           AmountDataPerPage={7}
           currentPageIndex={currentPageIndex}
-          // onPageChange={setCurrentPageIndex}
           refresh={refetch}
         />
       </div>
@@ -266,6 +270,16 @@ const ListProject = () => {
           isOpen={isOpen}
           onClose={handleCloseModal}
           refetch={refetch}
+        />,
+        document.body
+      )}
+      ,
+      {ReactDOM.createPortal(
+        <FormGroupLink
+          isOpen={isOpenLink}
+          onClose={handleCloseModal}
+          link={GroupLink}
+          ownerID={OwnerID}
         />,
         document.body
       )}

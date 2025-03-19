@@ -5,7 +5,7 @@ import "../ListProject.scss";
 import { Member, Project } from "../../../../AxiosConfig/DataType";
 
 export const useCustomHeaders = (
-  handleOpenGroupLink?: (link: string) => void
+  handleOpenGroupLink?: (link: string, OwnerID: string) => void
 ) => {
   const navigate = useNavigate();
   const handleNavigation = (id: string, name: string) => {
@@ -60,7 +60,9 @@ export const useCustomHeaders = (
             overflow: "hidden", // Ẩn phần thừa
             textOverflow: "ellipsis",
           }}
-          onClick={() => handleOpenGroupLink && handleOpenGroupLink(e.title)}
+          onClick={() =>
+            handleOpenGroupLink && handleOpenGroupLink(e.title, e.userId)
+          }
         >
           {e.title}
         </span>
