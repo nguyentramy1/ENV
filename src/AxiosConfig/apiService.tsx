@@ -137,7 +137,6 @@ export const apiService = {
       Experience: string;
       Certificate: string;
       AvatarFile: File;
-      // status: number;
     }
   ) => {
     return API.put(`/api/UserProfile/edit/${id}`, data);

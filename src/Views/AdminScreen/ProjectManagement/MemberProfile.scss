@@ -1,0 +1,115 @@
+.profileMember-container {
+  display: flex;
+  flex-direction: column;
+  margin: 20px;
+
+  .back {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+  }
+  .infor-container {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: center;
+    .general-infor {
+      border: 1px solid rgb(0, 0, 0, 1);
+      width: 350px;
+      height: 680px;
+      display: flex;
+      justify-content: flex-start;
+      border-radius: 8px;
+      flex-direction: column;
+      .wrap {
+        display: flex;
+        justify-content: center; /* Chỉ căn giữa .wrap theo chiều dọc */
+        margin: 10px;
+        .avatar {
+          padding: 10px;
+          background: #fff; /* Màu nền của khung */
+          border: 5px solid #ddd; /* Viền khung */
+          border-radius: 50%; /* Làm khung tròn */
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Hiệu ứng bóng */
+          display: inline-block; /* Đảm bảo khung bao quanh ảnh */
+          .rounded-image {
+            border-radius: 50% !important; /* Làm ảnh tròn */
+            object-fit: cover; /* Đảm bảo ảnh không bị méo, cắt phần thừa */
+          }
+        }
+      }
+
+      .text-infor {
+        font-size: 18px;
+        margin: 20px;
+        .item {
+          font-weight: 700;
+          margin: 10px;
+          span {
+            display: inline-block;
+            max-width: 100%;
+            word-wrap: break-word; // Cho phép xuống dòng khi vượt quá chiều rộng
+            // Bỏ overflow: hidden, text-overflow: ellipsis, white-space: nowrap
+          }
+        }
+      }
+    }
+    .bio-abilities {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      .bio {
+        border: 1px solid rgb(0, 0, 0, 1);
+        width: 700px;
+        height: 121px;
+        display: flex;
+        justify-content: flex-start;
+        border-radius: 8px;
+
+        .item {
+          font-weight: 700;
+          margin: 10px;
+          span {
+            display: inline-block;
+            max-width: 100%;
+            word-wrap: break-word; // Cho phép xuống dòng khi vượt quá chiều rộng
+            // Bỏ overflow: hidden, text-overflow: ellipsis, white-space: nowrap
+          }
+        }
+      }
+      .abilities {
+        border: 1px solid rgb(0, 0, 0, 1);
+        width: 700px;
+        height: 548px;
+        display: flex;
+        justify-content: flex-start;
+        flex-direction: column;
+        border-radius: 8px;
+        .title {
+          font-weight: 700;
+          margin: 10px;
+          font-size: 18px;
+        }
+        .wrap {
+          font-size: 18px;
+          padding-left: 30px;
+          .item {
+            display: flex;
+            justify-content: flex-start;
+            flex-direction: column;
+            font-weight: 700;
+            margin: 10px;
+            span {
+              display: inline-block;
+              max-width: 100%;
+              word-wrap: break-word; // Cho phép xuống dòng khi vượt quá chiều rộng
+              // Bỏ overflow: hidden, text-overflow: ellipsis, white-space: nowrap
+            }
+          }
+        }
+      }
+    }
+  }
+}

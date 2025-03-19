@@ -70,6 +70,7 @@ const LoginPage: React.FC = () => {
       dispatch(authActions.setRole(response.data.role));
       dispatch(profileActions.setUnique_name(decodedToken.unique_name));
       dispatch(profileActions.setUserId(decodedToken.userId));
+      console.log("userId", decodedToken.userId);
 
       sessionStorage.setItem("refreshToken", response.data.refreshToken);
       dispatch(authActions.setAuth(true));

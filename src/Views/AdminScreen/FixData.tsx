@@ -77,76 +77,6 @@ const fakeData = [
     ProjectRole: "Leader",
     status: 0,
   },
-  {
-    id: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    projectID: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    UserID: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    ProjectRole: "Leader",
-    status: 0,
-  },
-  {
-    id: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    projectID: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    UserID: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    ProjectRole: "Leader",
-    status: 0,
-  },
-  {
-    id: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    projectID: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    UserID: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    ProjectRole: "Leader",
-    status: 0,
-  },
-  {
-    id: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    projectID: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    UserID: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    ProjectRole: "Leader",
-    status: 0,
-  },
-  {
-    id: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    projectID: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    UserID: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    ProjectRole: "Leader",
-    status: 0,
-  },
-  {
-    id: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    projectID: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    UserID: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    ProjectRole: "Leader",
-    status: 0,
-  },
-  {
-    id: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    projectID: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    UserID: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    ProjectRole: "Leader",
-    status: 0,
-  },
-  {
-    id: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    projectID: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    UserID: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    ProjectRole: "Leader",
-    status: 0,
-  },
-  {
-    id: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    projectID: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    UserID: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    ProjectRole: "Leader",
-    status: 0,
-  },
-  {
-    id: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    projectID: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    UserID: "d7157bd3-7c6a-4693-a09b-08dd6208d596",
-    ProjectRole: "Leader",
-    status: 0,
-  },
 ];
 
 const tableHeaders = [
@@ -198,6 +128,10 @@ const fixedStatusXCampaign: Option[] = [
   { value: "0", label: "Ongoing" },
   { value: "1", label: "Completed" },
 ];
+const fixedStatusMember: Option[] = [
+  { value: "0", label: "active" },
+  { value: "1", label: "deactive" },
+];
 const fixedStatusReject: Option[] = [{ value: "3", label: "Rejected" }];
 
 export {
@@ -209,4 +143,5 @@ export {
   fixedStatusPending,
   fixedStatusReject,
   fixedStatusXCampaign,
+  fixedStatusMember,
 };
