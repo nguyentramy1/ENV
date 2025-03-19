@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { FaEdit } from "react-icons/fa";
 import useUserProfile from "../Profile/useUserProfile";
 import { useAppSelector } from "../../../store";
+import Input from "../../../Components/Input/Input";
 
 interface UserProfile {
   id: string;
@@ -116,11 +117,10 @@ const Profile = () => {
       <div className="profile-section">
         <h3>Bio</h3>
         {isEditing ? (
-          <input
-            type="text"
-            name="bio"
+          <Input
+            placeHolder="bio"
             value={formData.bio}
-            onChange={handleChange}
+            onChange={(e) => setFormData({ ...formData, bio: e })}
           />
         ) : (
           <p>{formData.bio}</p>
@@ -132,24 +132,23 @@ const Profile = () => {
         <div className="info-grid">
           {isEditing ? (
             <>
-              <input
-                type="text"
-                name="firstName"
+              <Input
+                placeHolder="First name"
                 value={formData.firstName}
-                onChange={handleChange}
+                onChange={(e) => setFormData({ ...formData, firstName: e })}
               />
-              <input
-                type="text"
-                name="lastName"
+              <Input
+                placeHolder="Last name"
                 value={formData.lastName}
-                onChange={handleChange}
+                onChange={(e) => setFormData({ ...formData, lastName: e })}
               />
-              <input
+              <Input
+                placeHolder="Date of Birth"
                 type="date"
-                name="dateOfBirth"
-                value={formatDate(formData.dateOfBirth)}
-                onChange={handleChange}
+                value={formData.dateOfBirth}
+                onChange={(e) => setFormData({ ...formData, dateOfBirth: e })}
               />
+
               <select
                 name="gender"
                 value={formData.gender}
@@ -158,23 +157,23 @@ const Profile = () => {
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
               </select>
-              <input
+              <Input
+                placeHolder="Email"
                 type="email"
-                name="email"
                 value={formData.email}
-                onChange={handleChange}
+                onChange={(e) => setFormData({ ...formData, email: e })}
               />
-              <input
-                type="text"
-                name="phoneNumber"
+
+              <Input
+                placeHolder="Phone Number"
                 value={formData.phoneNumber}
-                onChange={handleChange}
+                onChange={(e) => setFormData({ ...formData, phoneNumber: e })}
               />
-              <input
-                type="text"
-                name="address"
+
+              <Input
+                placeHolder="Address"
                 value={formData.address}
-                onChange={handleChange}
+                onChange={(e) => setFormData({ ...formData, address: e })}
               />
             </>
           ) : (
@@ -186,7 +185,8 @@ const Profile = () => {
                 <strong>Last name:</strong> {formData.lastName}
               </p>
               <p>
-                <strong>Date of birth:</strong> {formData.dateOfBirth}
+                <strong>Date of birth:</strong>{" "}
+                {formatDate(formData.dateOfBirth)}
               </p>
               <p>
                 <strong>Gender:</strong> {formData.gender}
@@ -212,38 +212,37 @@ const Profile = () => {
             <p>
               <strong>Education:</strong>
             </p>
-            <input
-              type="text"
-              name="education"
+            <Input
+              placeHolder="Education"
               value={formData.education}
-              onChange={handleChange}
+              onChange={(e) => setFormData({ ...formData, education: e })}
             />
+
             <p>
               <strong>Experience:</strong>
             </p>
-            <input
-              type="text"
-              name="experience"
+            <Input
+              placeHolder="Experience"
               value={formData.experience}
-              onChange={handleChange}
+              onChange={(e) => setFormData({ ...formData, experience: e })}
             />
+
             <p>
               <strong>Certificate:</strong>
             </p>
-            <input
-              type="text"
-              name="certificate"
+            <Input
+              placeHolder="Certificate"
               value={formData.certificate}
-              onChange={handleChange}
+              onChange={(e) => setFormData({ ...formData, certificate: e })}
             />
+
             <p>
               <strong>Skills:</strong>
             </p>
-            <input
-              type="text"
-              name="skills"
+            <Input
+              placeHolder="Skills"
               value={formData.skills}
-              onChange={handleChange}
+              onChange={(e) => setFormData({ ...formData, skills: e })}
             />
           </>
         ) : (
