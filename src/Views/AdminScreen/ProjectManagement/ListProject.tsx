@@ -1,7 +1,7 @@
 import "./ListProject.scss";
 import { Plus, FileText } from "lucide-react";
 import Table from "../../../Components/Table/OtherType/TableCheckbox-delete";
-import { fakeCampaigns, fixedStatusAdmin } from "../FixData";
+import { fixedStatusAdmin } from "../FixData";
 import { useCustomHeaders } from "./data/FakeHeader";
 import { useAppDispatch, useAppSelector } from "../../../store";
 import MultiDropDown, {
@@ -51,7 +51,7 @@ const ListProject = () => {
     dispatch(noticeActions.setIsShowNotice(false));
     dispatch(noticeActions.setIsShowNoticeSuccess(false));
   };
-  const { ProjectData, refetch, TotalCount } = useProjectData(11);
+  const { ProjectData, refetch, TotalCount } = useProjectData(10);
   useDataListCampaign(10);
   /// filter
   const [search, setTextSearch] = useState("");
@@ -78,7 +78,22 @@ const ListProject = () => {
     dispatch(searchAction.setCurrentPageIndexST(1)); // Đặt lại trang
   };
   // Hàm xử lý khi chọn ngày
-  const handleDateChange = (date: any) => {
+  const handleEndDateChange = (date: any) => {
+    if (date) {
+      // Định dạng ngày thành chuỗi, ví dụ "DD/MM/YYYY"
+      const formattedDate = date.format("DD/MM/YYYY");
+      setSelectedEndDate(formattedDate);
+      //   console.log(formattedDate);
+    } else {
+      setSelectedEndDate(null); // Nếu người dùng xóa ngày
+    }
+  };
+  dayjs.extend(customParseFormat);
+  const parseDate = (dateString: string | null) => {
+    return dateString ? dayjs(dateString, "DD/MM/YYYY") : null;
+  };
+
+  const handleStartDateChange = (date: any) => {
     if (date) {
       // Định dạng ngày thành chuỗi, ví dụ "DD/MM/YYYY"
       const formattedDate = date.format("DD/MM/YYYY");
@@ -87,10 +102,6 @@ const ListProject = () => {
     } else {
       setSelectedStartDate(null); // Nếu người dùng xóa ngày
     }
-  };
-  dayjs.extend(customParseFormat);
-  const parseDate = (dateString: string | null) => {
-    return dateString ? dayjs(dateString, "DD/MM/YYYY") : null;
   };
   //pagination
 
@@ -180,7 +191,7 @@ const ListProject = () => {
             </div>
             <div className="dropdown-area">
               <DatePicker
-                onChange={handleDateChange}
+                onChange={handleStartDateChange}
                 value={parseDate(SelectedStartDate)}
                 placeholder="Start date"
                 format="DD/MM/YYYY"
@@ -188,7 +199,7 @@ const ListProject = () => {
             </div>
             <div className="dropdown-area">
               <DatePicker
-                onChange={handleDateChange}
+                onChange={handleEndDateChange}
                 value={parseDate(SelectedEndDate)}
                 placeholder="End date"
                 format="DD/MM/YYYY"

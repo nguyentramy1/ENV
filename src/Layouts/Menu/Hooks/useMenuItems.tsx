@@ -67,6 +67,8 @@ export const useMenuItems = (): MenuItem[] => [
     subItems: [
       { title: "List Project", path: "/List-project" },
       { title: "My Project", path: "/My-project" },
+      { title: "Sponsors", path: "/list-sponsors" },
+      { title: "Budget", path: "/list-budget" },
     ],
     role: "Admin",
     arrow: true,
