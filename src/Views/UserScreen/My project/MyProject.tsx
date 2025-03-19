@@ -6,6 +6,7 @@ import trash from "../../../Assets/Image/trash.png";
 import eye from "../../../Assets/Image/eye-open.png";
 import Input from "../../../Components/Input/Input";
 import FormAdd from "../../AdminScreen/ProjectManagement/Form/FormAdd";
+import DropDownField from "../../../Components/FieldDropDown/DropDownField";
 import { Plus, FileText } from "lucide-react";
 import ReactDOM from "react-dom";
 
@@ -14,9 +15,17 @@ const projects = [
   { id: 2, name: "Project 2", status: "Approved" },
   { id: 3, name: "Project 3", status: "Pending" },
 ];
+const campaignOptions = [
+  { value: "Campaign 1", label: "Campaign 1" },
+  { value: "Campaign 2", label: "Campaign 2" },
+  { value: "Campaign 3", label: "Campaign 3" },
+];
 
 const MyProject = () => {
   const [refetch] = useState(() => () => {});
+  const [selectedCampaign, setSelectedCampaign] = useState<string | undefined>(
+    undefined
+  );
 
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -38,8 +47,16 @@ const MyProject = () => {
 
           {/* Bộ lọc ngày */}
           <div className="filters">
-            <Input placeHolder="Start Date" type="date" />
-            <Input placeHolder="End Date" type="date" />
+            <DropDownField
+              options={campaignOptions}
+              selected={selectedCampaign}
+              onChange={(option) =>
+                setSelectedCampaign(option ? option.value : undefined)
+              }
+              className="campaign"
+              placeHolder="Select Campaign"
+              unSelect
+            />
           </div>
           <Button
             label={
@@ -78,7 +95,7 @@ const MyProject = () => {
                     <img src={edit} alt="Edit" />
                   </div>
                 }
-                className="btn"
+                className="btn-1"
               />
               <Button
                 onClick={() => console.log("Delete")}
@@ -87,7 +104,7 @@ const MyProject = () => {
                     <img src={trash} alt="Delete" />
                   </div>
                 }
-                className="btn"
+                className="btn-1"
               />
               <Button
                 onClick={() => console.log("View")}
@@ -96,7 +113,7 @@ const MyProject = () => {
                     <img src={eye} alt="View" />
                   </div>
                 }
-                className="btn"
+                className="btn-1"
               />
             </div>
           </div>
