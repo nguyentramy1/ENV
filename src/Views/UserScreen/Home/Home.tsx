@@ -7,10 +7,18 @@ import Mail from "../img/image 5.svg";
 import FB from "../img/image 6.svg";
 import ins from "../img/image 7.svg";
 import Card from "../../../Components/Card/Card";
-import { fakeData } from "../../AdminScreen/ProjectManagement/fakedata/fakelistproject";
-
+import useProjects from "../All Project/useProjects";
 const Home = () => {
   const navigate = useNavigate();
+  const { projects, loading, error } = useProjects();
+
+  // Lấy 4 dự án mới nhất
+  const latestProjects = projects
+    .sort(
+      (a, b) =>
+        new Date(b.startDate).getTime() - new Date(a.startDate).getTime()
+    )
+    .slice(0, 4);
 
   return (
     <div className="home">
@@ -24,20 +32,23 @@ const Home = () => {
         <h2>Recently Projects</h2>
         <div className="scroll-container">
           <div className="project-list">
-            {fakeData.slice(0, 4).map((project) => (
-              <Card
-                key={project.Id}
-                project={{
-                  id: project.Id,
-                  title: project.Title,
-                  logo: project.Logo,
-                  startDate: project.StartDate,
-                  endDate: project.EndDate,
-                  address: project.Address,
-                }}
-                onClick={() => navigate(`/ProjectDetails/${project.Id}`)}
-              />
-            ))}
+            {loading ? (
+              <p>Đang tải...</p>
+            ) : error ? (
+              <p>{error}</p>
+            ) : (
+              latestProjects.map((project) => (
+                <Card
+                  key={project.id}
+                  project={project}
+                  onClick={() =>
+                    navigate(`/ProjectDetails/${project.id}`, {
+                      state: { project },
+                    })
+                  }
+                />
+              ))
+            )}
           </div>
         </div>
       </section>

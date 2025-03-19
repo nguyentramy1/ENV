@@ -3,6 +3,8 @@ import Button from "../../../../Components/Button/Button";
 import { useParams } from "react-router-dom";
 import { useLocation, useNavigate } from "react-router-dom";
 import useOneProjectData from "../../../AdminScreen/ProjectManagement/data/DataProject";
+import imgDefaul from "../../img/Group 2411.svg";
+
 const ProjectDetails = () => {
   const location = useLocation();
   const { project } = location.state || { project: "null" };
@@ -29,7 +31,11 @@ const ProjectDetails = () => {
         <div className="left-section">
           <div className="logo-container">
             <div className="logo">
-              <img src={ProjectData?.logo} alt={ProjectData?.title} />
+              <img
+                src={project.logo || imgDefaul}
+                alt={project.title}
+                onError={(e) => (e.currentTarget.src = imgDefaul)}
+              />
             </div>
           </div>
           <Button

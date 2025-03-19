@@ -28,6 +28,10 @@
       .filters {
         display: flex;
         gap: 10px;
+        .campaign {
+          max-width: 150px; // Điều chỉnh kích thước theo ý muốn
+          flex-shrink: 0;
+        }
         .input-container {
           padding-right: 10px;
 
@@ -126,7 +130,7 @@
           }
         }
 
-        .btn {
+        .btn-1 {
           border: none;
           background: none;
           cursor: pointer;

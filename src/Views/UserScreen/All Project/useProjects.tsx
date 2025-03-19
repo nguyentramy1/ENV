@@ -10,7 +10,7 @@ interface Project {
   address: string;
 }
 
-const PAGE_SIZE = 8;
+const PAGE_SIZE = 12;
 
 const useProjects = () => {
   const [projects, setProjects] = useState<Project[]>([]);

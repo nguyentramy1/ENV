@@ -6,7 +6,7 @@ import useProjects from "./useProjects";
 import Pagination from "../../../Components/Pagination/Pagination";
 import "./ProjectPage.scss";
 
-const PAGE_SIZE = 8; // Số lượng dự án trên mỗi trang
+const PAGE_SIZE = 12; // Số lượng dự án trên mỗi trang
 
 const ProjectPage = () => {
   const navigate = useNavigate();
