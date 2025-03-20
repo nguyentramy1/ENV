@@ -1,8 +1,8 @@
 import { ArrowLeftCircle } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import "./MemberProfile.scss";
-import useUserProfile from "../../UserScreen/Profile/useUserProfile";
 import { Image } from "antd";
+import useUserProfile from "../../UserScreen/Profile/UseProfile/useUserProfile";
 
 const MemberProfile = () => {
   const location = useLocation();

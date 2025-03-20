@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { apiService } from "../../../AxiosConfig/apiService";
-import { UserProfile } from "../../../AxiosConfig/DataType";
+import { apiService } from "../../../../AxiosConfig/apiService";
+import { UserProfile } from "../../../../AxiosConfig/DataType";
 
 const useUserProfile = (userId: string) => {
   const [profile, setProfile] = useState<UserProfile | null>(null);
