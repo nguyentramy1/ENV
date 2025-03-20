@@ -8,6 +8,7 @@ const Welcome = () => {
   const handleOnPress = () => {
     return alert("success!");
   };
+
   return (
     <div className="Welcome-container">
       <h1 className="title">Welcome !</h1>

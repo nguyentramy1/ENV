@@ -18,7 +18,7 @@ const useDataListCampaign = (pagesize: number) => {
   const currentPageIndex = useAppSelector(
     (state) => state.searchStore.currentPageIndexST
   );
-  const fetchProjectList = async (data: {
+  const fetchCampaignList = async (data: {
     pageIndex: number;
     pageSize: number;
   }) => {
@@ -37,23 +37,23 @@ const useDataListCampaign = (pagesize: number) => {
         }));
         dispatch(CampaignAction.setCampaignOption(campaign));
       } else {
-        setError(response?.message || "Failed to load project list");
+        setError(response?.message || "Failed to load Campaign list");
       }
     } catch (err) {
-      setError("Error fetching projectlist");
+      setError("Error fetching Campaignlist");
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchProjectList({
+    fetchCampaignList({
       pageIndex: currentPageIndex ? currentPageIndex : 1,
       pageSize: pagesize,
     });
   }, [currentPageIndex]); // Gọi một lần khi component mount
   const refetch = () =>
-    fetchProjectList({ pageIndex: currentPageIndex || 1, pageSize: pagesize });
+    fetchCampaignList({ pageIndex: currentPageIndex || 1, pageSize: pagesize });
   return {
     TotalCount,
     ListCampaign,

@@ -7,6 +7,7 @@ import {
 } from "../../../../AxiosConfig/DataType";
 import { useAppSelector } from "../../../../store";
 import { useDispatch } from "react-redux";
+import { ProjectAction } from "../../../../Reduxs/OptionDropdown/ProjectSlice";
 
 const useProjectData = (pagesize: number) => {
   const dispatch = useDispatch();
@@ -29,6 +30,12 @@ const useProjectData = (pagesize: number) => {
       if (response?.statusCode && response.data) {
         setProjectData(response.data.items);
         setTotalCount(response.data.totalCount);
+        const project = response.data.items.map((project) => ({
+          value: project.id,
+          label: project.title,
+          active: project.status === 1,
+        }));
+        dispatch(ProjectAction.setProjectOption(project));
       } else {
         setError(response?.message || "Failed to load project list");
       }

@@ -13,6 +13,8 @@ import ProjectPage from "../Views/UserScreen/All Project/ProjectPage";
 import MyProject from "../Views/UserScreen/My project/MyProject";
 import ListCampaign from "../Views/AdminScreen/CampaignManagement/ListCampaign";
 import MemberProfile from "../Views/AdminScreen/ProjectManagement/MemberProfile";
+import ListExpense from "../Views/AdminScreen/Expense/ListExpense";
+import ListUserProfile from "../Views/AdminScreen/ListUser/ListUser";
 const routerManage = () => {
   const routerAdmin = [
     {
@@ -61,8 +63,20 @@ const routerManage = () => {
       element: <ProjectDetails />,
     },
     {
-      path: "/list-Campaign",
+      path: "/list-campaign",
       element: <ListCampaign />,
+    },
+    {
+      path: "/list-expense",
+      element: <ListExpense />,
+    },
+    {
+      path: "/list-account",
+      element: <ListUserProfile />,
+    },
+    {
+      path: "/Profile",
+      element: <Profile />,
     },
   ];
   const routerUser = [

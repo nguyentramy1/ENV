@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from "react-router-dom";
 import routerManage from "./RouterManage";
 import Header from "../Layouts/Header/Header";
 import Menu from "../Layouts/Menu/Menu";
+import MenuUser from "../Layouts/Menu/MenuUser";
 import "./MainRouter.scss";
 import { useAppDispatch, useAppSelector } from "../store";
 import { authActions } from "../Reduxs/Auth/AuthSlice";
@@ -128,14 +129,12 @@ const MainRouter: React.FC = () => {
           ) : (
             <>
               <HeaderUser />
-              <div className="content">
-                <div className={`menu`}>
-                  <Menu />
-                </div>
+              <div className={`menu-row`}>
+                <MenuUser />
+              </div>
+
+              <div className="content-row">
                 <div className={`main`}>
-                  <div className={`fakemenu-${isMenuOpen ? "open" : "close"}`}>
-                    {" "}
-                  </div>
                   <div className="main-content">
                     <Routes>
                       {routerUser.map((route, i) => (
@@ -152,16 +151,11 @@ const MainRouter: React.FC = () => {
             {isHomePage || isUse ? (
               <>
                 <HeaderNotLoggedIn />
-                <div className="content">
-                  <div className={`menu`}>
-                    <Menu />
-                  </div>
+                <div className={`menu-row`}>
+                  <MenuUser />
+                </div>
+                <div className="content-row">
                   <div className={`main`}>
-                    <div
-                      className={`fakemenu-${isMenuOpen ? "open" : "close"}`}
-                    >
-                      {" "}
-                    </div>
                     <div className="main-content">
                       <Routes>
                         {routerLogin.map((route, i) => (

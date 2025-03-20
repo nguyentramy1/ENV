@@ -3,27 +3,42 @@ import { useLocation, useNavigate } from "react-router-dom";
 import "./MemberProfile.scss";
 import { Image } from "antd";
 import useUserProfile from "../../UserScreen/Profile/UseProfile/useUserProfile";
+
 const MemberProfile = () => {
   const location = useLocation();
-  const { id, idProfile } = location.state || {
-    id: null,
-    idProfile: null,
-  };
+  const { id, idProfile } = location.state || { id: null, idProfile: null };
   const navigate = useNavigate();
+
   const handleBackPage = () => {
     navigate(`/ListMember/${idProfile}`);
   };
-  const { profile, loading, error } = useUserProfile(
-    "5d57176c-cf71-4098-cf22-08dd6575df52"
-  );
+
+  const { profile, loading, error } = useUserProfile(id);
+
+  if (loading) return <div>Loading...</div>;
+  if (error) return <div>Error: {error}</div>;
+
+  const getAvatarUrl = (avatar?: string) => {
+    if (!avatar) return "https://via.placeholder.com/200";
+    if (avatar.includes("drive.google.com")) {
+      const id = avatar.match(/id=([^&]+)/)?.[1];
+      return id ? `https://drive.google.com/file/d/${id}/preview` : avatar;
+    }
+    return avatar; // Trả về link thô nếu không phải Google Drive
+  };
+  const isGoogleDriveLink = (avatar?: string) => {
+    return avatar?.includes("drive.google.com") || false;
+  };
+  const avatarUrl = getAvatarUrl(profile?.avatar);
+
   return (
     <div className="profileMember-container">
       <div className="back">
         <ArrowLeftCircle
-          size={24} // Kích thước icon (có thể điều chỉnh)
-          color="#000000" // Màu sắc (có thể điều chỉnh)
+          size={24}
+          color="#000000"
           onClick={handleBackPage}
-          style={{ cursor: "pointer" }} // Thêm hiệu ứng con trỏ tay khi hover
+          style={{ cursor: "pointer" }}
         />
         <span>Back to list member</span>
       </div>
@@ -36,17 +51,30 @@ const MemberProfile = () => {
                 console.log(profile);
               }}
             >
-              <Image
-                width={110} // Đặt chiều rộng
-                height={110} // Đặt chiều cao bằng chiều rộng để đảm bảo hình tròn
-                src={
-                  profile?.avatar ??
-                  "https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-                }
-                preview // Kích hoạt tính năng xem trước
-                fallback="https://via.placeholder.com/200" // Ảnh thay thế nếu lỗi
-                className="rounded-image"
-              />
+              {isGoogleDriveLink(profile?.avatar) ? (
+                <iframe
+                  width="200"
+                  height="200"
+                  src={getAvatarUrl(profile?.avatar)}
+                  title="Profile Avatar"
+                  style={{ border: "none", borderRadius: "50%" }} // Làm tròn iframe
+                  onError={(e) =>
+                    console.log("Lỗi tải iframe từ:", profile?.avatar, e)
+                  }
+                />
+              ) : (
+                <Image
+                  width={200}
+                  height={200}
+                  src={avatarUrl}
+                  preview
+                  fallback="https://via.placeholder.com/200"
+                  className="rounded-image"
+                  onError={(e) =>
+                    console.log("Lỗi tải ảnh từ:", profile?.avatar, e)
+                  }
+                />
+              )}
             </div>
           </div>
 
@@ -152,4 +180,5 @@ const MemberProfile = () => {
     </div>
   );
 };
+
 export default MemberProfile;

@@ -8,6 +8,7 @@ import { useDispatch } from "react-redux";
 import { menuActions } from "../../Reduxs/OptionsMenu/OptionsMenuSlice";
 import { statusMenuActions } from "../../Reduxs/OptionsMenu/StatusMenuSlice";
 import { useAppSelector } from "../../store";
+import { searchAction } from "../../Reduxs/FilterTable/SearchSlice";
 
 const Menu: React.FC = () => {
   const dispatch = useDispatch();
@@ -20,7 +21,7 @@ const Menu: React.FC = () => {
   const [isFixed, setIsFixed] = useState<boolean>(false); // Thêm state kiểm tra fixed
 
   const currentMenuOption = useAppSelector(
-    (state) => state.menuStore.indexOption,
+    (state) => state.menuStore.indexOption
   );
 
   const userRole = useAppSelector((state) => state.authStore.role);
@@ -28,6 +29,9 @@ const Menu: React.FC = () => {
   const menuItems = useMenuItems();
   const filteredMenuItems = filterMenuItemsByRole(menuItems, userRole);
 
+  const currentPageIndex = useAppSelector(
+    (state) => state.searchStore.currentPageIndexST
+  );
   const handleMenuOptions = (index: number) => {
     const item = filteredMenuItems[index];
     setIsOpen(true);
@@ -36,7 +40,7 @@ const Menu: React.FC = () => {
       setOpenIndexes((prev) =>
         prev.includes(index)
           ? prev.filter((i) => i !== index)
-          : [...prev, index],
+          : [...prev, index]
       );
     } else if (item.path) {
       // Nếu không có subItems, điều hướng trực tiếp
@@ -51,11 +55,11 @@ const Menu: React.FC = () => {
   const handleSubItemClick = (
     path: string,
     index: number,
-    subIndex: number,
+    subIndex: number
   ) => {
     navigate(path);
     dispatch(menuActions.setIndexOption(index));
-
+    dispatch(searchAction.setCurrentPageIndexST(1));
     // Cập nhật chỉ số của subItem được chọn cho menu cụ thể
     setSelectedSubItemIndexes((prev) => {
       // Tạo một mảng mới với tất cả giá trị là null
