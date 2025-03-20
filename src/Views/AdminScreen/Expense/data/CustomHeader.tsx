@@ -1,4 +1,3 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import { headerType } from "../../../../Components/Table/OtherType/TableCheckbox-delete";
 import "../../ProjectManagement/ListProject.scss";

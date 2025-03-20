@@ -34,7 +34,7 @@ const SignupPage: React.FC = () => {
     setUserName(e);
   };
   const OnchangeFullName = (e: string) => {
-    const regex = /^[a-zA-ZÀ-Ỹà-ỹ\s]+$/; // Chỉ cho phép chữ cái và khoảng trắng
+    const regex = /^[^0-9!@#$%^&*()_+\-=\[\]{}|\\":;'?/.><,`~]*$/; // Chỉ cho phép chữ cái (tiếng Anh + tiếng Việt) và khoảng trắng
     if (regex.test(e) || e === "") {
       setFullName(e);
     }

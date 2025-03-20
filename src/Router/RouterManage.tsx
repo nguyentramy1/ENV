@@ -14,6 +14,7 @@ import MyProject from "../Views/UserScreen/My project/MyProject";
 import ListCampaign from "../Views/AdminScreen/CampaignManagement/ListCampaign";
 import MemberProfile from "../Views/AdminScreen/ProjectManagement/MemberProfile";
 import ListExpense from "../Views/AdminScreen/Expense/ListExpense";
+import ListUserProfile from "../Views/AdminScreen/ListUser/ListUser";
 const routerManage = () => {
   const routerAdmin = [
     {
@@ -68,6 +69,10 @@ const routerManage = () => {
     {
       path: "/list-budget",
       element: <ListExpense />,
+    },
+    {
+      path: "/list-account",
+      element: <ListUserProfile />,
     },
   ];
   const routerUser = [
