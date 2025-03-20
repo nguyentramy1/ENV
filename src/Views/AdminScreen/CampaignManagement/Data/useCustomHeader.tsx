@@ -3,14 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { headerType } from "../../../../Components/Table/OtherType/TableCheckbox-delete";
 import { Campaign } from "../../../../AxiosConfig/DataType";
 
-export const useCustomHeaders = (
-  handleOpenGroupLink?: (link: string) => void
-) => {
-  const navigate = useNavigate();
-  const handleNavigation = (id: string, name: string) => {
-    navigate(`/ListMember/${id}`, { state: { id, name } });
-  };
-
+export const useCustomHeaders = () => {
   const headersCustom: headerType<Campaign>[] = [
     {
       label: "ID",

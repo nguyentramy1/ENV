@@ -103,19 +103,23 @@ const Table: React.FC<Props> = ({
       <table className="main-table">
         <thead className="table-header">
           <tr>
-            {needNo && <th style={{ textAlign: "center" }}>STT</th>}
+            {needNo && (
+              <th style={{ textAlign: "center", maxWidth: "50px" }}>STT</th>
+            )}
             {headers.map((header, index) => (
               <th key={index}> {header.label}</th>
             ))}
 
-            {<th style={{ minWidth: "100px", textAlign: "center" }}> </th>}
+            {(needDelete || needEdit || needViewResult) && (
+              <th style={{ minWidth: "100px", textAlign: "center" }}> </th>
+            )}
           </tr>
         </thead>
         <tbody className="table-content">
           {data.map((row, index) => (
             <tr key={index}>
               {needNo && (
-                <td style={{ width: "auto", textAlign: "center" }}>
+                <td style={{ maxWidth: "50px", textAlign: "center" }}>
                   {index +
                     1 +
                     amountDataPerPage * (currentIndex ? currentIndex - 1 : 0)}
@@ -123,7 +127,14 @@ const Table: React.FC<Props> = ({
               )}
 
               {headers.map((header) => (
-                <td key={header.value} className={`${header.value}-column`}>
+                <td
+                  style={{
+                    width: "fit-content", // Đảm bảo td co giãn theo nội dung
+                    padding: "0", // Loại bỏ padding mặc định của td nếu không cần
+                  }}
+                  key={header.value}
+                  className={`${header.value}-column`}
+                >
                   {header.value === editField ? (
                     <div
                       style={{

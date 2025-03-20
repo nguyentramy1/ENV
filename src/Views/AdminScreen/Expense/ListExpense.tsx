@@ -1,5 +1,5 @@
 import "../ProjectManagement/ListProject.scss";
-import Table from "../../../Components/Table/OtherType/TableCheckbox-delete";
+import Table from "./Component/TableCheckbox-delete";
 import { useAppDispatch, useAppSelector } from "../../../store";
 import MultiDropDown, {
   optionType,
@@ -16,6 +16,9 @@ import { Plus, FileText } from "lucide-react";
 import { useCustomHeaders } from "./data/CustomHeader";
 import useExpenseData from "./data/DataListExpense";
 import useDataListCampaign from "../CampaignManagement/Data/useDataListCampaign";
+import useProjectData from "../ProjectManagement/data/DataListProject";
+import FormAdd from "./Form/FormAdd";
+import ReactDOM from "react-dom";
 export interface Project {
   Id: string;
   UserId: string;
@@ -28,6 +31,8 @@ export interface Project {
 }
 
 const ListExpense = () => {
+  useProjectData(101);
+
   const dispatch = useAppDispatch();
   // Gọi useCustomHeaders trực tiếp trong thân component
   const { headersCustom } = useCustomHeaders();
@@ -68,7 +73,7 @@ const ListExpense = () => {
     dispatch(searchAction.setCurrentPageIndexST(1)); // Đặt lại trang
   };
 
-  const { TotalCount, refetch, ListExpense } = useExpenseData(12);
+  const { TotalCount, refetch, ListExpense } = useExpenseData(10);
   useDataListCampaign(10);
   //pagination
   const [windowDimensions, setWindowDimensions] = useState({
@@ -79,6 +84,11 @@ const ListExpense = () => {
   const currentPageIndex = useAppSelector(
     (state) => state.searchStore.currentPageIndexST
   );
+  //modal
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const handleOpenAdd = () => {
+    setIsOpen(true);
+  };
   return (
     <div className="ListProject-Container">
       <div
@@ -99,11 +109,10 @@ const ListExpense = () => {
       </div>
       <div> List Expense</div>
       <div className="filter-container">
-        <div className="search-text">
-          <Input onChange={setSearch} placeHolder="Find..." value={search} />
-        </div>
+        <div className="search-text"></div>
         <div className="search-dropdown">
           <div className="dropdown-container-campaign">
+            <Input onChange={setSearch} placeHolder="Find..." value={search} />
             <div className="dropdown-area">
               <MultiDropDown
                 options={campaignOption}
@@ -130,7 +139,9 @@ const ListExpense = () => {
                   <Plus size={18} color="white" />
                 </div>
               }
-              onClick={() => {}}
+              onClick={() => {
+                setIsOpen(true);
+              }}
               className="btn"
             />
             <Button
@@ -139,7 +150,9 @@ const ListExpense = () => {
                   <FileText size={18} color="white" />
                 </div>
               }
-              onClick={() => {}}
+              onClick={() => {
+                setIsOpen(true);
+              }}
               className="btn"
             />
           </div>
@@ -150,12 +163,10 @@ const ListExpense = () => {
           <Table
             data={ListExpense}
             headers={headersCustom}
-            amountDataPerPage={5}
-            needNo={false}
+            amountDataPerPage={10}
+            needNo={true}
             idSelect="id"
             editField="status"
-            needEdit={false}
-            needDelete={true}
             dataTabletype="member"
           />
         </div>
@@ -168,6 +179,14 @@ const ListExpense = () => {
           />
         </div>
       </div>
+      {ReactDOM.createPortal(
+        <FormAdd
+          isOpen={isOpen}
+          onClose={() => setIsOpen(false)}
+          refetch={refetch}
+        />,
+        document.body
+      )}
     </div>
   );
 };

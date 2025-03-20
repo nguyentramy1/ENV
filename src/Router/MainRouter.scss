@@ -29,6 +29,46 @@
       text-align: center;
     }
   }
+  .menu-row {
+    top: 55px;
+    left: 0px;
+    display: flex;
+    justify-content: space-between;
+    height: 55px;
+    position: fixed;
+    z-index: 999999;
+    width: 100%;
+  }
+  .content-row {
+    position: relative; //để hiển thị tooltip menu
+    top: 110px;
+    display: flex;
+
+    height: calc(100vh);
+
+    .main {
+      margin-top: 0;
+      flex: 1; /* Chiếm toàn bộ không gian còn lại */
+      display: flex;
+      flex-direction: row;
+      .fakemenu-open {
+        background-color: #ffffff;
+        transition: width 0.3s ease;
+        width: 310px !important;
+        height: auto;
+      }
+
+      .fakemenu-close {
+        background-color: #ffffff;
+        transition: width 0.3s ease;
+        width: 55px !important;
+        height: auto;
+      }
+      .main-content {
+        flex: 1;
+      }
+    }
+  }
   .content {
     position: relative; //để hiển thị tooltip menu
     display: flex;
@@ -40,6 +80,16 @@
       height: calc(100vh - 55px);
       background-color: #f4f4f4;
       z-index: 99999;
+    }
+    .menu-row {
+      top: 55px;
+      display: flex;
+      justify-content: space-between;
+      height: 55px;
+      padding: 0 20px 0 5px;
+      position: fixed;
+      z-index: 999999;
+      width: 100%;
     }
 
     .main {

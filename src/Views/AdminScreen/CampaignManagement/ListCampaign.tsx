@@ -38,7 +38,7 @@ const ListCampaign = () => {
     dispatch(noticeActions.setIsShowNotice(false));
     dispatch(noticeActions.setIsShowNoticeSuccess(false));
   };
-  const { ListCampaign, refetch, TotalCount } = useDataListCampaign(10);
+  const { ListCampaign, refetch, TotalCount } = useDataListCampaign(8);
   /// filter
   const [search, setTextSearch] = useState("");
 
@@ -117,13 +117,9 @@ const ListCampaign = () => {
   const handleOpenAdd = () => {
     setIsOpen(true);
   };
-  const [GroupLink, setGroupLink] = useState("");
-  const handleOpenGroupLink = (groupLink: string) => {
-    setGroupLink(groupLink);
-    setIsOpen(true);
-  };
+
   // Gọi useCustomHeaders trực tiếp trong thân component
-  const { headersCustom } = useCustomHeaders(handleOpenGroupLink);
+  const { headersCustom } = useCustomHeaders();
   return (
     <div className="ListProject-Container">
       <div

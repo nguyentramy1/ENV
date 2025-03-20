@@ -17,7 +17,7 @@ export const useCustomHeaders = () => {
       render: (e: Expense) => (
         <span
           style={{
-            width: "139px",
+            width: "300px",
             display: "block",
           }}
         >
@@ -31,7 +31,7 @@ export const useCustomHeaders = () => {
       render: (e: Expense) => (
         <span
           style={{
-            width: "253px",
+            width: "400px",
             display: "block",
             color: "#038E54",
             cursor: "pointer",
@@ -52,8 +52,9 @@ export const useCustomHeaders = () => {
       render: (e: Expense) => (
         <span
           style={{
-            width: "150px",
+            width: "600px",
             display: "block",
+            textAlign: "center",
           }}
         >
           {e.total}

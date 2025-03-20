@@ -52,7 +52,7 @@ const ListProject = () => {
     dispatch(noticeActions.setIsShowNotice(false));
     dispatch(noticeActions.setIsShowNoticeSuccess(false));
   };
-  const { ProjectData, refetch, TotalCount } = useProjectData(10);
+  const { ProjectData, refetch, TotalCount } = useProjectData(8);
   useDataListCampaign(10);
   /// filter
   const [search, setTextSearch] = useState("");

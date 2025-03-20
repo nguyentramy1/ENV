@@ -147,4 +147,7 @@ export const apiService = {
   getListExpensive: (data: { pageIndex: number; pageSize: number }) => {
     return API.post("/api/Expense/filter", data);
   },
+  addExpense: (data: { projectId: string; total: number }) => {
+    return API.post("/api/Expense/add", data);
+  },
 };
