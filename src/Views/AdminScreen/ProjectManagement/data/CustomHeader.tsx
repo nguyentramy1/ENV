@@ -25,6 +25,7 @@ export const useCustomHeaders = (
           style={{
             width: "139px",
             display: "block",
+            padding: "10px",
           }}
         >
           {e.id}
@@ -39,6 +40,7 @@ export const useCustomHeaders = (
           style={{
             width: "166px",
             display: "block",
+            padding: "5px",
           }}
         >
           {e.owner}
@@ -59,6 +61,7 @@ export const useCustomHeaders = (
             whiteSpace: "nowrap", // Ngăn không cho tên xuống dòng
             overflow: "hidden", // Ẩn phần thừa
             textOverflow: "ellipsis",
+            padding: "5px",
           }}
           onClick={() =>
             handleOpenGroupLink && handleOpenGroupLink(e.title, e.userId)
@@ -76,6 +79,7 @@ export const useCustomHeaders = (
           style={{
             width: "153px",
             display: "block",
+            padding: "5px",
           }}
         >
           {e.duration}

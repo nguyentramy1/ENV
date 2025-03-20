@@ -78,7 +78,7 @@ const Table: React.FC<Props> = ({
   };
 
   return (
-    <div className="table-father">
+    <div className="table-expense">
       <table className="main-table">
         <thead className="table-header">
           <tr>

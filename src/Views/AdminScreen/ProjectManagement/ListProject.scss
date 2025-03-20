@@ -95,6 +95,12 @@
         display: flex;
         flex-direction: row;
         gap: 15px;
+        .search-text-campaign {
+          width: 355px;
+          .input-container {
+            height: 32px;
+          }
+        }
         .dropdown-area {
           .input-dropdown {
             width: 150px;
@@ -195,15 +201,34 @@
     justify-content: space-between;
     width: 104vw;
     .wrap-table {
-      height: 72vh;
-      width: 104vw;
+      display: flex;
+      height: 77.2vh;
+      width: 94vw;
       .table-father {
-        max-width: 90%;
+        height: auto;
+        background-color: transparent;
+        overflow-x: auto; /* Thêm thanh cuộn ngang nếu bảng bị tràn */
+      }
+      .table-expense {
+        height: auto;
+        background-color: transparent;
+        overflow-x: auto; /* Thêm thanh cuộn ngang nếu bảng bị tràn */
+      }
+      .table-campaign {
+        height: auto;
+        background-color: transparent;
         overflow-x: auto; /* Thêm thanh cuộn ngang nếu bảng bị tràn */
       }
     }
   }
+  .wrap-pagination {
+    display: flex;
+    align-items: flex-end;
+    position: fixed; // Cố định vị trí
+    bottom: 0; // Đặt ở dưới cùng
 
+    width: 100%; // Chiều rộng đầy đủ
+  }
   /* width */
   ::-webkit-scrollbar {
     width: 2px;

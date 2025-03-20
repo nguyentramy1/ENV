@@ -1,4 +1,4 @@
-.table-father {
+.table-campaign {
   border-radius: 8px;
   background-color: #f9f9f9;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
@@ -80,6 +80,7 @@
             cursor: auto;
             background-color: transparent;
             transition: background-color 0.3s ease, color 0.3s ease;
+            margin: 1px;
             .Ongoing {
               color: #237bff;
               font-size: 14px;

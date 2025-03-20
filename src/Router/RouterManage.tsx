@@ -67,7 +67,7 @@ const routerManage = () => {
       element: <ListCampaign />,
     },
     {
-      path: "/list-budget",
+      path: "/list-expense",
       element: <ListExpense />,
     },
     {

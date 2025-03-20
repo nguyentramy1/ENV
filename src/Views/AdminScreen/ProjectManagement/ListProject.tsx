@@ -37,6 +37,7 @@ export interface Project {
 
 const ListProject = () => {
   const dispatch = useAppDispatch();
+
   const error = useAppSelector((state) => state.noticeStore.notifiaction);
   const success = useAppSelector(
     (state) => state.noticeStore.notifiactionSuccess
@@ -52,7 +53,7 @@ const ListProject = () => {
     dispatch(noticeActions.setIsShowNotice(false));
     dispatch(noticeActions.setIsShowNoticeSuccess(false));
   };
-  const { ProjectData, refetch, TotalCount } = useProjectData(8);
+  const { ProjectData, refetch, TotalCount } = useProjectData(11);
   useDataListCampaign(10);
   /// filter
   const [search, setTextSearch] = useState("");
@@ -119,6 +120,7 @@ const ListProject = () => {
   };
   useEffect(() => {
     if (fetched) {
+      dispatch(searchAction.setCurrentPageIndexST(1));
       refetch();
       setFetched(false); // Reset after fetching
     }
@@ -172,11 +174,16 @@ const ListProject = () => {
       </div>
       <div className="content">List Project</div>
       <div className="filter-container">
-        <div className="search-text-campaign">
-          <Input onChange={setSearch} placeHolder="Find..." value={search} />
-        </div>
         <div className="search-dropdown">
           <div className="dropdown-container-campaign">
+            <div className="search-text-campaign">
+              <Input
+                onChange={setSearch}
+                placeHolder="Find..."
+                value={search}
+              />
+            </div>
+
             <div className="dropdown-area">
               <MultiDropDown
                 options={campaignOption}
@@ -247,7 +254,7 @@ const ListProject = () => {
           <Table
             data={ProjectData} // Đảm bảo luôn là mảng
             headers={headersCustom}
-            amountDataPerPage={5}
+            amountDataPerPage={11}
             needNo={false}
             idSelect="id"
             editField="status"
@@ -257,10 +264,11 @@ const ListProject = () => {
             needViewResult={true}
           />
         </div>
-
+      </div>
+      <div className="wrap-pagination">
         <Pagination
           totalData={TotalCount ?? 0}
-          AmountDataPerPage={7}
+          AmountDataPerPage={11}
           currentPageIndex={currentPageIndex}
           refresh={refetch}
         />
@@ -273,7 +281,7 @@ const ListProject = () => {
         />,
         document.body
       )}
-      ,
+
       {ReactDOM.createPortal(
         <FormGroupLink
           isOpen={isOpenLink}

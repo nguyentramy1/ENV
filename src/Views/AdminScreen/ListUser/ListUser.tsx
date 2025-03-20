@@ -69,7 +69,7 @@ const ListUserProfile = () => {
     dispatch(searchAction.setCurrentPageIndexST(1)); // Đặt lại trang
   };
 
-  const { TotalCount, refetch, ListUserProfile } = useUserProfileData(10);
+  const { TotalCount, refetch, ListUserProfile } = useUserProfileData(11);
   useDataListCampaign(10);
   //pagination
   const [windowDimensions, setWindowDimensions] = useState({
@@ -98,13 +98,17 @@ const ListUserProfile = () => {
           showError={isShowNoticeError}
         />
       </div>
-      <div> List User</div>
+      <div className="content"> List User</div>
       <div className="filter-container">
-        <div className="search-text">
-          <Input onChange={setSearch} placeHolder="Find..." value={search} />
-        </div>
         <div className="search-dropdown">
           <div className="dropdown-container-campaign">
+            <div className="search-text-campaign">
+              <Input
+                onChange={setSearch}
+                placeHolder="Find..."
+                value={search}
+              />
+            </div>
             <div className="dropdown-area">
               <MultiDropDown
                 options={campaignOption}
@@ -151,7 +155,7 @@ const ListUserProfile = () => {
           <Table
             data={ListUserProfile}
             headers={headersCustom}
-            amountDataPerPage={5}
+            amountDataPerPage={11}
             needNo={false}
             idSelect="id"
             editField="status"
@@ -163,7 +167,7 @@ const ListUserProfile = () => {
         <div className="wrap-pagination">
           <Pagination
             totalData={TotalCount ?? 0}
-            AmountDataPerPage={AmountDataPerPage}
+            AmountDataPerPage={11}
             currentPageIndex={currentPageIndex}
             refresh={refetch}
           />

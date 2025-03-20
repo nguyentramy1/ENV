@@ -73,7 +73,7 @@ const ListExpense = () => {
     dispatch(searchAction.setCurrentPageIndexST(1)); // Đặt lại trang
   };
 
-  const { TotalCount, refetch, ListExpense } = useExpenseData(10);
+  const { TotalCount, refetch, ListExpense } = useExpenseData(11);
   useDataListCampaign(10);
   //pagination
   const [windowDimensions, setWindowDimensions] = useState({
@@ -107,12 +107,18 @@ const ListExpense = () => {
           showError={isShowNoticeError}
         />
       </div>
-      <div> List Expense</div>
+      <div className="content"> List Expense</div>
       <div className="filter-container">
-        <div className="search-text"></div>
         <div className="search-dropdown">
           <div className="dropdown-container-campaign">
-            <Input onChange={setSearch} placeHolder="Find..." value={search} />
+            <div className="search-text-campaign">
+              <Input
+                onChange={setSearch}
+                placeHolder="Find..."
+                value={search}
+              />
+            </div>
+
             <div className="dropdown-area">
               <MultiDropDown
                 options={campaignOption}
@@ -163,21 +169,21 @@ const ListExpense = () => {
           <Table
             data={ListExpense}
             headers={headersCustom}
-            amountDataPerPage={10}
+            amountDataPerPage={11}
             needNo={true}
             idSelect="id"
             editField="status"
             dataTabletype="member"
           />
         </div>
-        <div className="wrap-pagination">
-          <Pagination
-            totalData={TotalCount ?? 0}
-            AmountDataPerPage={AmountDataPerPage}
-            currentPageIndex={currentPageIndex}
-            refresh={refetch}
-          />
-        </div>
+      </div>
+      <div className="wrap-pagination">
+        <Pagination
+          totalData={TotalCount ?? 0}
+          AmountDataPerPage={11}
+          currentPageIndex={currentPageIndex}
+          refresh={refetch}
+        />
       </div>
       {ReactDOM.createPortal(
         <FormAdd
