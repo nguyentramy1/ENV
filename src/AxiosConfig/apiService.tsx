@@ -120,6 +120,28 @@ export const apiService = {
   UploadAvatar: (id: string, file: File) => {
     return API.post(`/api/UserProfile/uploadAvatar/${id}`, file);
   },
+  // editUserProfile: (
+  //   id: string,
+  //   data: {
+  //     FirstName: string;
+  //     LastName: string;
+  //     DateOfBirth: string;
+  //     Gender: number;
+  //     Address: string;
+  //     PhoneNumber: string;
+  //     Email: string;
+  //     Bio: string;
+  //     Language: string;
+  //     Education: string;
+  //     Skill: string;
+  //     Experience: string;
+  //     Certificate: string;
+  //     AvatarFile: File;
+  //   }
+  // ) => {
+  //   return API.put(`/api/UserProfile/edit/${id}`, data);
+  // },
+
   editUserProfile: (
     id: string,
     data: {
@@ -139,7 +161,29 @@ export const apiService = {
       AvatarFile: File;
     }
   ) => {
-    return API.put(`/api/UserProfile/edit/${id}`, data);
+    // Tạo FormData để gửi dữ liệu
+    const formData = new FormData();
+    formData.append("FirstName", data.FirstName);
+    formData.append("LastName", data.LastName);
+    formData.append("DateOfBirth", data.DateOfBirth);
+    formData.append("Gender", data.Gender.toString()); // Chuyển number thành string
+    formData.append("Address", data.Address);
+    formData.append("PhoneNumber", data.PhoneNumber);
+    formData.append("Email", data.Email);
+    formData.append("Bio", data.Bio);
+    formData.append("Language", data.Language);
+    formData.append("Education", data.Education);
+    formData.append("Skill", data.Skill);
+    formData.append("Experience", data.Experience);
+    formData.append("Certificate", data.Certificate);
+    formData.append("AvatarFile", data.AvatarFile); // Thêm tệp AvatarFile
+
+    // Gửi yêu cầu với FormData
+    return API.put(`/api/UserProfile/edit/${id}`, formData, {
+      headers: {
+        "Content-Type": "multipart/form-data", // Đảm bảo header đúng
+      },
+    });
   },
   DeleteAvaterUserProfile: (id: string) => {
     return API.delete(`/api/UserProfile/deleteAvatar?userId=${id}`);

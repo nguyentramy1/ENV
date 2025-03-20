@@ -3,6 +3,31 @@
   margin: auto;
   padding: 20px;
   font-family: Arial, sans-serif;
+  .notice-error {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    transition: all 1s linear;
+    &.close {
+      z-index: -1;
+    }
+    &.open {
+      z-index: 999999;
+    }
+  }
+  .notice-success {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    transition: all 1s linear;
+    width: 200px;
+    &.close {
+      z-index: -1;
+    }
+    &.open {
+      z-index: 1000;
+    }
+  }
 
   .profile-header {
     display: flex;

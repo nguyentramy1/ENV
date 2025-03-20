@@ -63,7 +63,7 @@ const routerManage = () => {
       element: <ProjectDetails />,
     },
     {
-      path: "/list-Campaign",
+      path: "/list-campaign",
       element: <ListCampaign />,
     },
     {
@@ -73,6 +73,10 @@ const routerManage = () => {
     {
       path: "/list-account",
       element: <ListUserProfile />,
+    },
+    {
+      path: "/Profile",
+      element: <Profile />,
     },
   ];
   const routerUser = [

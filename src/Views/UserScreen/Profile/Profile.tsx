@@ -3,10 +3,37 @@ import { useEffect, useState } from "react";
 import { FaEdit } from "react-icons/fa";
 import useUserProfile from "./UseProfile/useUserProfile";
 import { useAppSelector } from "../../../store";
-import { UserProfile } from "../../../AxiosConfig/DataType";
+import {
+  apiResponse,
+  nullData,
+  UserProfile,
+} from "../../../AxiosConfig/DataType";
 import Input from "../../../Components/Input/Input";
 import imgDefaul from "../img/Group 2411.svg";
-
+import { Upload, Button } from "antd"; // Thêm UploadChangeParam
+import { UploadChangeParam } from "antd/es/upload/interface";
+import { UploadOutlined } from "@ant-design/icons"; // Icon tùy chọn
+import { apiService } from "../../../AxiosConfig/apiService";
+import { useDispatch } from "react-redux";
+import { noticeActions } from "../../../Reduxs/Notification/Notification";
+import NoticeSuccess from "../../../Components/Notification/SuccessAlert/NoticeSuccess";
+import NoticeError from "../../../Components/Notification/ErrorAlert/NoticeError";
+interface UserProfileData {
+  FirstName: string;
+  LastName: string;
+  DateOfBirth: string;
+  Gender: number | null;
+  Address: string;
+  PhoneNumber: string;
+  Email: string;
+  Bio: string;
+  Language: string;
+  Education: string;
+  Skill: string;
+  Experience: string;
+  Certificate: string;
+  AvatarFile: File | null;
+}
 const Profile = () => {
   const userId = useAppSelector((state) => state.ProfileStore.userId);
   const formatDate = (dateString: string) => {
@@ -31,45 +58,41 @@ const Profile = () => {
   };
   const { profile, loading, error, refetch } = useUserProfile(userId);
   const [isEditing, setIsEditing] = useState(false);
-  const [formData, setFormData] = useState<UserProfile>({
-    id: "",
-    firstName: "",
-    lastName: "",
-    dateOfBirth: "",
-    gender: 2,
-    address: "",
-    email: "",
-    phoneNumber: "",
-    avatar: "",
-    education: "",
-    experience: "",
-    certificate: "",
-    skill: "",
-    language: "",
-    bio: "",
-    status: 0,
+  const [formData, setFormData] = useState<UserProfileData>({
+    FirstName: "",
+    LastName: "",
+    DateOfBirth: "",
+    Gender: 2,
+    Address: "",
+    PhoneNumber: "",
+    Email: "",
+    Bio: "",
+    Language: "",
+    Education: "",
+    Skill: "",
+    Experience: "",
+    Certificate: "",
+    AvatarFile: null,
   });
   const displayGender = (gender: number) =>
     gender === 0 ? "Nam" : gender === 1 ? "Nữ" : gender === 2 ? "Khác" : "N/A";
   useEffect(() => {
     if (profile) {
       setFormData({
-        id: profile.id ?? "",
-        firstName: profile.firstName ?? "",
-        lastName: profile.lastName ?? "",
-        dateOfBirth: profile.dateOfBirth ?? "",
-        gender: profile.gender ?? 2,
-        address: profile.address ?? "",
-        email: profile.email ?? "",
-        phoneNumber: profile.phoneNumber ?? "",
-        avatar: profile.avatar ?? "",
-        education: profile.education ?? "",
-        experience: profile.experience ?? "",
-        certificate: profile.certificate ?? "",
-        skill: profile.skill ?? "",
-        language: profile.language ?? "Vietnamese",
-        bio: profile.bio ?? "",
-        status: profile.status ?? 0,
+        FirstName: profile.firstName ?? "",
+        LastName: profile.lastName ?? "",
+        DateOfBirth: profile.dateOfBirth ?? "",
+        Gender: profile.gender ?? 2,
+        Address: profile.address ?? "",
+        Email: profile.email ?? "",
+        PhoneNumber: profile.phoneNumber ?? "",
+        AvatarFile: null,
+        Education: profile.education ?? "",
+        Experience: profile.experience ?? "",
+        Certificate: profile.certificate ?? "",
+        Skill: profile.skill ?? "",
+        Language: "Vietnamese",
+        Bio: profile.bio ?? "",
       });
     }
   }, [profile]);
@@ -82,18 +105,126 @@ const Profile = () => {
       [e.target.name]: e.target.value ?? "",
     }));
   };
+  const dispatch = useDispatch();
+  const EditProfile = async () => {
+    try {
+      // Kiểm tra xem AvatarFile có tồn tại không
+      if (!formData.AvatarFile) {
+        dispatch(
+          noticeActions.setNotification("Vui lòng chọn một ảnh đại diện!")
+        );
+        dispatch(noticeActions.setIsShowNotice(true));
+        return; // Dừng hàm nếu không có AvatarFile
+      }
 
-  const handleSave = async () => {
-    setIsEditing(false);
-    await refetch();
+      // Tạo data với AvatarFile đã được đảm bảo không null
+      const data = {
+        ...formData,
+        Gender: formData.Gender ?? 2, // Mặc định là 2 nếu Gender null
+        AvatarFile: formData.AvatarFile, // Đã kiểm tra ở trên, chắc chắn là File
+      };
+      console.log("Dữ liệu:", data);
+
+      const response = (await apiService.editUserProfile(
+        userId,
+        data
+      )) as unknown as apiResponse<nullData>;
+
+      if (!response) {
+        throw new Error("Phản hồi mạng không ổn");
+      }
+
+      dispatch(
+        noticeActions.setNotificationSuccess("Chỉnh sửa hồ sơ thành công")
+      );
+      dispatch(noticeActions.setIsShowNoticeSuccess(true));
+    } catch (error) {
+      console.error("Thông báo lỗi:", error);
+      let message = "Đã xảy ra lỗi!";
+      if (error && typeof error === "object" && "message" in error) {
+        message = (error as Error).message;
+      }
+      dispatch(noticeActions.setNotification(message));
+      dispatch(noticeActions.setIsShowNotice(true));
+    } finally {
+      refetch();
+    }
   };
 
+  const handleSave = async () => {
+    EditProfile(); // Gọi API để lưu
+    setIsEditing(false); // Thoát chế độ chỉnh sửa nếu thành công
+    console.log("Dữ liệu:", formData);
+  };
+
+  const handleImageChange = (info: UploadChangeParam) => {
+    console.log("onChange triggered:", info); // Debug toàn bộ info
+    const file = info.fileList[0]?.originFileObj; // Lấy file từ fileList
+    console.log("Selected file:", file); // Debug file
+    if (file) {
+      setFormData((prev) => ({ ...prev, AvatarFile: file }));
+    }
+  };
+  //thông báo
+  const errorr = useAppSelector((state) => state.noticeStore.notifiaction);
+  const success = useAppSelector(
+    (state) => state.noticeStore.notifiactionSuccess
+  );
+  const isShowNoticeError = useAppSelector(
+    (state) => state.noticeStore.isShowNotice
+  );
+  const isShowNoticeSuccess = useAppSelector(
+    (state) => state.noticeStore.isShowNoticeSuccess
+  );
+  const handleCloseNotice = () => {
+    dispatch(noticeActions.setIsShowNotice(false));
+    dispatch(noticeActions.setIsShowNoticeSuccess(false));
+  };
+  //fetchdata
+  const [fetched, setFetched] = useState(false);
+  const needToFetch = () => {
+    if (isShowNoticeSuccess === true) {
+      setFetched((e) => !e);
+    }
+  };
+  useEffect(() => {
+    if (fetched) {
+      refetch();
+      setFetched(false); // Reset after fetching
+    }
+  }, [fetched]);
+  useEffect(() => {
+    needToFetch();
+    setTimeout(() => {
+      dispatch(noticeActions.setNotification(null));
+      dispatch(noticeActions.setIsShowNotice(false));
+      dispatch(noticeActions.setNotificationSuccess(null));
+      dispatch(noticeActions.setIsShowNoticeSuccess(false));
+    }, 10000);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isShowNoticeError, isShowNoticeSuccess]);
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
   if (!formData) return <p>No profile data</p>;
 
   return (
     <div className="profile-container">
+      <div
+        className={`notice-success ${isShowNoticeSuccess ? "open" : "close"}`}
+      >
+        <NoticeSuccess
+          successNotice={success ? success : ""}
+          onClose={handleCloseNotice}
+          showError={isShowNoticeSuccess}
+        />
+      </div>
+      <div className={`notice-error ${isShowNoticeError ? "open" : "close"}`}>
+        <NoticeError
+          errorNotice={errorr ? errorr : ""}
+          onClose={handleCloseNotice}
+          showError={isShowNoticeError}
+        />
+      </div>
       <div className="profile-header">
         <div className="avatar">
           <iframe
@@ -120,12 +251,12 @@ const Profile = () => {
         {isEditing ? (
           <Input
             placeHolder="bio"
-            value={formData.bio}
-            onChange={(e) => setFormData({ ...formData, bio: e })}
+            value={formData.Bio}
+            onChange={(e) => setFormData({ ...formData, Bio: e })}
             className="info"
           />
         ) : (
-          <p>{formData.bio}</p>
+          <p>{formData.Bio}</p>
         )}
       </div>
 
@@ -136,29 +267,29 @@ const Profile = () => {
             <>
               <Input
                 placeHolder="First name"
-                value={formData.firstName}
-                onChange={(e) => setFormData({ ...formData, firstName: e })}
+                value={formData.FirstName}
+                onChange={(e) => setFormData({ ...formData, FirstName: e })}
                 className="info"
               />
               <Input
                 placeHolder="Last name"
-                value={formData.lastName}
-                onChange={(e) => setFormData({ ...formData, lastName: e })}
+                value={formData.LastName}
+                onChange={(e) => setFormData({ ...formData, LastName: e })}
                 className="info"
               />
               <Input
                 placeHolder="Date of Birth"
                 type="date"
-                value={formData.dateOfBirth}
-                onChange={(e) => setFormData({ ...formData, dateOfBirth: e })}
+                value={formData.DateOfBirth}
+                onChange={(e) => setFormData({ ...formData, DateOfBirth: e })}
                 className="info"
               />
 
               <select
                 name="gender"
-                value={formData.gender}
+                value={formData.Gender?.toString()}
                 onChange={(e) =>
-                  setFormData({ ...formData, gender: Number(e.target.value) })
+                  setFormData({ ...formData, Gender: Number(e.target.value) })
                 }
               >
                 <option value={0}>Nam</option>
@@ -169,48 +300,68 @@ const Profile = () => {
               <Input
                 placeHolder="Email"
                 type="email"
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e })}
+                value={formData.Email}
+                onChange={(e) => setFormData({ ...formData, Email: e })}
                 className="info"
               />
 
               <Input
                 placeHolder="Phone Number"
-                value={formData.phoneNumber}
-                onChange={(e) => setFormData({ ...formData, phoneNumber: e })}
+                value={formData.PhoneNumber}
+                onChange={(e) => setFormData({ ...formData, PhoneNumber: e })}
                 className="info"
               />
 
               <Input
                 placeHolder="Address"
-                value={formData.address}
-                onChange={(e) => setFormData({ ...formData, address: e })}
+                value={formData.Address}
+                onChange={(e) => setFormData({ ...formData, Address: e })}
                 className="info"
               />
+              <Upload
+                accept="image/*"
+                fileList={
+                  formData.AvatarFile
+                    ? [
+                        {
+                          uid: "-1",
+                          name: formData.AvatarFile.name,
+                          status: "done",
+                          url: URL.createObjectURL(formData.AvatarFile),
+                        },
+                      ]
+                    : []
+                }
+                onChange={handleImageChange}
+                beforeUpload={() => false}
+                maxCount={1}
+              >
+                <Button icon={<UploadOutlined />}>Chọn ảnh</Button>
+              </Upload>
             </>
           ) : (
             <>
               <p>
-                <strong>First name:</strong> {formData.firstName}
+                <strong>First name:</strong> {formData.FirstName}
               </p>
               <p>
-                <strong>Last name:</strong> {formData.lastName}
+                <strong>Last name:</strong> {formData.LastName}
               </p>
               <p>
                 <strong>Date of birth:</strong>{" "}
-                {formatDate(formData.dateOfBirth)}
+                {formatDate(formData.DateOfBirth)}
               </p>
               <p>
-                <strong>Gender:</strong> {formData.gender}
+                <strong>Gender:</strong> {formData.Gender}
               </p>
               <p>
-                <strong>Email:</strong> {formData.email}
+                <strong>Email:</strong> {formData.Email}
               </p>
               <p>
-                <strong>Phone:</strong> {formData.phoneNumber}
+                <strong>Phone:</strong> {formData.PhoneNumber}
               </p>
               <p>
-                <strong>Address:</strong> {formData.address}
+                <strong>Address:</strong> {formData.Address}
               </p>
             </>
           )}
@@ -226,8 +377,8 @@ const Profile = () => {
             </p>
             <Input
               placeHolder="Education"
-              value={formData.education}
-              onChange={(e) => setFormData({ ...formData, education: e })}
+              value={formData.Education}
+              onChange={(e) => setFormData({ ...formData, Education: e })}
               className="info"
             />
 
@@ -236,8 +387,8 @@ const Profile = () => {
             </p>
             <Input
               placeHolder="Experience"
-              value={formData.experience}
-              onChange={(e) => setFormData({ ...formData, experience: e })}
+              value={formData.Experience}
+              onChange={(e) => setFormData({ ...formData, Experience: e })}
               className="info"
             />
 
@@ -246,8 +397,8 @@ const Profile = () => {
             </p>
             <Input
               placeHolder="Certificate"
-              value={formData.certificate}
-              onChange={(e) => setFormData({ ...formData, certificate: e })}
+              value={formData.Certificate}
+              onChange={(e) => setFormData({ ...formData, Certificate: e })}
               className="info"
             />
 
@@ -257,24 +408,24 @@ const Profile = () => {
             <Input
               type="text"
               placeHolder="Skill"
-              value={formData.skill}
-              onChange={(e) => setFormData({ ...formData, skill: e })}
+              value={formData.Skill}
+              onChange={(e) => setFormData({ ...formData, Skill: e })}
               className="info"
             />
           </>
         ) : (
           <>
             <p>
-              <strong>Education:</strong> {formData.education}
+              <strong>Education:</strong> {formData.Education}
             </p>
             <p>
-              <strong>Experience:</strong> {formData.experience}
+              <strong>Experience:</strong> {formData.Experience}
             </p>
             <p>
-              <strong>Certificate:</strong> {formData.certificate}
+              <strong>Certificate:</strong> {formData.Certificate}
             </p>
             <p>
-              <strong>Skills:</strong> {formData.skill}
+              <strong>Skills:</strong> {formData.Skill}
             </p>
           </>
         )}
@@ -283,17 +434,13 @@ const Profile = () => {
       <div className="profile-section">
         <h3>Language</h3>
         {isEditing ? (
-          <select
-            name="language"
-            value={formData.language}
-            onChange={handleChange}
-          >
+          <select name="language" value={formData.Language} onChange={() => {}}>
             <option value="Vietnamese">Vietnamese</option>
             <option value="English">English</option>
             <option value="French">French</option>
           </select>
         ) : (
-          <p>{formData.language}</p>
+          <p>{formData.Language}</p>
         )}
       </div>
 
