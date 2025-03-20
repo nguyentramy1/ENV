@@ -8,8 +8,10 @@ import FB from "../img/image 6.svg";
 import ins from "../img/image 7.svg";
 import Card from "../../../Components/Card/Card";
 import useProjects from "../All Project/useProjects";
+import useDataListCampaign from "../../AdminScreen/CampaignManagement/Data/useDataListCampaign";
 const Home = () => {
   const navigate = useNavigate();
+  useDataListCampaign(10);
   const { projects, loading, error } = useProjects();
 
   // Lấy 4 dự án mới nhất
@@ -33,7 +35,7 @@ const Home = () => {
         <div className="scroll-container">
           <div className="project-list">
             {loading ? (
-              <p>Đang tải...</p>
+              <p>Loading...</p>
             ) : error ? (
               <p>{error}</p>
             ) : (

@@ -26,10 +26,10 @@ const useProjectDetails = (projectId: string) => {
       if (response.data) {
         setProject(response.data);
       } else {
-        setError("Không tìm thấy thông tin dự án.");
+        setError("No found project details");
       }
     } catch {
-      setError("Không thể tải thông tin dự án.");
+      setError("Can't loading project details");
     } finally {
       setLoading(false);
     }
