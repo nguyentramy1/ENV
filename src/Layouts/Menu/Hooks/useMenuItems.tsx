@@ -1,3 +1,4 @@
+import ProjectUser from "../../../Assets/Image/projectcolor.svg";
 import Project from "../../../Assets/Image/project.svg";
 import Home from "../../../Assets/Image/home.svg";
 import PJResults from "../../../Assets/Image/pj-result.svg";
@@ -32,7 +33,7 @@ export const useMenuItems = (): MenuItem[] => [
   },
   {
     title: "Project Management",
-    icon: <img src={Project} alt="Project Management" />,
+    icon: <img src={ProjectUser} alt="Project Management" />,
     subItems: [
       { title: "My Project", path: "/my-project" },
       { title: "Project Participated", path: "/list-project" },
