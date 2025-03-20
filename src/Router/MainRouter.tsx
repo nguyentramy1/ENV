@@ -129,8 +129,9 @@ const MainRouter: React.FC = () => {
           ) : (
             <>
               <HeaderUser />
-
-              <MenuUser />
+              <div className={`menu-row`}>
+                <MenuUser />
+              </div>
 
               <div className="content-row">
                 <div className={`main`}>
