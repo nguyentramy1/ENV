@@ -1,9 +1,11 @@
 import "./Profile.scss";
 import { useEffect, useState } from "react";
 import { FaEdit } from "react-icons/fa";
-import useUserProfile from "../Profile/useUserProfile";
+import useUserProfile from "./UseProfile/useUserProfile";
 import { useAppSelector } from "../../../store";
 import { UserProfile } from "../../../AxiosConfig/DataType";
+import Input from "../../../Components/Input/Input";
+import imgDefaul from "../img/Group 2411.svg";
 
 const Profile = () => {
   const userId = useAppSelector((state) => state.ProfileStore.userId);
@@ -18,6 +20,14 @@ const Profile = () => {
     )
       .toString()
       .padStart(2, "0")}/${date.getFullYear()}`;
+  };
+  const getIframeUrl = (avatar?: string) => {
+    if (!avatar) return "https://via.placeholder.com/200"; // URL mặc định nếu không có avatar
+    if (avatar.includes("drive.google.com")) {
+      const id = avatar.match(/id=([^&]+)/)?.[1];
+      return id ? `https://drive.google.com/file/d/${id}/preview` : avatar;
+    }
+    return avatar;
   };
   const { profile, loading, error, refetch } = useUserProfile(userId);
   const [isEditing, setIsEditing] = useState(false);
@@ -86,9 +96,15 @@ const Profile = () => {
     <div className="profile-container">
       <div className="profile-header">
         <div className="avatar">
-          <img
-            src={formData.avatar || "/avatar-placeholder.png"}
-            alt="Profile"
+          <iframe
+            width="200"
+            height="200"
+            src={getIframeUrl(profile?.avatar)}
+            title="Profile Avatar"
+            style={{ border: "none", borderRadius: "50%" }} // Làm tròn iframe
+            onError={(e) =>
+              console.log("Lỗi tải iframe từ:", profile?.avatar, e)
+            }
           />
         </div>
         <h2 className={isEditing ? "centered" : ""}>
@@ -102,11 +118,11 @@ const Profile = () => {
       <div className="profile-section">
         <h3>Bio</h3>
         {isEditing ? (
-          <input
-            type="text"
-            name="bio"
+          <Input
+            placeHolder="bio"
             value={formData.bio}
-            onChange={handleChange}
+            onChange={(e) => setFormData({ ...formData, bio: e })}
+            className="info"
           />
         ) : (
           <p>{formData.bio}</p>
@@ -118,49 +134,58 @@ const Profile = () => {
         <div className="info-grid">
           {isEditing ? (
             <>
-              <input
-                type="text"
-                name="firstName"
+              <Input
+                placeHolder="First name"
                 value={formData.firstName}
-                onChange={handleChange}
+                onChange={(e) => setFormData({ ...formData, firstName: e })}
+                className="info"
               />
-              <input
-                type="text"
-                name="lastName"
+              <Input
+                placeHolder="Last name"
                 value={formData.lastName}
-                onChange={handleChange}
+                onChange={(e) => setFormData({ ...formData, lastName: e })}
+                className="info"
               />
-              <input
+              <Input
+                placeHolder="Date of Birth"
                 type="date"
-                name="dateOfBirth"
-                value={formatDate(formData.dateOfBirth)}
-                onChange={handleChange}
+                value={formData.dateOfBirth}
+                onChange={(e) => setFormData({ ...formData, dateOfBirth: e })}
+                className="info"
               />
+
               <select
                 name="gender"
-                value={displayGender(formData.gender)}
-                onChange={handleChange}
+                value={formData.gender}
+                onChange={(e) =>
+                  setFormData({ ...formData, gender: Number(e.target.value) })
+                }
               >
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
+                <option value={0}>Nam</option>
+                <option value={1}>Nữ</option>
+                <option value={2}>Khác</option>
               </select>
-              <input
+
+              <Input
+                placeHolder="Email"
                 type="email"
-                name="email"
                 value={formData.email}
-                onChange={handleChange}
+                onChange={(e) => setFormData({ ...formData, email: e })}
+                className="info"
               />
-              <input
-                type="text"
-                name="phoneNumber"
+
+              <Input
+                placeHolder="Phone Number"
                 value={formData.phoneNumber}
-                onChange={handleChange}
+                onChange={(e) => setFormData({ ...formData, phoneNumber: e })}
+                className="info"
               />
-              <input
-                type="text"
-                name="address"
+
+              <Input
+                placeHolder="Address"
                 value={formData.address}
-                onChange={handleChange}
+                onChange={(e) => setFormData({ ...formData, address: e })}
+                className="info"
               />
             </>
           ) : (
@@ -172,7 +197,8 @@ const Profile = () => {
                 <strong>Last name:</strong> {formData.lastName}
               </p>
               <p>
-                <strong>Date of birth:</strong> {formData.dateOfBirth}
+                <strong>Date of birth:</strong>{" "}
+                {formatDate(formData.dateOfBirth)}
               </p>
               <p>
                 <strong>Gender:</strong> {formData.gender}
@@ -198,38 +224,42 @@ const Profile = () => {
             <p>
               <strong>Education:</strong>
             </p>
-            <input
-              type="text"
-              name="education"
+            <Input
+              placeHolder="Education"
               value={formData.education}
-              onChange={handleChange}
+              onChange={(e) => setFormData({ ...formData, education: e })}
+              className="info"
             />
+
             <p>
               <strong>Experience:</strong>
             </p>
-            <input
-              type="text"
-              name="experience"
+            <Input
+              placeHolder="Experience"
               value={formData.experience}
-              onChange={handleChange}
+              onChange={(e) => setFormData({ ...formData, experience: e })}
+              className="info"
             />
+
             <p>
               <strong>Certificate:</strong>
             </p>
-            <input
-              type="text"
-              name="certificate"
+            <Input
+              placeHolder="Certificate"
               value={formData.certificate}
-              onChange={handleChange}
+              onChange={(e) => setFormData({ ...formData, certificate: e })}
+              className="info"
             />
+
             <p>
               <strong>Skills:</strong>
             </p>
-            <input
+            <Input
               type="text"
-              name="skills"
+              placeHolder="Skill"
               value={formData.skill}
-              onChange={handleChange}
+              onChange={(e) => setFormData({ ...formData, skill: e })}
+              className="info"
             />
           </>
         ) : (

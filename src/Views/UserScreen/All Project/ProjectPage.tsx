@@ -77,7 +77,7 @@ const ProjectPage = () => {
       </div>
 
       {/* Hiển thị danh sách dự án */}
-      {loading && <p>Đang tải danh sách dự án...</p>}
+      {loading && <p>Loading project list...</p>}
       {error && <p className="error">{error}</p>}
 
       {!loading && !error && (
