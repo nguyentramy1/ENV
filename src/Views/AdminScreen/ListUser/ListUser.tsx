@@ -109,26 +109,9 @@ const ListUserProfile = () => {
                 value={search}
               />
             </div>
-            <div className="dropdown-area">
-              <MultiDropDown
-                options={campaignOption}
-                onChange={setMultiCampaignDrop}
-                selected={
-                  dropData
-                    ? [
-                        {
-                          value: dropData.label,
-                          label: dropData.label,
-                        },
-                      ]
-                    : []
-                }
-                placeHolder={"Select campaign"}
-              />
-            </div>
           </div>
 
-          <div className="btn-container">
+          {/* <div className="btn-container">
             <Button
               label={
                 <div className="icon-add" title="Add project">
@@ -147,7 +130,7 @@ const ListUserProfile = () => {
               onClick={() => {}}
               className="btn"
             />
-          </div>
+          </div> */}
         </div>
       </div>
       <div className="table-area">
@@ -159,8 +142,6 @@ const ListUserProfile = () => {
             needNo={false}
             idSelect="id"
             editField="status"
-            needEdit={false}
-            needDelete={true}
             dataTabletype="member"
           />
         </div>

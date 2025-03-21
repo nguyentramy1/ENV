@@ -120,27 +120,6 @@ export const apiService = {
   UploadAvatar: (id: string, file: File) => {
     return API.post(`/api/UserProfile/uploadAvatar/${id}`, file);
   },
-  // editUserProfile: (
-  //   id: string,
-  //   data: {
-  //     FirstName: string;
-  //     LastName: string;
-  //     DateOfBirth: string;
-  //     Gender: number;
-  //     Address: string;
-  //     PhoneNumber: string;
-  //     Email: string;
-  //     Bio: string;
-  //     Language: string;
-  //     Education: string;
-  //     Skill: string;
-  //     Experience: string;
-  //     Certificate: string;
-  //     AvatarFile: File;
-  //   }
-  // ) => {
-  //   return API.put(`/api/UserProfile/edit/${id}`, data);
-  // },
 
   editUserProfile: (
     id: string,
@@ -193,5 +172,8 @@ export const apiService = {
   },
   addExpense: (data: { projectId: string; total: number }) => {
     return API.post("/api/Expense/add", data);
+  },
+  DeleteExpense: (id: string) => {
+    return API.delete(`/api/Campaign/${id}`);
   },
 };

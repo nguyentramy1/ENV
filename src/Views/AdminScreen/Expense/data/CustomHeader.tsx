@@ -52,7 +52,7 @@ export const useCustomHeaders = () => {
       render: (e: Expense) => (
         <span
           style={{
-            width: "600px",
+            width: "465px",
             display: "block",
             textAlign: "center",
           }}
