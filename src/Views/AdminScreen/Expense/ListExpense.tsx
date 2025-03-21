@@ -173,7 +173,9 @@ const ListExpense = () => {
             needNo={true}
             idSelect="id"
             editField="status"
-            dataTabletype="member"
+            dataTabletype="Expense"
+            needDelete={true}
+            needEdit={true}
           />
         </div>
       </div>

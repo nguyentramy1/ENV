@@ -78,6 +78,15 @@ const routerManage = () => {
       path: "/Profile",
       element: <Profile />,
     },
+    {
+      path: "/list-sponsors",
+      element: <ComingSoon />,
+    },
+
+    {
+      path: "/my-project",
+      element: <ComingSoon />,
+    },
   ];
   const routerUser = [
     {

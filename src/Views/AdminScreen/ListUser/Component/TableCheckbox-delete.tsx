@@ -108,7 +108,9 @@ const Table: React.FC<Props> = ({
               <th key={index}> {header.label}</th>
             ))}
 
-            {<th style={{ minWidth: "100px", textAlign: "center" }}> </th>}
+            {(needEdit || needDelete) && (
+              <th style={{ minWidth: "100px", textAlign: "center" }}> </th>
+            )}
           </tr>
         </thead>
         <tbody className="table-content">
@@ -156,7 +158,7 @@ const Table: React.FC<Props> = ({
                 </td>
               ))}
 
-              {
+              {(needEdit || needDelete) && (
                 <td>
                   <div className="btn-actions">
                     {needEdit && (
@@ -205,7 +207,7 @@ const Table: React.FC<Props> = ({
                     )}
                   </div>
                 </td>
-              }
+              )}
             </tr>
           ))}
         </tbody>
