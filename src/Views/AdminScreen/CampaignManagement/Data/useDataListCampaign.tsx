@@ -30,12 +30,6 @@ const useDataListCampaign = (pagesize: number) => {
       if (response?.statusCode && response.data) {
         setListCampaign(response.data.items);
         setTotalCount(response.data.totalCount);
-        const campaign = response.data.items.map((campaign) => ({
-          value: campaign.id,
-          label: campaign.title,
-          active: campaign.status === 0,
-        }));
-        dispatch(CampaignAction.setCampaignOption(campaign));
       } else {
         setError(response?.message || "Failed to load Campaign list");
       }

@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { searchAction } from "../../Reduxs/FilterTable/SearchSlice";
 import { useAppDispatch } from "../../store";
+import useDataListCampaign from "../../Views/AdminScreen/CampaignManagement/Data/useDataListCampaign";
 type Props = {
   totalData: number;
   AmountDataPerPage: number;

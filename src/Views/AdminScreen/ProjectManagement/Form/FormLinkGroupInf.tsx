@@ -33,6 +33,14 @@ const FormGroupLink: React.FC<Props> = ({ onClose, isOpen, ownerID, link }) => {
   const handleCancel = () => {
     setIsEditing(false); // Kích hoạt chế độ chỉnh sửa
   };
+  const handleLinkClick = (e: React.MouseEvent) => {
+    e.preventDefault(); // Ngăn hành vi mặc định của liên kết
+    const url = groupLink ?? link;
+    console.log("đã bấm", link);
+    if (link) {
+      window.open(link, "_blank", "noopener,noreferrer"); // Mở liên kết trong tab mới
+    }
+  };
 
   return (
     <div className="Noti">
@@ -55,14 +63,21 @@ const FormGroupLink: React.FC<Props> = ({ onClose, isOpen, ownerID, link }) => {
                     placeholder="Enter group link"
                   />
                 ) : (
-                  <a
-                    href={groupLink ?? link}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  // <a
+                  //   href={groupLink ?? link}
+                  //   target="_blank"
+                  //   rel="noopener noreferrer"
+                  //   className="link-display"
+                  // >
+                  //   {groupLink || link || "Null"}
+                  // </a>
+                  <span
+                    onClick={handleLinkClick}
                     className="link-display"
+                    style={{ cursor: "pointer", color: "#1890ff" }} // Tùy chỉnh giao diện giống liên kết
                   >
                     {groupLink || link || "Null"}
-                  </a>
+                  </span>
                 )}
                 {IDUser === ownerID && !isEditing && (
                   <EditOutlined className="edit-icon" onClick={handleEdit} />

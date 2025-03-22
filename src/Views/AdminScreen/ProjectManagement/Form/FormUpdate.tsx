@@ -22,6 +22,8 @@ import useOneProjectData from "../data/DataProject";
 import ImageBg from "../../../../Assets/Image/Image-Bg.svg";
 import { useAppSelector } from "../../../../store";
 import { DatePicker } from "antd";
+import { Upload } from "antd";
+import { UploadChangeParam } from "antd/es/upload/interface";
 type Props = {
   onClose: () => void;
   isOpen: boolean;
@@ -37,21 +39,25 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
   const [SelectedCampaign, setSelectedCampaign] = useState<optionType | null>(
     null
   );
+  const [Logo, setLogo] = useState<File | null>(null);
   const [limitedMember, setLimittedMember] = useState<number | null>(null);
   const [startDate, setStartDate] = useState<string | null>(null);
   const [endDate, setEndDate] = useState<string | null>(null);
   const [SelectedStatus, setSelectedStatus] = useState<optionType | null>(null);
   const [description, setTexDescription] = useState("");
   const [IdUser, setIdUser] = useState("");
+  const [previewImage, setPreviewImage] = useState<string>(ImageBg); // Ảnh xem trước
   const campaignOption = useAppSelector(
     (state) => state.CampaignStore.CampaignOption
   );
+  const [GroupLink, setGrouplink] = useState(""); // Đồng bộ PascalCase
   const statusValue = SelectedStatus?.value
     ? Number(SelectedStatus.value)
     : null;
   const setTitle = (e: string) => {
     setTexTitle(e);
   };
+  const setGrouplinkTex = (e: string) => setGrouplink(e);
   const setAddress = (e: string) => {
     setTexAddress(e);
   };
@@ -66,6 +72,22 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
   };
   const setDescription = (e: string) => {
     setTexDescription(e);
+  };
+  // Xử lý upload file
+  const handleImageChange = (info: UploadChangeParam) => {
+    const file = info.fileList[0]?.originFileObj; // Lấy file gốc
+    console.log("ban đầu:", previewImage); // Debug toàn bộ info
+    console.log("Selected file:", file); // Debug file
+    if (file) {
+      setLogo(file); // Lưu file vào state Logo
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        if (e.target?.result) {
+          setPreviewImage(e.target?.result as string); // Cập nhật ảnh xem trước
+        }
+      };
+      reader.readAsDataURL(file);
+    }
   };
 
   // Hàm xử lý khi chọn ngày
@@ -115,30 +137,42 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
     setDescription("");
     setDuration("");
     setAddress("");
-
+    setPreviewImage("");
+    setGrouplink("");
+    setTexOwner("");
     onClose();
+    setLogo(null);
   };
-  const data = {
-    id: idProject,
-    title: Title.trim(),
-    logo: Title.trim(),
-    description: description.trim(),
-    owner: Owner.trim(),
-    campaignTitle: SelectedCampaign?.label || "",
-    duration: duration.trim(),
-    startDate: startDate
-      ? dayjs(startDate, "DD/MM/YYYY").format("YYYY-MM-DD")
-      : "",
-    endDate: endDate ? dayjs(endDate, "DD/MM/YYYY").format("YYYY-MM-DD") : "",
-    address: address.trim(),
-    limitedMember: limitedMember || 0,
-    member: ProjectData?.member || 0,
-    status: statusValue ?? ProjectData?.status ?? 0,
-    userId: IdUser,
-    campaignId: SelectedCampaign?.value.toString() || "",
-  };
+
   const dispatch = useDispatch(); // Sử dụng useDispatch để gọi action
   const Editproject = async () => {
+    if (!Logo) {
+      dispatch(noticeActions.setNotification("Please upload a logo"));
+      dispatch(noticeActions.setIsShowNotice(true));
+      return;
+    }
+    const data = {
+      Id: idProject,
+      Title: Title.trim(),
+      Logo: Logo,
+      Description: description.trim(),
+      Owner: Owner.trim(),
+      CampaignTitle: SelectedCampaign?.label || "",
+      Duration: duration.trim(),
+      StartDate: startDate
+        ? dayjs(startDate, "DD/MM/YYYY").format("YYYY-MM-DD")
+        : "",
+      EndDate: endDate ? dayjs(endDate, "DD/MM/YYYY").format("YYYY-MM-DD") : "",
+      Address: address.trim(),
+      LimitedMember: limitedMember || 0,
+      Member: ProjectData?.member || 0,
+      Status: statusValue ?? ProjectData?.status ?? 0,
+      GroupLink: GroupLink || "null",
+      Reason: null,
+      UserId: IdUser,
+      CampaignId: SelectedCampaign?.value.toString() || "",
+      Action: 0,
+    };
     try {
       console.log("Editrojectdta ", data);
       const response = (await apiService.editproject(
@@ -190,7 +224,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
           ProjectData.campaignTitle?.toLocaleLowerCase().trim()
       );
 
-      setSelectedCampaign(foundCampaign || null); // Nếu không tìm thấy, gán `null`
+      setSelectedCampaign(foundCampaign || null);
 
       // Cập nhật SelectedStatus dựa vào ProjectData.status
       const foundStatus = fixedStatusAdmin.find((s) => {
@@ -220,14 +254,17 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
       } else {
         setEndDate(null);
       }
+      setGrouplink(ProjectData.groupLink);
       setDescription(ProjectData.description);
       setIdUser(ProjectData.userId);
       setTexOwner(ProjectData.owner);
+      setPreviewImage(ProjectData?.logo as string);
     }
   }, [isOpen, ProjectData]); // Chạy lại khi ProjectData thay đổi
   const hasChanges = () => {
     return (
       Title !== ProjectData?.title ||
+      GroupLink !== ProjectData?.groupLink ||
       Owner !== ProjectData?.owner ||
       description !== ProjectData?.description ||
       SelectedCampaign?.label !== ProjectData?.campaignTitle ||
@@ -243,7 +280,6 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
     );
   };
   const handleOnchange = () => {
-    console.log("Data to updtae", data);
     Editproject();
   };
   return (
@@ -261,17 +297,55 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
             <div className="infor-project">
               <div className="project-logo">
                 {ProjectData?.logo == null ? (
-                  <img
-                    src={ImageBg}
-                    alt="Project Logo"
-                    className="logo-image"
-                  />
+                  <Upload
+                    accept="image/*"
+                    fileList={
+                      Logo
+                        ? [
+                            {
+                              uid: "-1",
+                              name: Logo.name,
+                              status: "done",
+                              url: previewImage,
+                            },
+                          ]
+                        : []
+                    }
+                    onChange={handleImageChange}
+                    beforeUpload={() => false} // Ngăn upload tự động
+                    maxCount={1}
+                  >
+                    <img
+                      src={previewImage} // Hiển thị ảnh xem trước hoặc ảnh mặc định
+                      alt="Project Logo"
+                      className="logo-image"
+                    />
+                  </Upload>
                 ) : (
-                  <img
-                    src={ProjectData?.logo}
-                    alt="Project Logo"
-                    className="logo-image"
-                  />
+                  <Upload
+                    accept="image/*"
+                    fileList={
+                      Logo
+                        ? [
+                            {
+                              uid: "-1",
+                              name: Logo.name,
+                              status: "done",
+                              url: previewImage,
+                            },
+                          ]
+                        : []
+                    }
+                    onChange={handleImageChange}
+                    beforeUpload={() => false} // Ngăn upload tự động
+                    maxCount={1}
+                  >
+                    <img
+                      src={previewImage} // Hiển thị ảnh xem trước hoặc ảnh mặc định
+                      alt="Project Logo"
+                      className="logo-image"
+                    />
+                  </Upload>
                 )}
               </div>
 
@@ -327,6 +401,16 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       onChange={setSelectedCampaign}
                       selected={SelectedCampaign?.label}
                       placeHolder="Choose campaign"
+                    />
+                  </div>
+                  <div className="item-input">
+                    <h2>
+                      Group Link<span style={{ color: "red" }}>*</span>
+                    </h2>
+                    <Input
+                      onChange={setGrouplinkTex}
+                      placeHolder=""
+                      value={GroupLink}
                     />
                   </div>
                   <div className="item-input">
@@ -391,6 +475,16 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       value={parseDate(endDate)}
                       placeholder="End date"
                       format="DD/MM/YYYY"
+                    />
+                  </div>
+                  <div className="item-input">
+                    <h2>
+                      Owner<span style={{ color: "red" }}>*</span>
+                    </h2>
+                    <Input
+                      onChange={setTexOwner}
+                      placeHolder=""
+                      value={Owner}
                     />
                   </div>
                 </div>

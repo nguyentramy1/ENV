@@ -79,33 +79,33 @@ const FormPending: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
       status: Number(newStatus.value) || 0, // Dùng trực tiếp `newStatus`
     };
 
-    try {
-      console.log("Editrojectdta ", data);
-      const response = (await apiService.editproject(
-        idProject,
-        updatedData
-      )) as unknown as apiResponse<nullData>;
-      if (!response) {
-        throw new Error("Network response was not ok");
-      }
+    // try {
+    //   console.log("Editrojectdta ", data);
+    //   const response = (await apiService.editproject(
+    //     idProject,
+    //     updatedData
+    //   )) as unknown as apiResponse<nullData>;
+    //   if (!response) {
+    //     throw new Error("Network response was not ok");
+    //   }
 
-      // Gọi action để hiển thị thông báo
-      dispatch(
-        noticeActions.setNotificationSuccess("Edit project successfully")
-      );
-      dispatch(noticeActions.setIsShowNoticeSuccess(true));
-    } catch (error) {
-      console.error("Erorr message:", error);
-      let message = "Something went wrong!";
-      if (error && typeof error === "object" && "message" in error) {
-        message = (error as Error).message;
-      }
-      dispatch(noticeActions.setNotification(message));
-      dispatch(noticeActions.setIsShowNotice(true));
-    } finally {
-      refetch();
-      ClosedModal();
-    }
+    //   // Gọi action để hiển thị thông báo
+    //   dispatch(
+    //     noticeActions.setNotificationSuccess("Edit project successfully")
+    //   );
+    //   dispatch(noticeActions.setIsShowNoticeSuccess(true));
+    // } catch (error) {
+    //   console.error("Erorr message:", error);
+    //   let message = "Something went wrong!";
+    //   if (error && typeof error === "object" && "message" in error) {
+    //     message = (error as Error).message;
+    //   }
+    //   dispatch(noticeActions.setNotification(message));
+    //   dispatch(noticeActions.setIsShowNotice(true));
+    // } finally {
+    //   refetch();
+    //   ClosedModal();
+    // }
   };
   useEffect(() => {
     if (isOpen) {

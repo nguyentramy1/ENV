@@ -64,7 +64,7 @@ export const useCustomHeaders = (
             padding: "5px",
           }}
           onClick={() =>
-            handleOpenGroupLink && handleOpenGroupLink(e.title, e.userId)
+            handleOpenGroupLink && handleOpenGroupLink(e.groupLink, e.userId)
           }
         >
           {e.title}

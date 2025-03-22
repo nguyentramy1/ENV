@@ -51,6 +51,8 @@ export interface Project {
   limitedMember: number;
   member: number;
   status: number;
+  groupLink: string;
+  reason: string | null;
   userId: string;
   campaignId: string;
 }

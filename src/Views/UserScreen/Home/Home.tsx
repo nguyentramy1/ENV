@@ -11,7 +11,7 @@ import useProjects from "../All Project/useProjects";
 import useDataListCampaign from "../../AdminScreen/CampaignManagement/Data/useDataListCampaign";
 const Home = () => {
   const navigate = useNavigate();
-  useDataListCampaign(10);
+  useDataListCampaign(59);
   const { projects, loading, error } = useProjects();
 
   // Lấy 4 dự án mới nhất
