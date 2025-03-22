@@ -17,6 +17,7 @@ import { useCustomHeaders } from "./data/CustomHeader";
 import useExpenseData from "./data/DataListUserProfile";
 import useDataListCampaign from "../CampaignManagement/Data/useDataListCampaign";
 import useUserProfileData from "./data/DataListUserProfile";
+import useDataCampaignOption from "../CampaignManagement/Data/useDataCampaignOption";
 export interface Project {
   Id: string;
   UserId: string;
@@ -70,7 +71,7 @@ const ListUserProfile = () => {
   };
 
   const { TotalCount, refetch, ListUserProfile } = useUserProfileData(11);
-  useDataListCampaign(10);
+  // useDataCampaignOption();
   //pagination
   const [windowDimensions, setWindowDimensions] = useState({
     width: window.innerWidth,

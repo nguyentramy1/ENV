@@ -24,6 +24,7 @@ import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 import useDataListCampaign from "../CampaignManagement/Data/useDataListCampaign";
 import FormGroupLink from "./Form/FormLinkGroupInf";
+import useDataCampaignOption from "../CampaignManagement/Data/useDataCampaignOption";
 export interface Project {
   Id: string;
   UserId: string;
@@ -54,7 +55,13 @@ const ListProject = () => {
     dispatch(noticeActions.setIsShowNoticeSuccess(false));
   };
   const { ProjectData, refetch, TotalCount } = useProjectData(11);
-  useDataListCampaign(10);
+  useDataCampaignOption();
+  //pagination
+
+  const currentPageIndex = useAppSelector(
+    (state) => state.searchStore.currentPageIndexST
+  );
+
   /// filter
   const [search, setTextSearch] = useState("");
   const campaignOption = useAppSelector(
@@ -105,11 +112,6 @@ const ListProject = () => {
       setSelectedStartDate(null); // Nếu người dùng xóa ngày
     }
   };
-  //pagination
-
-  const currentPageIndex = useAppSelector(
-    (state) => state.searchStore.currentPageIndexST
-  );
 
   //fetchdata
   const [fetched, setFetched] = useState(false);

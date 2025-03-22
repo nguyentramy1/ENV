@@ -19,6 +19,7 @@ import useDataListCampaign from "../CampaignManagement/Data/useDataListCampaign"
 import useProjectData from "../ProjectManagement/data/DataListProject";
 import FormAdd from "./Form/FormAdd";
 import ReactDOM from "react-dom";
+import useDataCampaignOption from "../CampaignManagement/Data/useDataCampaignOption";
 export interface Project {
   Id: string;
   UserId: string;
@@ -74,7 +75,7 @@ const ListExpense = () => {
   };
 
   const { TotalCount, refetch, ListExpense } = useExpenseData(11);
-  useDataListCampaign(10);
+  // useDataCampaignOption();
   //pagination
   const [windowDimensions, setWindowDimensions] = useState({
     width: window.innerWidth,

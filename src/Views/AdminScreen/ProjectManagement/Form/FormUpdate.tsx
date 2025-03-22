@@ -22,6 +22,7 @@ import useOneProjectData from "../data/DataProject";
 import ImageBg from "../../../../Assets/Image/Image-Bg.svg";
 import { useAppSelector } from "../../../../store";
 import { DatePicker } from "antd";
+import useDataListCampaign from "../../CampaignManagement/Data/useDataListCampaign";
 type Props = {
   onClose: () => void;
   isOpen: boolean;
@@ -67,7 +68,6 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
   const setDescription = (e: string) => {
     setTexDescription(e);
   };
-
   // Hàm xử lý khi chọn ngày
   const handleStartDateChange = (date: any) => {
     if (date) {

@@ -1,4 +1,3 @@
-import { Upload } from "lucide-react";
 import API from "./axiosConfig";
 
 export const apiService = {
@@ -26,22 +25,48 @@ export const apiService = {
     return API.post("/api/Project/filter", data);
   },
   addproject: (data: {
-    title: string;
-    logo: string;
-    description: string;
-    owner: string;
-    campaignTitle: string;
-    duration: string;
-    startDate: string;
-    endDate: string;
-    address: string;
-    limitedMember: number;
-    member: number;
-    status: number;
-    userId: string;
-    campaignId: string;
+    Title: string;
+    Logo: File; // Giữ là File theo yêu cầu
+    Description: string;
+    Owner: string;
+    CampaignTitle: string;
+    Duration: string;
+    StartDate: string;
+    EndDate: string;
+    Address: string;
+    LimitedMember: number;
+    Member: number;
+    Status: number;
+    GroupLink: string;
+    Reason: string | null;
+    UserId: string;
+    CampaignId: string;
   }) => {
-    return API.post("/api/Project/add", data);
+    // Tạo FormData để gửi dữ liệu
+    const formData = new FormData();
+    formData.append("Title", data.Title);
+    formData.append("Logo", data.Logo); // Truyền trực tiếp đối tượng File
+    formData.append("Description", data.Description);
+    formData.append("Owner", data.Owner);
+    formData.append("CampaignTitle", data.CampaignTitle);
+    formData.append("Duration", data.Duration);
+    formData.append("StartDate", data.StartDate);
+    formData.append("EndDate", data.EndDate);
+    formData.append("Address", data.Address);
+    formData.append("LimitedMember", data.LimitedMember.toString()); // Chuyển number thành string
+    formData.append("Member", data.Member.toString()); // Chuyển number thành string
+    formData.append("Status", data.Status.toString()); // Chuyển number thành string
+    formData.append("GroupLink", data.GroupLink);
+    formData.append("Reason", data.Reason || ""); // Xử lý trường hợp null
+    formData.append("UserId", data.UserId);
+    formData.append("CampaignId", data.CampaignId);
+
+    // Gửi yêu cầu với FormData
+    return API.post("/api/Project/add", formData, {
+      headers: {
+        "Content-Type": "multipart/form-data", // Đặt header cho FormData
+      },
+    });
   },
   editproject: (
     id: string,
@@ -145,7 +170,7 @@ export const apiService = {
     formData.append("FirstName", data.FirstName);
     formData.append("LastName", data.LastName);
     formData.append("DateOfBirth", data.DateOfBirth);
-    formData.append("Gender", data.Gender.toString()); // Chuyển number thành string
+    formData.append("Gender", data.Gender.toString());
     formData.append("Address", data.Address);
     formData.append("PhoneNumber", data.PhoneNumber);
     formData.append("Email", data.Email);
@@ -155,7 +180,7 @@ export const apiService = {
     formData.append("Skill", data.Skill);
     formData.append("Experience", data.Experience);
     formData.append("Certificate", data.Certificate);
-    formData.append("AvatarFile", data.AvatarFile); // Thêm tệp AvatarFile
+    formData.append("AvatarFile", data.AvatarFile);
 
     // Gửi yêu cầu với FormData
     return API.put(`/api/UserProfile/edit/${id}`, formData, {
