@@ -71,24 +71,51 @@ export const apiService = {
   editproject: (
     id: string,
     data: {
-      id: string;
-      title: string;
-      logo: string;
-      description: string;
-      owner: string;
-      campaignTitle: string;
-      duration: string;
-      startDate: string;
-      endDate: string;
-      address: string;
-      limitedMember: number;
-      member: number;
-      status: number;
-      userId: string;
-      campaignId: string;
+      Id: string;
+      Title: string;
+      Logo: File;
+      Description: string;
+      Owner: string;
+      CampaignTitle: string;
+      Duration: string;
+      StartDate: string;
+      EndDate: string;
+      Address: string;
+      LimitedMember: number;
+      Member: number;
+      Status: number;
+      GroupLink: string;
+      Reason: string | null;
+      UserId: string;
+      CampaignId: string;
+      Action: number;
     }
   ) => {
-    return API.put(`/api/Project/edit/${id}`, data);
+    const formData = new FormData();
+    formData.append("Id", data.Id);
+    formData.append("Title", data.Title);
+    formData.append("LogoFile", data.Logo); // Truyền trực tiếp đối tượng File
+    formData.append("Description", data.Description);
+    formData.append("Owner", data.Owner);
+    formData.append("CampaignTitle", data.CampaignTitle);
+    formData.append("Duration", data.Duration);
+    formData.append("StartDate", data.StartDate);
+    formData.append("EndDate", data.EndDate);
+    formData.append("Address", data.Address);
+    formData.append("LimitedMember", data.LimitedMember.toString()); // Chuyển number thành string
+    formData.append("Member", data.Member.toString()); // Chuyển number thành string
+    formData.append("Status", data.Status.toString()); // Chuyển number thành string
+    formData.append("GroupLink", data.GroupLink);
+    formData.append("Reason", data.Reason || ""); // Xử lý trường hợp null
+    formData.append("Action", data.Action.toString());
+    formData.append("UserId", data.UserId);
+    formData.append("CampaignId", data.CampaignId);
+
+    return API.put(`/api/Project/edit/${id}`, formData, {
+      headers: {
+        "Content-Type": "multipart/form-data", // Đặt header cho FormData
+      },
+    });
   },
   getProject: (id: string) => {
     return API.get(`/api/Project/${id}`);
@@ -96,7 +123,30 @@ export const apiService = {
   DeleteProject: (id: string) => {
     return API.delete(`/api/Project/${id}`);
   },
-
+  applyToProject: (projectId: string, userId?: string) => {
+    const params = userId ? { userId } : {};
+    return API.post(`/api/Project/apply/${projectId}`, null, {
+      params,
+    });
+  },
+  getActiveProjects: (pageIndex: number, pageSize: number) => {
+    const params = {
+      pageIndex,
+      pageSize,
+    };
+    return API.get(`/api/Project/active`, {
+      params,
+    });
+  },
+  getProjectsByUser: (userId: string, pageIndex: number, pageSize: number) => {
+    const params = {
+      pageIndex,
+      pageSize,
+    };
+    return API.get(`/api/Project/byUser/${userId}`, {
+      params,
+    });
+  },
   //Campaign
   getListCampaign: (data: { pageIndex: number; pageSize: number }) => {
     return API.post("/api/Campaign/filter", data);
@@ -192,13 +242,209 @@ export const apiService = {
   DeleteAvaterUserProfile: (id: string) => {
     return API.delete(`/api/UserProfile/deleteAvatar?userId=${id}`);
   },
+
+  //expense
   getListExpensive: (data: { pageIndex: number; pageSize: number }) => {
     return API.post("/api/Expense/filter", data);
   },
   addExpense: (data: { projectId: string; total: number }) => {
     return API.post("/api/Expense/add", data);
   },
+  getOneExpense: (id: string) => {
+    return API.get(`/api/Expense/${id}`);
+  },
   DeleteExpense: (id: string) => {
-    return API.delete(`/api/Campaign/${id}`);
+    return API.delete(`/api/Expense/delete/${id}`);
+  },
+  editExpense: (
+    id: string,
+    data: {
+      Id: string;
+      total: number;
+      projectId: string;
+    },
+    expenseId?: string
+  ) => {
+    const params = expenseId ? { expenseId } : {};
+    return API.put(`/api/Expense/edit/${id}`, data, {
+      params,
+    });
+  },
+  //ExpenseDetail
+  getListExpensiveDetail: (data: { pageIndex: number; pageSize: number }) => {
+    return API.post("/api/ExpenseDetail/filter", data);
+  },
+  addExpenseDetail: (data: {
+    unitPrice: number;
+    quantity: number;
+    item: string;
+    unit: string;
+    totalPrice: number;
+    expenseId: string;
+  }) => {
+    return API.post("/api/ExpenseDetail/add", data);
+  },
+  getOneExpenseDetail: (id: string) => {
+    return API.get(`/api/ExpenseDetail/${id}`);
+  },
+  DeleteExpenseDetail: (id: string, expenseId: string) => {
+    const params = expenseId ? { expenseId } : {};
+    return API.delete(`/api/ExpenseDetail/delete/${id}`, { params });
+  },
+  editExpenseDetail: (
+    id: string,
+    data: {
+      id: string;
+      unitPrice: number;
+      quantity: number;
+      item: string;
+      unit: string;
+      totalPrice: number;
+      expenseId: string;
+    },
+    expenseDetailId: string
+  ) => {
+    const params = expenseDetailId ? { expenseDetailId } : {};
+    return API.put(`/api/Expense/edit/${id}`, data, {
+      params,
+    });
+  },
+  //Participant
+  getListParticipant: (data: { pageIndex: number; pageSize: number }) => {
+    return API.post("/api/Participant/filter", data);
+  },
+  getOneParticipant: (id: string) => {
+    return API.get(`/api/Participant/${id}`);
+  },
+  DeleteParticipant: (id: string) => {
+    return API.delete(`/api/Participant/${id}`);
+  },
+  addParticipant: (data: {
+    projectRole: string;
+    status: number;
+    projectId: string;
+    userId: string;
+  }) => {
+    return API.post("/api/Participant/add", data);
+  },
+  editParticipant: (
+    id: string,
+    data: {
+      id: string;
+      projectRole: string;
+      status: number;
+      projectId: string;
+      userId: string;
+    }
+  ) => {
+    return API.put(`/api/Participant/edit/${id}`, data);
+  },
+
+  updateParticipantStatus: (
+    projectId: string, // projectId là bắt buộc, truyền vào URL path
+    participantId: string, // participantId là bắt buộc, truyền vào URL path
+    status: boolean // Trạng thái của người tham gia, truyền trong body
+  ) => {
+    // Gửi yêu cầu POST tới endpoint với projectId và participantId trong URL path
+    return API.post(
+      `/api/Participant/updateParticipantStatus/${projectId}/${participantId}`,
+      status
+    );
+  },
+  getAllListParticipant: () => {
+    return API.post("/api/Participant/listParticipant");
+  },
+
+  //Media
+  getListProjectMedia: (data: { pageIndex: number; pageSize: number }) => {
+    return API.post("/api/ProjectMedia/filter", data);
+  },
+  getOneProjectMedia: (id: string) => {
+    return API.get(`/api/ProjectMedia/${id}`);
+  },
+  addProjectMedia: (
+    projectId: string, // ProjectId là bắt buộc
+    reportTitle?: string, // ReportTitle là tùy chọn
+    description?: string, // Description là tùy chọn
+    reportFiles?: File[] // ReportFiles là tùy chọn, danh sách các tệp
+  ) => {
+    // Tạo FormData để gửi dữ liệu dưới dạng multipart/form-data
+    const formData = new FormData();
+
+    // Thêm ProjectId (bắt buộc)
+    formData.append("ProjectId", projectId);
+
+    // Thêm ReportTitle nếu có (tùy chọn)
+    if (reportTitle) {
+      formData.append("ReportTitle", reportTitle);
+    }
+
+    // Thêm Description nếu có (tùy chọn)
+    if (description) {
+      formData.append("Description", description);
+    }
+
+    // Thêm ReportFiles nếu có (tùy chọn)
+    if (reportFiles && reportFiles.length > 0) {
+      reportFiles.forEach((file, index) => {
+        formData.append(`ReportFiles[${index}]`, file);
+      });
+    }
+
+    // Gửi yêu cầu POST tới endpoint
+    return API.post(`/api/ProjectMedia/add`, formData, {
+      headers: {
+        "Content-Type": "multipart/form-data", // Đảm bảo Content-Type là multipart/form-data
+      },
+    });
+  },
+
+  editProjectMedia: (
+    projectMediaId: string, // projectMediaId là bắt buộc, truyền vào URL path
+    projectId?: string, // ProjectId là tùy chọn
+    reportTitle?: string, // ReportTitle là tùy chọn
+    description?: string, // Description là tùy chọn
+    newFiles?: File[], // NewFiles là tùy chọn, danh sách các tệp mới
+    replaceFiles?: boolean // ReplaceFiles là tùy chọn, xác định xem có thay thế tệp hay không
+  ) => {
+    // Tạo FormData để gửi dữ liệu dưới dạng multipart/form-data
+    const formData = new FormData();
+
+    // Thêm ProjectId nếu có (tùy chọn)
+    if (projectId) {
+      formData.append("ProjectId", projectId);
+    }
+
+    // Thêm ReportTitle nếu có (tùy chọn)
+    if (reportTitle) {
+      formData.append("ReportTitle", reportTitle);
+    }
+
+    // Thêm Description nếu có (tùy chọn)
+    if (description) {
+      formData.append("Description", description);
+    }
+
+    // Thêm NewFiles nếu có (tùy chọn)
+    if (newFiles && newFiles.length > 0) {
+      newFiles.forEach((file, index) => {
+        formData.append(`NewFiles[${index}]`, file);
+      });
+    }
+
+    // Thêm ReplaceFiles nếu có (tùy chọn)
+    if (typeof replaceFiles === "boolean") {
+      formData.append("ReplaceFiles", replaceFiles.toString());
+    }
+
+    // Gửi yêu cầu PUT tới endpoint
+    return API.put(`/api/ProjectMedia/edit/${projectMediaId}`, formData, {
+      headers: {
+        "Content-Type": "multipart/form-data", // Đảm bảo Content-Type là multipart/form-data
+      },
+    });
+  },
+  DeleteProjectMedia: (projectMediaId: string) => {
+    return API.delete(`/api/ProjectMedia/${projectMediaId}`);
   },
 };
