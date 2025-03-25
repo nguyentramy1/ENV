@@ -35,7 +35,7 @@
       width: 927px;
       transition: transform 0.3s ease;
       top: 100px;
-      height: 632px;
+      height: 600px;
 
       &.open {
         transform: translateY(-100px);
@@ -102,7 +102,7 @@
                 }
 
                 .input-container {
-                  height: 43px;
+                  height: 32px;
                   width: 195px;
                   img {
                     width: 0px;
@@ -112,9 +112,14 @@
                   }
                 }
                 .input-dropdown {
-                  height: 43px;
                   width: 195px;
                   position: relative;
+                  .container-dropfield {
+                    .input-show {
+                      height: 32px;
+                      width: 195px;
+                    }
+                  }
                 }
               }
             }
@@ -130,7 +135,7 @@
                   font-weight: 700;
                 }
                 .input-container {
-                  height: 43px;
+                  height: 32px;
                   width: 378px;
                   img {
                     width: 0px;
@@ -140,9 +145,14 @@
                   }
                 }
                 .input-dropdown {
-                  height: 43px;
                   width: 378px;
                   position: relative;
+                  .container-dropfield {
+                    .input-show {
+                      height: 32px;
+                      width: 195px;
+                    }
+                  }
                 }
               }
             }
@@ -195,11 +205,11 @@
           .input-colum {
             display: flex;
             justify-content: flex-start;
-            gap: 300px;
+            gap: 200px;
             margin-left: 50px;
             .input-short {
               .item-input {
-                padding-bottom: 27px;
+                padding-bottom: 10px;
                 h2 {
                   display: flex;
                   justify-content: start;
@@ -211,8 +221,11 @@
                 }
 
                 .input-container {
-                  height: 43px;
+                  height: 32px;
                   width: 195px;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                  white-space: nowrap;
                   img {
                     width: 0px;
                   }
@@ -221,15 +234,21 @@
                   }
                 }
                 .input-dropdown {
-                  height: 43px;
                   width: 195px;
                   position: relative;
+                  .container-dropfield {
+                    .input-show {
+                      height: 32px;
+                      width: 195px;
+                    }
+                  }
                 }
               }
             }
             .input-long {
+              max-width: 80px;
               .item-input {
-                padding-bottom: 27px;
+                padding-bottom: 10px;
                 h2 {
                   display: flex;
                   justify-content: start;
@@ -240,9 +259,20 @@
                   font-weight: 700;
                   color: #038e54;
                 }
+                span {
+                  display: block;
+                  width: 200px;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                  white-space: nowrap;
+                }
                 .input-container {
-                  height: 43px;
+                  height: 32px;
                   width: 378px;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                  white-space: nowrap;
+
                   img {
                     width: 0px;
                   }
@@ -251,9 +281,14 @@
                   }
                 }
                 .input-dropdown {
-                  height: 43px;
                   width: 378px;
                   position: relative;
+                  .container-dropfield {
+                    .input-show {
+                      height: 32px;
+                      width: 195px;
+                    }
+                  }
                 }
               }
             }

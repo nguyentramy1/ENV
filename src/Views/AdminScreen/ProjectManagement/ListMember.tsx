@@ -1,11 +1,6 @@
 import "./ListProject.scss";
 import Table from "../../../Components/Table/OtherType/TableCheckbox-delete";
-import {
-  fakeData,
-  tableHeaders,
-  fakeCampaigns,
-  fixedStatusMember,
-} from "../FixData";
+import { fakeData, fixedStatusMember } from "../FixData";
 import { useAppDispatch, useAppSelector } from "../../../store";
 import MultiDropDown, {
   optionType,
@@ -14,17 +9,21 @@ import Input from "../../../Components/Input/Input";
 import NoticeError from "../../../Components/Notification/ErrorAlert/NoticeError";
 import NoticeSuccess from "../../../Components/Notification/SuccessAlert/NoticeSuccess";
 import { noticeActions } from "../../../Reduxs/Notification/Notification";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { searchAction } from "../../../Reduxs/FilterTable/SearchSlice";
 import Pagination from "../../../Components/Pagination/Pagination-nonFunc";
 import DropDownField from "../../../Components/FieldDropDown/DropDownField";
-import useProjectData from "./data/DataListProject";
 import Button from "../../../Components/Button/Button";
 import { Plus, FileText } from "lucide-react";
 import { useCustomHeaders } from "./data/CustomHeader";
 import { DatePicker } from "antd";
 import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
+import useDataCampaignOption from "../CampaignManagement/Data/useDataCampaignOption";
+import useListMemberData from "./data/useDataListMember";
+import { useLocation } from "react-router-dom";
+import TableDropDown from "./Component/TableCheckbox-dropdown";
+import { CurrentProjectInforActions } from "../../../Reduxs/CurrenlyProjectInfor/InforCurrentProjectSlice";
 export interface Project {
   Id: string;
   UserId: string;
@@ -38,6 +37,30 @@ export interface Project {
 
 const ListMember = () => {
   const dispatch = useAppDispatch();
+  // Hàm lấy dữ liệu từ sessionStorage
+  const getProjectInfoFromSessionStorage = () => {
+    try {
+      const serializedState = sessionStorage.getItem("currentProjectInfo");
+      if (serializedState === null) {
+        return null; // Không có dữ liệu
+      }
+      return JSON.parse(serializedState); // Chuyển chuỗi JSON về object
+    } catch (e) {
+      console.error("Lỗi khi lấy dữ liệu từ sessionStorage:", e);
+      return null;
+    }
+  };
+
+  // Khôi phục dữ liệu từ sessionStorage khi component mount
+  useEffect(() => {
+    const projectInfo = getProjectInfoFromSessionStorage();
+    if (projectInfo) {
+      dispatch(CurrentProjectInforActions.setId(projectInfo.id));
+      dispatch(CurrentProjectInforActions.setName(projectInfo.name));
+      dispatch(CurrentProjectInforActions.setOwner(projectInfo.OwnerID));
+      console.log("Đã khôi phục từ sessionStorage:", projectInfo);
+    }
+  }, [dispatch]);
   // Gọi useCustomHeaders trực tiếp trong thân component
   const { headersMember } = useCustomHeaders();
   const error = useAppSelector((state) => state.noticeStore.notifiaction);
@@ -53,6 +76,13 @@ const ListMember = () => {
   const isShowNoticeSuccess = useAppSelector(
     (state) => state.noticeStore.isShowNoticeSuccess
   );
+
+  const id = useAppSelector((state) => state.CurrentProjectInforStore.id);
+  const ownerId = useAppSelector(
+    (state) => state.CurrentProjectInforStore.OwnerID
+  );
+  const name = useAppSelector((state) => state.CurrentProjectInforStore.name);
+  const userId = useAppSelector((state) => state.ProfileStore.userId);
   const handleCloseNotice = () => {
     dispatch(noticeActions.setIsShowNotice(false));
     dispatch(noticeActions.setIsShowNoticeSuccess(false));
@@ -81,8 +111,9 @@ const ListMember = () => {
     dispatch(searchAction.setFilterMultiDrop(selectedOptions)); // Lưu tất cả các tùy chọn
     dispatch(searchAction.setCurrentPageIndexST(1)); // Đặt lại trang
   };
+  const { ListMemberData, refetch } = useListMemberData(11, id);
+  useDataCampaignOption();
 
-  const { TotalCount, refetch } = useProjectData(10);
   // Hàm xử lý khi chọn ngày
   const handleEndDateChange = (date: any) => {
     if (date) {
@@ -136,13 +167,17 @@ const ListMember = () => {
           showError={isShowNoticeError}
         />
       </div>
-      <div> List Member</div>
+      <div className="content"> List Member - {name}</div>
       <div className="filter-container">
-        <div className="search-text">
-          <Input onChange={setSearch} placeHolder="Find..." value={search} />
-        </div>
         <div className="search-dropdown">
           <div className="dropdown-container-campaign">
+            <div className="search-text-campaign">
+              <Input
+                onChange={setSearch}
+                placeHolder="Find..."
+                value={search}
+              />
+            </div>
             <div className="dropdown-area">
               <MultiDropDown
                 options={campaignOption}
@@ -196,35 +231,26 @@ const ListMember = () => {
               onClick={() => {}}
               className="btn"
             />
-            <Button
-              label={
-                <div className="icon-export" title="Export project">
-                  <FileText size={18} color="white" />
-                </div>
-              }
-              onClick={() => {}}
-              className="btn"
-            />
           </div>
         </div>
       </div>
       <div className="table-area">
         <div className="wrap-table">
-          <Table
-            data={fakeData}
+          <TableDropDown
+            data={ListMemberData}
             headers={headersMember}
-            amountDataPerPage={5}
-            needNo={false}
+            amountDataPerPage={11}
+            needNo={true}
             idSelect="id"
             editField="status"
-            needEdit={false}
-            needDelete={true}
             dataTabletype="member"
+            // isOwner={userId == ownerId}
+            isOwner={true}
           />
         </div>
         <div className="wrap-pagination">
           <Pagination
-            totalData={TotalCount ?? 0}
+            totalData={1}
             AmountDataPerPage={AmountDataPerPage}
             currentPageIndex={currentPageIndex}
             refresh={refetch}

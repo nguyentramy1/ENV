@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
-import Button from "../../../../Components/Button/Button";
+import ButtonS from "../../../../Components/Button/Button";
 import { apiResponse, nullData } from "../../../../AxiosConfig/DataType";
 import { apiService } from "../../../../AxiosConfig/apiService";
-import { setTokenHeader } from "../../../../AxiosConfig/axiosConfig";
 import { useDispatch } from "react-redux";
 import { noticeActions } from "../../../../Reduxs/Notification/Notification";
 import "./Form.scss";
@@ -18,163 +17,239 @@ import {
   fixedStatusPending,
   fixedStatusReject,
 } from "../../FixData";
+import { EditOutlined } from "@ant-design/icons";
 import useOneProjectData from "../data/DataProject";
 import ImageBg from "../../../../Assets/Image/Image-Bg.svg";
 import { useAppSelector } from "../../../../store";
 import { DatePicker } from "antd";
-import { Upload } from "antd";
+import { Upload, Button } from "antd";
 import { UploadChangeParam } from "antd/es/upload/interface";
+
 type Props = {
   onClose: () => void;
   isOpen: boolean;
   idProject: string;
 };
 
+// Định nghĩa interface cho formData
+interface ProjectFormData {
+  Id: string;
+  Title: string;
+  Owner: string;
+  Address: string;
+  Duration: string;
+  Campaign: optionType | null;
+  Logo: File | null;
+  LimitedMember: number | null;
+  StartDate: string | null;
+  EndDate: string | null;
+  Status: optionType | null;
+  Description: string;
+  UserId: string;
+  PreviewImage: string;
+  GroupLink: string;
+  Member: number;
+  CampaignId: string;
+  StatusValue: number | null;
+  IsLogoChanged: boolean;
+}
+
 const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
   const { ProjectData, refetch } = useOneProjectData(idProject);
-  const [Title, setTexTitle] = useState("");
-  const [Owner, setTexOwner] = useState("");
-  const [address, setTexAddress] = useState("");
-  const [duration, setTexDuration] = useState("");
-  const [SelectedCampaign, setSelectedCampaign] = useState<optionType | null>(
-    null
-  );
-  const [Logo, setLogo] = useState<File | null>(null);
-  const [limitedMember, setLimittedMember] = useState<number | null>(null);
-  const [startDate, setStartDate] = useState<string | null>(null);
-  const [endDate, setEndDate] = useState<string | null>(null);
-  const [SelectedStatus, setSelectedStatus] = useState<optionType | null>(null);
-  const [description, setTexDescription] = useState("");
-  const [IdUser, setIdUser] = useState("");
-  const [previewImage, setPreviewImage] = useState<string>(ImageBg); // Ảnh xem trước
   const campaignOption = useAppSelector(
     (state) => state.CampaignStore.CampaignOption
   );
-  const [GroupLink, setGrouplink] = useState(""); // Đồng bộ PascalCase
-  const statusValue = SelectedStatus?.value
-    ? Number(SelectedStatus.value)
-    : null;
-  const setTitle = (e: string) => {
-    setTexTitle(e);
-  };
-  const setGrouplinkTex = (e: string) => setGrouplink(e);
-  const setAddress = (e: string) => {
-    setTexAddress(e);
-  };
-  const setDuration = (e: string) => {
-    setTexDuration(e);
-  };
-  const setLimitted = (e: string) => {
-    const regex = /^[0-9]*$/; // Chỉ cho phép nhập số (0-9)
-    if (regex.test(e)) {
-      setLimittedMember(e === "" ? null : Number(e));
+  const dispatch = useDispatch();
+
+  // Khởi tạo formData
+  const [formData, setFormData] = useState<ProjectFormData>({
+    Id: idProject,
+    Title: "",
+    Owner: "",
+    Address: "",
+    Duration: "",
+    Campaign: null,
+    Logo: null,
+    LimitedMember: null,
+    StartDate: null,
+    EndDate: null,
+    Status: null,
+    Description: "",
+    UserId: "",
+    PreviewImage: ImageBg,
+    GroupLink: "",
+    Member: 0,
+    CampaignId: "",
+    StatusValue: null,
+    IsLogoChanged: false,
+  });
+
+  // Cập nhật formData khi ProjectData thay đổi
+  useEffect(() => {
+    if (isOpen && ProjectData) {
+      const statusLabels: Record<number, string> = {
+        0: "Pending",
+        1: "InProgress",
+        2: "Completed",
+        3: "Rejected",
+      };
+
+      const foundCampaign = campaignOption.find(
+        (c) =>
+          c.label.toLocaleLowerCase().trim() ===
+          ProjectData.campaignTitle?.toLocaleLowerCase().trim()
+      );
+
+      const foundStatus = fixedStatusAdmin.find(
+        (s) => s.label === statusLabels[ProjectData?.status]
+      );
+
+      setFormData((prev) => ({
+        ...prev,
+        Id: idProject,
+        Title: ProjectData.title || "",
+        Owner: ProjectData.owner || "",
+        Address: ProjectData.address || "",
+        Duration: ProjectData.duration || "",
+        Campaign: foundCampaign || null,
+        LimitedMember: ProjectData.limitedMember ?? 0,
+        StartDate: ProjectData.startDate
+          ? dayjs(ProjectData.startDate).format("DD/MM/YYYY")
+          : null,
+        EndDate: ProjectData.endDate
+          ? dayjs(ProjectData.endDate).format("DD/MM/YYYY")
+          : null,
+        Status: foundStatus || null,
+        Description: ProjectData.description || "",
+        UserId: ProjectData.userId || "",
+        PreviewImage: ProjectData.logo || ImageBg,
+        GroupLink: ProjectData.groupLink || "",
+        Member: ProjectData.member || 0,
+        CampaignId: foundCampaign?.value.toString() || "",
+        StatusValue: ProjectData.status ?? 0,
+      }));
     }
+  }, [isOpen, ProjectData, campaignOption]);
+
+  // Hàm cập nhật giá trị trong formData
+  const updateFormData = (field: keyof ProjectFormData, value: any) => {
+    setFormData((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
   };
-  const setDescription = (e: string) => {
-    setTexDescription(e);
-  };
+
   // Xử lý upload file
   const handleImageChange = (info: UploadChangeParam) => {
-    const file = info.fileList[0]?.originFileObj; // Lấy file gốc
-    console.log("ban đầu:", previewImage); // Debug toàn bộ info
-    console.log("Selected file:", file); // Debug file
+    const file = info.fileList[0]?.originFileObj;
+    console.log("Selected file:", file);
     if (file) {
-      setLogo(file); // Lưu file vào state Logo
+      updateFormData("Logo", file);
+      updateFormData("IsLogoChanged", true);
       const reader = new FileReader();
       reader.onload = (e) => {
         if (e.target?.result) {
-          setPreviewImage(e.target?.result as string); // Cập nhật ảnh xem trước
+          updateFormData("PreviewImage", e.target.result as string);
         }
       };
       reader.readAsDataURL(file);
+    } else {
+      updateFormData("Logo", null);
+      updateFormData("IsLogoChanged", false);
+      updateFormData("PreviewImage", ProjectData?.logo || ImageBg);
     }
   };
 
-  // Hàm xử lý khi chọn ngày
+  const getIframeUrl = (logo?: string) => {
+    if (!logo) return "https://via.placeholder.com/200";
+    if (logo.includes("drive.google.com")) {
+      const id = logo.match(/id=([^&]+)/)?.[1];
+      return id ? `https://drive.google.com/file/d/${id}/preview` : logo;
+    }
+    return logo;
+  };
+
   const handleStartDateChange = (date: any) => {
     if (date) {
-      // Định dạng ngày thành chuỗi, ví dụ "DD/MM/YYYY"
       const formattedDate = date.format("DD/MM/YYYY");
-      setStartDate(formattedDate);
-      //   console.log(formattedDate);
+      updateFormData("StartDate", formattedDate);
     } else {
-      setStartDate(null); // Nếu người dùng xóa ngày
+      updateFormData("StartDate", null);
     }
   };
+
   const handleEndDateChange = (date: any) => {
     if (date) {
-      // Định dạng ngày thành chuỗi, ví dụ "DD/MM/YYYY"
       const formattedDate = date.format("DD/MM/YYYY");
-      setEndDate(formattedDate);
-      //   console.log(formattedDate);
+      updateFormData("EndDate", formattedDate);
     } else {
-      setEndDate(null); // Nếu người dùng xóa ngày
+      updateFormData("EndDate", null);
     }
   };
+
   dayjs.extend(customParseFormat);
-  // Hàm phân tích ngày từ định dạng ISO hoặc DD/MM/YYYY
+
   const parseDate = (dateString: string | null) => {
     if (!dateString) return null;
-
-    // Thử phân tích định dạng ISO (YYYY-MM-DDTHH:mm:ss)
     let parsed = dayjs(dateString);
-    if (parsed.isValid()) {
-      return parsed;
-    }
-
-    // Nếu không phải ISO, thử phân tích định dạng DD/MM/YYYY
+    if (parsed.isValid()) return parsed;
     parsed = dayjs(dateString, "DD/MM/YYYY", true);
     return parsed.isValid() ? parsed : null;
   };
 
   const ClosedModal = () => {
-    setSelectedStatus(null);
-    setSelectedCampaign(null);
-    setTitle("");
-    setStartDate(null);
-    setEndDate(null);
-    setLimittedMember(null);
-    setDescription("");
-    setDuration("");
-    setAddress("");
-    setPreviewImage("");
-    setGrouplink("");
-    setTexOwner("");
+    setFormData({
+      Id: idProject,
+      Title: "",
+      Owner: "",
+      Address: "",
+      Duration: "",
+      Campaign: null,
+      Logo: null,
+      LimitedMember: null,
+      StartDate: null,
+      EndDate: null,
+      Status: null,
+      Description: "",
+      UserId: "",
+      PreviewImage: ImageBg,
+      GroupLink: "",
+      Member: 0,
+      CampaignId: "",
+      StatusValue: null,
+      IsLogoChanged: false,
+    });
     onClose();
-    setLogo(null);
   };
 
-  const dispatch = useDispatch(); // Sử dụng useDispatch để gọi action
   const Editproject = async () => {
-    if (!Logo) {
-      dispatch(noticeActions.setNotification("Please upload a logo"));
-      dispatch(noticeActions.setIsShowNotice(true));
-      return;
-    }
     const data = {
-      Id: idProject,
-      Title: Title.trim(),
-      Logo: Logo,
-      Description: description.trim(),
-      Owner: Owner.trim(),
-      CampaignTitle: SelectedCampaign?.label || "",
-      Duration: duration.trim(),
-      StartDate: startDate
-        ? dayjs(startDate, "DD/MM/YYYY").format("YYYY-MM-DD")
+      Id: formData.Id,
+      Title: formData.Title.trim(),
+      Logo: formData.IsLogoChanged ? formData.Logo : null, // Chỉ gửi Logo nếu có thay đổi
+      Description: formData.Description.trim(),
+      Owner: formData.Owner.trim(),
+      CampaignTitle: formData.Campaign?.label || "",
+      Duration: formData.Duration.trim(),
+      StartDate: formData.StartDate
+        ? dayjs(formData.StartDate, "DD/MM/YYYY").format("YYYY-MM-DD")
         : "",
-      EndDate: endDate ? dayjs(endDate, "DD/MM/YYYY").format("YYYY-MM-DD") : "",
-      Address: address.trim(),
-      LimitedMember: limitedMember || 0,
-      Member: ProjectData?.member || 0,
-      Status: statusValue ?? ProjectData?.status ?? 0,
-      GroupLink: GroupLink || "null",
+      EndDate: formData.EndDate
+        ? dayjs(formData.EndDate, "DD/MM/YYYY").format("YYYY-MM-DD")
+        : "",
+      Address: formData.Address.trim(),
+      LimitedMember: formData.LimitedMember || 0,
+      Member: formData.Member || 0,
+      Status: formData.StatusValue ?? ProjectData?.status ?? 0,
+      GroupLink: formData.GroupLink || "null",
       Reason: null,
-      UserId: IdUser,
-      CampaignId: SelectedCampaign?.value.toString() || "",
+      UserId: formData.UserId,
+      CampaignId: formData.Campaign?.value.toString() || "",
       Action: 0,
     };
+
     try {
-      console.log("Editrojectdta ", data);
+      console.log("Editproject data:", data);
       const response = (await apiService.editproject(
         idProject,
         data
@@ -183,13 +258,12 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
         throw new Error("Network response was not ok");
       }
 
-      // Gọi action để hiển thị thông báo
       dispatch(
         noticeActions.setNotificationSuccess("Edit project successfully")
       );
       dispatch(noticeActions.setIsShowNoticeSuccess(true));
     } catch (error) {
-      console.error("Erorr message:", error);
+      console.error("Error message:", error);
       let message = "Something went wrong!";
       if (error && typeof error === "object" && "message" in error) {
         message = (error as Error).message;
@@ -201,87 +275,39 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
       ClosedModal();
     }
   };
+
   useEffect(() => {
     if (isOpen) {
       refetch();
     }
   }, [isOpen]);
-  const statusLabels: Record<number, string> = {
-    0: "Pending",
-    1: "InProgress",
-    2: "Completed",
-    3: "Rejected",
-  };
-  useEffect(() => {
-    if (ProjectData) {
-      //set dữ liệu đầu vào
-      setTexTitle(ProjectData.title);
-      setAddress(ProjectData.address);
-      setDuration(ProjectData.duration);
-      const foundCampaign = campaignOption.find(
-        (c) =>
-          c.label.toLocaleLowerCase().trim() ===
-          ProjectData.campaignTitle?.toLocaleLowerCase().trim()
-      );
 
-      setSelectedCampaign(foundCampaign || null);
-
-      // Cập nhật SelectedStatus dựa vào ProjectData.status
-      const foundStatus = fixedStatusAdmin.find((s) => {
-        return s.label === statusLabels[ProjectData?.status];
-      });
-      setSelectedStatus(foundStatus || null);
-
-      // Cập nhật limitedMember (tránh lỗi undefined hoặc null)
-      setLimittedMember(ProjectData.limitedMember ?? 0);
-      if (ProjectData.startDate) {
-        const parsedStartDate = parseDate(ProjectData.startDate);
-        if (parsedStartDate) {
-          handleStartDateChange(parsedStartDate);
-        } else {
-          setStartDate(null);
-        }
-      } else {
-        setStartDate(null);
-      }
-      if (ProjectData.endDate) {
-        const parsedEndDate = parseDate(ProjectData.endDate);
-        if (parsedEndDate) {
-          handleEndDateChange(parsedEndDate);
-        } else {
-          setEndDate(null);
-        }
-      } else {
-        setEndDate(null);
-      }
-      setGrouplink(ProjectData.groupLink);
-      setDescription(ProjectData.description);
-      setIdUser(ProjectData.userId);
-      setTexOwner(ProjectData.owner);
-      setPreviewImage(ProjectData?.logo as string);
-    }
-  }, [isOpen, ProjectData]); // Chạy lại khi ProjectData thay đổi
   const hasChanges = () => {
     return (
-      Title !== ProjectData?.title ||
-      GroupLink !== ProjectData?.groupLink ||
-      Owner !== ProjectData?.owner ||
-      description !== ProjectData?.description ||
-      SelectedCampaign?.label !== ProjectData?.campaignTitle ||
-      duration !== ProjectData?.duration ||
-      startDate !== ProjectData?.startDate ||
-      endDate !== ProjectData?.endDate ||
-      address !== ProjectData?.address ||
-      limitedMember !== ProjectData?.limitedMember ||
-      SelectedStatus?.label !==
+      formData.Title !== ProjectData?.title ||
+      formData.GroupLink !== ProjectData?.groupLink ||
+      formData.Owner !== ProjectData?.owner ||
+      formData.Description !== ProjectData?.description ||
+      formData.Campaign?.label !== ProjectData?.campaignTitle ||
+      formData.Duration !== ProjectData?.duration ||
+      formData.StartDate !== ProjectData?.startDate ||
+      formData.EndDate !== ProjectData?.endDate ||
+      formData.Address !== ProjectData?.address ||
+      formData.LimitedMember !== ProjectData?.limitedMember ||
+      formData.Status?.label !==
         (ProjectData?.status !== undefined
-          ? statusLabels[ProjectData?.status]
-          : "")
+          ? { 0: "Pending", 1: "InProgress", 2: "Completed", 3: "Rejected" }[
+              ProjectData.status
+            ]
+          : "") ||
+      formData.IsLogoChanged
     );
   };
+
   const handleOnchange = () => {
     Editproject();
   };
+
   return (
     <div className="Noti">
       <div
@@ -295,68 +321,63 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
           <h1>Update project</h1>
           <div className="form-container">
             <div className="infor-project">
-              <div className="project-logo">
-                {ProjectData?.logo == null ? (
-                  <Upload
-                    accept="image/*"
-                    fileList={
-                      Logo
-                        ? [
-                            {
-                              uid: "-1",
-                              name: Logo.name,
-                              status: "done",
-                              url: previewImage,
-                            },
-                          ]
-                        : []
+              <div>
+                {formData.PreviewImage.includes("drive.google.com") ? (
+                  <iframe
+                    width="200"
+                    src={getIframeUrl(formData.PreviewImage)}
+                    title="Profile Avatar"
+                    onError={(e) =>
+                      console.log(
+                        "Lỗi tải iframe từ:",
+                        formData.PreviewImage,
+                        e
+                      )
                     }
-                    onChange={handleImageChange}
-                    beforeUpload={() => false} // Ngăn upload tự động
-                    maxCount={1}
-                  >
-                    <img
-                      src={previewImage} // Hiển thị ảnh xem trước hoặc ảnh mặc định
-                      alt="Project Logo"
-                      className="logo-image"
-                    />
-                  </Upload>
+                  />
                 ) : (
-                  <Upload
-                    accept="image/*"
-                    fileList={
-                      Logo
-                        ? [
-                            {
-                              uid: "-1",
-                              name: Logo.name,
-                              status: "done",
-                              url: previewImage,
-                            },
-                          ]
-                        : []
+                  <img
+                    src={formData.PreviewImage}
+                    alt="Profile Avatar"
+                    width="200"
+                    onError={(e) =>
+                      console.log("Lỗi tải ảnh từ:", formData.PreviewImage, e)
                     }
-                    onChange={handleImageChange}
-                    beforeUpload={() => false} // Ngăn upload tự động
-                    maxCount={1}
-                  >
-                    <img
-                      src={previewImage} // Hiển thị ảnh xem trước hoặc ảnh mặc định
-                      alt="Project Logo"
-                      className="logo-image"
-                    />
-                  </Upload>
+                  />
                 )}
+
+                <Upload
+                  accept="image/*"
+                  fileList={
+                    formData.Logo
+                      ? [
+                          {
+                            uid: "-1",
+                            name: formData.Logo.name,
+                            status: "done",
+                            url: URL.createObjectURL(formData.Logo),
+                          },
+                        ]
+                      : []
+                  }
+                  onChange={handleImageChange}
+                  beforeUpload={() => false}
+                  maxCount={1}
+                >
+                  <Button>
+                    Edit Image <EditOutlined className="edit-icon" />
+                  </Button>
+                </Upload>
               </div>
 
               <div className="item">
-                ID: <span>{idProject}</span>
+                ID: <span>{formData.Id}</span>
               </div>
               <div className="item">
-                User ID: <span>{ProjectData?.userId}</span>
+                User ID: <span>{formData.UserId}</span>
               </div>
               <div className="item">
-                Member: <span>{ProjectData?.member}</span>
+                Member: <span>{formData.Member}</span>
               </div>
             </div>
             <div className="form-input">
@@ -367,9 +388,9 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       Title<span style={{ color: "red" }}>*</span>
                     </h2>
                     <Input
-                      onChange={setTexTitle}
+                      onChange={(e: string) => updateFormData("Title", e)}
                       placeHolder=""
-                      value={Title}
+                      value={formData.Title}
                     />
                   </div>
                   <div className="item-input">
@@ -377,9 +398,9 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       Address<span style={{ color: "red" }}>*</span>
                     </h2>
                     <Input
-                      onChange={setAddress}
+                      onChange={(e: string) => updateFormData("Address", e)}
                       placeHolder=""
-                      value={address}
+                      value={formData.Address}
                     />
                   </div>
                   <div className="item-input">
@@ -387,9 +408,9 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       Duration<span style={{ color: "red" }}>*</span>
                     </h2>
                     <Input
-                      onChange={setDuration}
+                      onChange={(e: string) => updateFormData("Duration", e)}
                       placeHolder=""
-                      value={duration}
+                      value={formData.Duration}
                     />
                   </div>
                   <div className="item-input">
@@ -398,8 +419,14 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                     </h2>
                     <DropDownField
                       options={campaignOption}
-                      onChange={setSelectedCampaign}
-                      selected={SelectedCampaign?.label}
+                      onChange={(value) => {
+                        updateFormData("Campaign", value);
+                        updateFormData(
+                          "CampaignId",
+                          value?.value.toString() || ""
+                        );
+                      }}
+                      selected={formData.Campaign?.label}
                       placeHolder="Choose campaign"
                     />
                   </div>
@@ -408,19 +435,9 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       Group Link<span style={{ color: "red" }}>*</span>
                     </h2>
                     <Input
-                      onChange={setGrouplinkTex}
-                      placeHolder=""
-                      value={GroupLink}
-                    />
-                  </div>
-                  <div className="item-input">
-                    <h2>
-                      Owner<span style={{ color: "red" }}>*</span>
-                    </h2>
-                    <Input
-                      onChange={setTexOwner}
-                      placeHolder=""
-                      value={Owner}
+                      onChange={(e: string) => updateFormData("GroupLink", e)}
+                      placeHolder="Enter grouplink"
+                      value={formData.GroupLink}
                     />
                   </div>
                 </div>
@@ -438,9 +455,15 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                           ? fixedStatus
                           : fixedStatusPending
                       }
-                      onChange={setSelectedStatus}
-                      selected={SelectedStatus?.label}
-                      placeHolder={"Status"}
+                      onChange={(value) => {
+                        updateFormData("Status", value);
+                        updateFormData(
+                          "StatusValue",
+                          value ? Number(value.value) : null
+                        );
+                      }}
+                      selected={formData.Status?.label}
+                      placeHolder="Status"
                     />
                   </div>
                   <div className="item-input">
@@ -448,10 +471,20 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       Limited member<span style={{ color: "red" }}>*</span>
                     </h2>
                     <Input
-                      onChange={setLimitted}
+                      onChange={(e: string) => {
+                        const regex = /^[0-9]*$/;
+                        if (regex.test(e)) {
+                          updateFormData(
+                            "LimitedMember",
+                            e === "" ? null : Number(e)
+                          );
+                        }
+                      }}
                       placeHolder=""
                       value={
-                        limitedMember !== null ? limitedMember.toString() : ""
+                        formData.LimitedMember !== null
+                          ? formData.LimitedMember.toString()
+                          : ""
                       }
                     />
                   </div>
@@ -461,7 +494,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                     </h2>
                     <DatePicker
                       onChange={handleStartDateChange}
-                      value={parseDate(startDate)}
+                      value={parseDate(formData.StartDate)}
                       placeholder="Start date"
                       format="DD/MM/YYYY"
                     />
@@ -472,7 +505,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                     </h2>
                     <DatePicker
                       onChange={handleEndDateChange}
-                      value={parseDate(endDate)}
+                      value={parseDate(formData.EndDate)}
                       placeholder="End date"
                       format="DD/MM/YYYY"
                     />
@@ -482,9 +515,9 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       Owner<span style={{ color: "red" }}>*</span>
                     </h2>
                     <Input
-                      onChange={setTexOwner}
+                      onChange={(e: string) => updateFormData("Owner", e)}
                       placeHolder=""
-                      value={Owner}
+                      value={formData.Owner}
                     />
                   </div>
                 </div>
@@ -495,9 +528,9 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                   <h2>Description</h2>
                   <Input
                     as="textarea"
-                    onChange={setDescription}
+                    onChange={(e: string) => updateFormData("Description", e)}
                     placeHolder=""
-                    value={description}
+                    value={formData.Description}
                   />
                 </div>
               </div>
@@ -505,8 +538,12 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
           </div>
 
           <div className="form-btn">
-            <Button label="Cancel" onClick={ClosedModal} className="btn-exit" />
-            <Button
+            <ButtonS
+              label="Cancel"
+              onClick={ClosedModal}
+              className="btn-exit"
+            />
+            <ButtonS
               label="Save"
               onClick={handleOnchange}
               className="btn-delete"

@@ -239,15 +239,6 @@ const ListProject = () => {
               onClick={handleOpenAdd}
               className="btn"
             />
-            <Button
-              label={
-                <div className="icon-export" title="Export project">
-                  <FileText size={18} color="white" />
-                </div>
-              }
-              onClick={() => {}}
-              className="btn"
-            />
           </div>
         </div>
       </div>
@@ -257,7 +248,7 @@ const ListProject = () => {
             data={ProjectData} // Đảm bảo luôn là mảng
             headers={headersCustom}
             amountDataPerPage={11}
-            needNo={false}
+            needNo={true}
             idSelect="id"
             editField="status"
             dataTabletype="project"

@@ -2,14 +2,32 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { headerType } from "../../../../Components/Table/OtherType/TableCheckbox-delete";
 import "../ListProject.scss";
-import { Member, Project } from "../../../../AxiosConfig/DataType";
-
+import { Participant, Project } from "../../../../AxiosConfig/DataType";
+import { useAppDispatch } from "../../../../store";
+import { CurrentProjectInforActions } from "../../../../Reduxs/CurrenlyProjectInfor/InforCurrentProjectSlice";
 export const useCustomHeaders = (
   handleOpenGroupLink?: (link: string, OwnerID: string) => void
 ) => {
+  const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const handleNavigation = (id: string, name: string) => {
-    navigate(`/ListMember/${id}`, { state: { id, name } });
+  const handleNavigation = (id: string, name: string, OwnerID: string) => {
+    dispatch(CurrentProjectInforActions.setId(id));
+    dispatch(CurrentProjectInforActions.setName(name));
+    dispatch(CurrentProjectInforActions.setOwner(OwnerID));
+
+    // Lưu trạng thái vào sessionStorage
+    const projectInfo = {
+      id,
+      name,
+      OwnerID,
+    };
+    try {
+      sessionStorage.setItem("currentProjectInfo", JSON.stringify(projectInfo));
+    } catch (e) {
+      console.error("Lỗi khi lưu vào sessionStorage:", e);
+    }
+
+    navigate(`/ListMember/${id}`, { state: { id, name, OwnerID } });
   };
 
   const handleNavigationProfile = (id: string, idProfile: string) => {
@@ -17,36 +35,21 @@ export const useCustomHeaders = (
   };
 
   const headersCustom: headerType<Project>[] = [
-    {
-      label: "ID",
-      value: "id",
-      render: (e: Project) => (
-        <span
-          style={{
-            width: "139px",
-            display: "block",
-            padding: "10px",
-          }}
-        >
-          {e.id}
-        </span>
-      ),
-    },
-    {
-      label: "owner",
-      value: "owner",
-      render: (e: Project) => (
-        <span
-          style={{
-            width: "166px",
-            display: "block",
-            padding: "5px",
-          }}
-        >
-          {e.owner}
-        </span>
-      ),
-    },
+    // {
+    //   label: "ID",
+    //   value: "id",
+    //   render: (e: Project) => (
+    //     <span
+    //       style={{
+    //         width: "139px",
+    //         display: "block",
+    //         padding: "10px",
+    //       }}
+    //     >
+    //       {e.id}
+    //     </span>
+    //   ),
+    // },
     {
       label: "Title",
       value: "title",
@@ -72,6 +75,22 @@ export const useCustomHeaders = (
       ),
     },
     {
+      label: "owner",
+      value: "owner",
+      render: (e: Project) => (
+        <span
+          style={{
+            width: "166px",
+            display: "block",
+            padding: "5px",
+          }}
+        >
+          {e.owner}
+        </span>
+      ),
+    },
+
+    {
       label: "Duration",
       value: "duration",
       render: (e: Project) => (
@@ -86,46 +105,46 @@ export const useCustomHeaders = (
         </span>
       ),
     },
-    {
-      label: "StartDate",
-      value: "startDate",
-      render: (e: Project) => {
-        const date = new Date(e.startDate);
-        const formattedDate = new Intl.DateTimeFormat("vi-VN", {
-          day: "2-digit",
-          month: "2-digit",
-          year: "numeric",
-        })
-          .format(date)
-          .replace(/\//g, "-"); // Thay "/" thành "-"
+    // {
+    //   label: "StartDate",
+    //   value: "startDate",
+    //   render: (e: Project) => {
+    //     const date = new Date(e.startDate);
+    //     const formattedDate = new Intl.DateTimeFormat("vi-VN", {
+    //       day: "2-digit",
+    //       month: "2-digit",
+    //       year: "numeric",
+    //     })
+    //       .format(date)
+    //       .replace(/\//g, "-"); // Thay "/" thành "-"
 
-        return (
-          <span style={{ width: "153px", display: "block" }}>
-            {formattedDate}
-          </span>
-        );
-      },
-    },
-    {
-      label: "EndDate",
-      value: "endDate",
-      render: (e: Project) => {
-        const date = new Date(e.endDate);
-        const formattedDate = new Intl.DateTimeFormat("vi-VN", {
-          day: "2-digit",
-          month: "2-digit",
-          year: "numeric",
-        })
-          .format(date)
-          .replace(/\//g, "-"); // Thay đổi kiểu định dạng
+    //     return (
+    //       <span style={{ width: "153px", display: "block" }}>
+    //         {formattedDate}
+    //       </span>
+    //     );
+    //   },
+    // },
+    // {
+    //   label: "EndDate",
+    //   value: "endDate",
+    //   render: (e: Project) => {
+    //     const date = new Date(e.endDate);
+    //     const formattedDate = new Intl.DateTimeFormat("vi-VN", {
+    //       day: "2-digit",
+    //       month: "2-digit",
+    //       year: "numeric",
+    //     })
+    //       .format(date)
+    //       .replace(/\//g, "-"); // Thay đổi kiểu định dạng
 
-        return (
-          <span style={{ width: "153px", display: "block" }}>
-            {formattedDate}
-          </span>
-        );
-      },
-    },
+    //     return (
+    //       <span style={{ width: "153px", display: "block" }}>
+    //         {formattedDate}
+    //       </span>
+    //     );
+    //   },
+    // },
     {
       label: "Address",
       value: "address",
@@ -146,10 +165,11 @@ export const useCustomHeaders = (
       render: (e: Project) => {
         return (
           <span
-            onClick={() => handleNavigation(e.id, e.title)}
+            onClick={() => handleNavigation(e.id, e.title, e.userId)}
             style={{
               width: "165px",
-              display: "block",
+              display: "flex",
+              justifyContent: "center",
               color: "#038E54",
               cursor: "pointer",
               fontWeight: "600",
@@ -159,25 +179,25 @@ export const useCustomHeaders = (
             }}
             title={"View list member"} // Hiển thị tên đầy đủ khi hover
           >
-            {e.limitedMember}
+            {`${e.member} / ${e.limitedMember}`}
           </span>
         );
       },
     },
-    {
-      label: "LimitedMember",
-      value: "limitedMember",
-      render: (e: Project) => (
-        <span
-          style={{
-            width: "30px",
-            display: "block",
-          }}
-        >
-          {e.limitedMember}
-        </span>
-      ),
-    },
+    // {
+    //   label: "LimitedMember",
+    //   value: "limitedMember",
+    //   render: (e: Project) => (
+    //     <span
+    //       style={{
+    //         width: "30px",
+    //         display: "block",
+    //       }}
+    //     >
+    //       {e.limitedMember}
+    //     </span>
+    //   ),
+    // },
     {
       label: "Status",
       value: "status",
@@ -193,15 +213,16 @@ export const useCustomHeaders = (
       ),
     },
   ];
-  const headersMember: headerType<Member>[] = [
+  const headersMember: headerType<Participant>[] = [
     {
       label: "ID",
       value: "id",
-      render: (e: Member) => (
+      render: (e: Participant) => (
         <span
           style={{
             width: "139px",
             display: "block",
+            padding: "5px",
           }}
         >
           {e.id}
@@ -211,21 +232,21 @@ export const useCustomHeaders = (
     {
       label: "Project ID",
       value: "ProjectID",
-      render: (e: Member) => (
+      render: (e: Participant) => (
         <span
           style={{
             width: "139px",
             display: "block",
           }}
         >
-          {e.projectID}
+          {e.projectId}
         </span>
       ),
     },
     {
       label: "UserID",
       value: "UserID",
-      render: (e: Member) => (
+      render: (e: Participant) => (
         <span
           style={{
             width: "139px",
@@ -237,30 +258,30 @@ export const useCustomHeaders = (
             overflow: "hidden", // Ẩn phần thừa
             textOverflow: "ellipsis",
           }}
-          onClick={() => handleNavigationProfile(e.UserID, e.projectID)}
+          onClick={() => handleNavigationProfile(e.userId, e.projectId)}
         >
-          {e.UserID}
+          {e.userId}
         </span>
       ),
     },
     {
       label: "Project Role",
-      value: "Project Role",
-      render: (e: Member) => (
+      value: "projectRole",
+      render: (e: Participant) => (
         <span
           style={{
             width: "139px",
             display: "block",
           }}
         >
-          {e.ProjectRole}
+          {e.projectRole}
         </span>
       ),
     },
     {
       label: "Status",
       value: "status",
-      render: (e: Member) => (
+      render: (e: Participant) => (
         <span
           style={{
             width: "150px",

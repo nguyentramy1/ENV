@@ -70,10 +70,10 @@ export const apiService = {
   },
   editproject: (
     id: string,
-    data: {
+    datas: {
       Id: string;
       Title: string;
-      Logo: File;
+      Logo: File | null;
       Description: string;
       Owner: string;
       CampaignTitle: string;
@@ -91,27 +91,29 @@ export const apiService = {
       Action: number;
     }
   ) => {
-    const formData = new FormData();
-    formData.append("Id", data.Id);
-    formData.append("Title", data.Title);
-    formData.append("LogoFile", data.Logo); // Truyền trực tiếp đối tượng File
-    formData.append("Description", data.Description);
-    formData.append("Owner", data.Owner);
-    formData.append("CampaignTitle", data.CampaignTitle);
-    formData.append("Duration", data.Duration);
-    formData.append("StartDate", data.StartDate);
-    formData.append("EndDate", data.EndDate);
-    formData.append("Address", data.Address);
-    formData.append("LimitedMember", data.LimitedMember.toString()); // Chuyển number thành string
-    formData.append("Member", data.Member.toString()); // Chuyển number thành string
-    formData.append("Status", data.Status.toString()); // Chuyển number thành string
-    formData.append("GroupLink", data.GroupLink);
-    formData.append("Reason", data.Reason || ""); // Xử lý trường hợp null
-    formData.append("Action", data.Action.toString());
-    formData.append("UserId", data.UserId);
-    formData.append("CampaignId", data.CampaignId);
+    const data = new FormData();
+    data.append("Id", datas.Id);
+    data.append("Title", datas.Title);
+    if (datas.Logo) {
+      data.append("Logo", datas.Logo);
+    }
+    data.append("Description", datas.Description);
+    data.append("Owner", datas.Owner);
+    data.append("CampaignTitle", datas.CampaignTitle);
+    data.append("Duration", datas.Duration);
+    data.append("StartDate", datas.StartDate);
+    data.append("EndDate", datas.EndDate);
+    data.append("Address", datas.Address);
+    data.append("LimitedMember", datas.LimitedMember.toString()); // Chuyển number thành string
+    data.append("Member", datas.Member.toString()); // Chuyển number thành string
+    data.append("Status", datas.Status.toString()); // Chuyển number thành string
+    data.append("GroupLink", datas.GroupLink);
+    data.append("Reason", datas.Reason || ""); // Xử lý trường hợp null
+    data.append("Action", datas.Action.toString());
+    data.append("UserId", datas.UserId);
+    data.append("CampaignId", datas.CampaignId);
 
-    return API.put(`/api/Project/edit/${id}`, formData, {
+    return API.put(`/api/Project/edit/${id}`, data, {
       headers: {
         "Content-Type": "multipart/form-data", // Đặt header cho FormData
       },
@@ -352,7 +354,7 @@ export const apiService = {
     );
   },
   getAllListParticipant: () => {
-    return API.post("/api/Participant/listParticipant");
+    return API.get("/api/Participant/listParticipant");
   },
 
   //Media

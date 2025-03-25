@@ -74,21 +74,6 @@ const Table: React.FC<Props> = ({
       console.error("ID bị thiếu!");
     }
   };
-  const handlePendingClick = (id?: string) => {
-    if (id && id !== "") {
-      if (dataTabletype === "member") {
-        console.log("delete", IsDelete);
-        setIdEdit(id);
-        setIsApproveMem(true);
-      } else if (dataTabletype === "project") {
-        console.log("delete", IsDelete);
-        setIdEdit(id);
-        setIsPending(true);
-      }
-    } else {
-      console.error("ID bị thiếu!");
-    }
-  };
 
   const handleCloseModal = () => {
     setCurrentIdToDelete(null);

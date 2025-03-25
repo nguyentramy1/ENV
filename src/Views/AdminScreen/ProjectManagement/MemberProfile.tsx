@@ -10,7 +10,7 @@ const MemberProfile = () => {
   const navigate = useNavigate();
 
   const handleBackPage = () => {
-    navigate(`/ListMember/${idProfile}`);
+    navigate(`/ListMember/${idProfile}`, { state: { id: idProfile } });
   };
 
   const { profile, loading, error } = useUserProfile(id);

@@ -111,27 +111,6 @@ const ListUserProfile = () => {
               />
             </div>
           </div>
-
-          {/* <div className="btn-container">
-            <Button
-              label={
-                <div className="icon-add" title="Add project">
-                  <Plus size={18} color="white" />
-                </div>
-              }
-              onClick={() => {}}
-              className="btn"
-            />
-            <Button
-              label={
-                <div className="icon-export" title="Export project">
-                  <FileText size={18} color="white" />
-                </div>
-              }
-              onClick={() => {}}
-              className="btn"
-            />
-          </div> */}
         </div>
       </div>
       <div className="table-area">
