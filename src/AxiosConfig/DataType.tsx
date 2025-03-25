@@ -74,6 +74,18 @@ export interface Campaign {
   endDate: string;
   status: number;
 }
+export interface ParticipantProject {
+  projectId: string;
+  title: string;
+  participants: Participant[];
+}
+export interface Participant {
+  id: string;
+  projectRole: string;
+  status: number;
+  projectId: string;
+  userId: string;
+}
 export type apiResponseListData<T> = {
   items: T[];
   pageNumber: number;

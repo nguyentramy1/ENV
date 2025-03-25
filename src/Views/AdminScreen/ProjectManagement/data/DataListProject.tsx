@@ -23,6 +23,7 @@ const useProjectData = (pagesize: number) => {
     pageSize: number;
   }) => {
     try {
+      setLoading(true);
       const response = (await apiService.getListProject(
         data
       )) as unknown as apiResponse<ResponeProjectList<ProjectList>>;

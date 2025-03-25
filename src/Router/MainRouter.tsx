@@ -113,9 +113,7 @@ const MainRouter: React.FC = () => {
                 </div>
 
                 <div className={`main`}>
-                  <div className={`fakemenu-${isMenuOpen ? "open" : "close"}`}>
-                    {" "}
-                  </div>
+                  <div className={`fakemenu-close`}> </div>
                   <div className="main-content">
                     <Routes>
                       {routerAdmin.map((route, i) => (

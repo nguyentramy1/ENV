@@ -11,6 +11,7 @@ import { dropDownReducer } from "./Reduxs/FilterTable/DropDownSlice";
 import { profileReducer } from "./Reduxs/UserInfor/ProfileSlice";
 import { CampaignReducer } from "./Reduxs/OptionDropdown/CampaignSlice";
 import { ProjectReducer } from "./Reduxs/OptionDropdown/ProjectSlice";
+import { CurrentProjectInforReducer } from "./Reduxs/CurrenlyProjectInfor/InforCurrentProjectSlice";
 export const store = configureStore({
   reducer: {
     searchStore: searchReducer,
@@ -24,6 +25,7 @@ export const store = configureStore({
     statusMenuStore: statusMenuReducer,
     CampaignStore: CampaignReducer,
     ProjectStore: ProjectReducer,
+    CurrentProjectInforStore: CurrentProjectInforReducer,
   },
 });
 

@@ -12,6 +12,7 @@ import useOneProjectData from "../data/DataProject";
 import ImageBg from "../../../../Assets/Image/Image-Bg.svg";
 import FormReason from "./FormReason";
 import Input from "../../../../Components/Input/Input";
+import { useAppSelector } from "../../../../store";
 type Props = {
   onClose: () => void;
   isOpen: boolean;
@@ -26,15 +27,19 @@ const FormPending: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
   const [SelectedCampaign, setSelectedCampaign] = useState<optionType | null>(
     null
   );
+  const [GroupLink, setGrouplink] = useState(""); // Đồng bộ PascalCase
   const [limitedMember, setLimittedMember] = useState<number | null>(null);
   const [startDate, setStartDate] = useState<string | null>(null);
   const [endDate, setEndDate] = useState<string | null>(null);
   const [SelectedStatus, setSelectedStatus] = useState<optionType | null>(null);
   const [description, setTexDescription] = useState("");
   const [IdUser, setIdUser] = useState("");
-  const [FullName, setFullName] = useState("");
+  const [Owner, setOwner] = useState("");
   const [reason, setReason] = useState("");
   const [isReject, setIsReject] = useState(false);
+  const campaignOption = useAppSelector(
+    (state) => state.CampaignStore.CampaignOption
+  );
   const statusValue = SelectedStatus?.value
     ? Number(SelectedStatus.value)
     : null;
@@ -46,66 +51,6 @@ const FormPending: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
       return null;
     }
     return date.toISOString().split("T")[0]; // Cắt phần thời gian, chỉ lấy "yyyy-MM-dd"
-  };
-
-  const ClosedModal = () => {
-    onClose();
-  };
-  const data = {
-    id: idProject,
-    title: Title.trim(),
-    logo: Title.trim(),
-    description: description.trim(),
-    owner: ProjectData?.owner || "",
-    campaignTitle: SelectedCampaign?.label || "",
-    duration: duration.trim(),
-    startDate: startDate || "",
-    endDate: endDate || "",
-    address: address.trim(),
-    limitedMember: limitedMember || 0,
-    member: ProjectData?.member || 0,
-    status: statusValue ?? ProjectData?.status ?? 0,
-    userId: IdUser,
-    campaignId: SelectedCampaign?.value.toString() || "",
-  };
-  const dispatch = useDispatch(); // Sử dụng useDispatch để gọi action
-  const Editproject = async () => {
-    setTokenHeader(sessionStorage.getItem("token"));
-    // Cập nhật trạng thái mới
-    const newStatus = reason !== "" ? fixedStatusAdmin[3] : fixedStatusAdmin[1];
-
-    const updatedData = {
-      ...data,
-      status: Number(newStatus.value) || 0, // Dùng trực tiếp `newStatus`
-    };
-
-    // try {
-    //   console.log("Editrojectdta ", data);
-    //   const response = (await apiService.editproject(
-    //     idProject,
-    //     updatedData
-    //   )) as unknown as apiResponse<nullData>;
-    //   if (!response) {
-    //     throw new Error("Network response was not ok");
-    //   }
-
-    //   // Gọi action để hiển thị thông báo
-    //   dispatch(
-    //     noticeActions.setNotificationSuccess("Edit project successfully")
-    //   );
-    //   dispatch(noticeActions.setIsShowNoticeSuccess(true));
-    // } catch (error) {
-    //   console.error("Erorr message:", error);
-    //   let message = "Something went wrong!";
-    //   if (error && typeof error === "object" && "message" in error) {
-    //     message = (error as Error).message;
-    //   }
-    //   dispatch(noticeActions.setNotification(message));
-    //   dispatch(noticeActions.setIsShowNotice(true));
-    // } finally {
-    //   refetch();
-    //   ClosedModal();
-    // }
   };
   useEffect(() => {
     if (isOpen) {
@@ -122,7 +67,7 @@ const FormPending: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
       setTexTitle(ProjectData.title);
       setTexAddress(ProjectData.address);
       setTexDuration(ProjectData.duration);
-      const foundCampaign = fakeCampaigns.find(
+      const foundCampaign = campaignOption.find(
         (c) =>
           c.label.toLocaleLowerCase().trim() ===
           ProjectData.campaignTitle?.toLocaleLowerCase().trim()
@@ -144,25 +89,128 @@ const FormPending: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
       setEndDate(ProjectData.endDate ? formatDate(ProjectData.endDate) : "");
       setTexDescription(ProjectData.description);
       setIdUser(ProjectData.userId);
-      setFullName(ProjectData.owner);
+      setOwner(ProjectData.owner);
+      setGrouplink(ProjectData.groupLink);
     }
   }, [ProjectData]); // Chạy lại khi ProjectData thay đổi
 
-  const handleOnchange = () => {
-    console.log("Data to updtae", data);
-    // setSelectedStatus(fixedStatusAdmin[1]);
+  const ClosedModal = () => {
+    setReason("");
+    onClose();
+  };
+  const data = {
+    Id: idProject,
+    Title: Title.trim(),
+    Logo: null,
+    Description: description.trim(),
+    Owner: ProjectData?.owner || "",
+    CampaignTitle: SelectedCampaign?.label || "",
+    Duration: duration.trim(),
+    StartDate: startDate || "",
+    EndDate: endDate || "",
+    Address: address.trim(),
+    LimitedMember: limitedMember || 0,
+    Member: ProjectData?.member || 0,
+    Status: statusValue ?? ProjectData?.status ?? 0,
+    GroupLink: GroupLink || "null",
+    Reason: null,
+    UserId: IdUser,
+    CampaignId: SelectedCampaign?.value.toString() || "",
+    Action: 1,
+  };
+  const dispatch = useDispatch(); // Sử dụng useDispatch để gọi action
+  const Approveproject = async () => {
+    const updatedData = {
+      ...data,
+      Action: 1, // Dùng trực tiếp `newStatus`
+    };
+    try {
+      console.log("Editrojectdta approve ", updatedData);
+      const response = (await apiService.editproject(
+        idProject,
+        updatedData
+      )) as unknown as apiResponse<nullData>;
+      if (!response) {
+        throw new Error("Network response was not ok");
+      }
 
-    Editproject();
+      // Gọi action để hiển thị thông báo
+      dispatch(
+        noticeActions.setNotificationSuccess("Edit project successfully")
+      );
+      dispatch(noticeActions.setIsShowNoticeSuccess(true));
+    } catch (error) {
+      console.error("Erorr message:", error);
+      let message = "Something went wrong!";
+      if (error && typeof error === "object" && "message" in error) {
+        message = (error as Error).message;
+      }
+      dispatch(noticeActions.setNotification(message));
+      dispatch(noticeActions.setIsShowNotice(true));
+    } finally {
+      refetch();
+      ClosedModal();
+    }
+  };
+  const Rejectproject = async () => {
+    setTokenHeader(sessionStorage.getItem("token"));
+    // Cập nhật trạng thái mới
+    const newStatus = fixedStatusAdmin[3];
+
+    const updatedData = {
+      ...data,
+      Action: 2,
+      Reason: reason, // Dùng trực tiếp `newStatus`
+    };
+    try {
+      console.log("Editrojectdta reject ", updatedData);
+      const response = (await apiService.editproject(
+        idProject,
+        updatedData
+      )) as unknown as apiResponse<nullData>;
+      if (!response) {
+        throw new Error("Network response was not ok");
+      }
+
+      // Gọi action để hiển thị thông báo
+      dispatch(
+        noticeActions.setNotificationSuccess("Edit project successfully")
+      );
+      dispatch(noticeActions.setIsShowNoticeSuccess(true));
+    } catch (error) {
+      console.error("Erorr message:", error);
+      let message = "Something went wrong!";
+      if (error && typeof error === "object" && "message" in error) {
+        message = (error as Error).message;
+      }
+      dispatch(noticeActions.setNotification(message));
+      dispatch(noticeActions.setIsShowNotice(true));
+    } finally {
+      refetch();
+      ClosedModal();
+    }
+  };
+
+  const handleOnchange = () => {
+    Approveproject();
     console.log("status", SelectedStatus);
   };
   const handleReject = () => {
     if (reason != "") {
       console.log("đây là reason :", reason);
-      Editproject();
+      Rejectproject();
       ClosedModal();
     } else if (reason === "") {
       setIsReject(true);
     }
+  };
+  const getIframeUrl = (logo?: string) => {
+    if (!logo) return "https://via.placeholder.com/200"; // URL mặc định nếu không có logo
+    if (logo.includes("drive.google.com")) {
+      const id = logo.match(/id=([^&]+)/)?.[1];
+      return id ? `https://drive.google.com/file/d/${id}/preview` : logo;
+    }
+    return logo;
   };
   return (
     <div className="Noti">
@@ -178,17 +226,17 @@ const FormPending: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
           <div className="form-container">
             <div className="infor-project">
               <div className="project-logo">
-                {ProjectData?.logo == null ? (
-                  <img
-                    src={ImageBg}
-                    alt="Project Logo"
-                    className="logo-image"
+                {ProjectData?.logo.includes("drive.google.com") ? (
+                  <iframe
+                    width="200"
+                    src={getIframeUrl(ProjectData.logo)}
+                    title="Profile Avatar"
                   />
                 ) : (
                   <img
-                    src={ProjectData?.logo}
-                    alt="Project Logo"
-                    className="logo-image"
+                    src={ProjectData ? getIframeUrl(ProjectData.logo) : ImageBg}
+                    alt="Profile Avatar"
+                    width="200"
                   />
                 )}
               </div>
@@ -222,6 +270,10 @@ const FormPending: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                     <h2>Campaign</h2>
                     <span>{SelectedCampaign?.label ?? "Null"}</span>
                   </div>
+                  <div className="item-input">
+                    <h2>Group Link</h2>
+                    <span>{GroupLink ?? "Null"}</span>
+                  </div>
                 </div>
 
                 <div className="input-short">
@@ -244,6 +296,10 @@ const FormPending: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                   <div className="item-input">
                     <h2>End date</h2>
                     <span>{endDate ? endDate : "Null"}</span>
+                  </div>
+                  <div className="item-input">
+                    <h2>Owner</h2>
+                    <span>{Owner ?? "Null"}</span>
                   </div>
                 </div>
               </div>
