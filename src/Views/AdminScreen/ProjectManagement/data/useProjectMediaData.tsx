@@ -32,7 +32,7 @@ const useProjectMediaData = (ProjectID: string) => {
         );
 
         setListProjectMediaData(filteredItems);
-        // Nếu muốn lấy item đầu tiên làm ProjectMediaData
+        // lấy item đầu tiên làm ProjectMediaData
         if (filteredItems.length > 0) {
           setProjectMediaData(filteredItems[0]);
         }

@@ -102,8 +102,6 @@
     padding: 0;
     transition: all linear 0.2s;
     overflow-y: auto;
-    height: 200px;
-    // max-height: 300px;
     margin-top: 5px;
     position: absolute;
     z-index: 10;
@@ -145,25 +143,22 @@
     border: 1px solid #ccc;
     padding: 8px;
     border-radius: 8px;
-    width: 100%;
-
-    li {
-      padding: 8px;
-      height: 21px;
-    }
+    height: auto; /* Chiều cao tự động dựa trên nội dung */
+    max-height: 300px; /* Giới hạn chiều cao tối đa */
   }
 
   .dropdown-list-close {
-    border: 1px solid #ccc;
-    height: 0px;
     border: none;
+    height: 0px;
     padding: 0px 8px;
     li {
-      padding: 8px;
-      height: 0px;
+      padding: 0;
+      height: 0;
+      overflow: hidden; /* Ẩn nội dung khi đóng */
     }
   }
 }
+
 .icon-remove {
   transform: translateX(-5px);
   display: flex;
@@ -184,7 +179,6 @@
   &:hover {
     background-color: #007bb6;
   }
-
   &:active {
     background-color: #005c88;
   }
