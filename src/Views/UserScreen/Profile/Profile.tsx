@@ -74,8 +74,10 @@ const Profile = () => {
     Certificate: "",
     AvatarFile: null,
   });
-  const displayGender = (gender: number) =>
-    gender === 0 ? "Nam" : gender === 1 ? "Nữ" : gender === 2 ? "Khác" : "N/A";
+  const displayGender = (gender: number | null) => {
+    if (gender === null) return "Not specified";
+    return gender === 0 ? "Male" : gender === 1 ? "Female" : "Other";
+  };
   useEffect(() => {
     if (profile) {
       setFormData({
@@ -228,8 +230,8 @@ const Profile = () => {
       <div className="profile-header">
         <div className="avatar">
           <iframe
-            width="200"
-            height="200"
+            width="300"
+            height="300"
             src={getIframeUrl(profile?.avatar)}
             title="Profile Avatar"
             style={{ border: "none", borderRadius: "50%" }} // Làm tròn iframe
@@ -292,9 +294,9 @@ const Profile = () => {
                   setFormData({ ...formData, Gender: Number(e.target.value) })
                 }
               >
-                <option value={0}>Nam</option>
-                <option value={1}>Nữ</option>
-                <option value={2}>Khác</option>
+                <option value={0}>Male</option>
+                <option value={1}>Female</option>
+                <option value={2}>Other</option>
               </select>
 
               <Input
@@ -352,7 +354,7 @@ const Profile = () => {
                 {formatDate(formData.DateOfBirth)}
               </p>
               <p>
-                <strong>Gender:</strong> {formData.Gender}
+                <strong>Gender:</strong> {displayGender(formData.Gender)}
               </p>
               <p>
                 <strong>Email:</strong> {formData.Email}
