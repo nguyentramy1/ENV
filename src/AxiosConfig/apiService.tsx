@@ -145,7 +145,7 @@ export const apiService = {
       pageIndex,
       pageSize,
     };
-    return API.get(`/api/Project/byUser/${userId}`, {
+    return API.get(`/api/Project/byUser/${userId}/ownedProjects`, {
       params,
     });
   },
