@@ -140,6 +140,12 @@ const ProjectDetails = () => {
               </div>
             </div>
           )}
+          <div className="row">
+            <div className="column">
+              <strong>CampaignTitle: {ProjectData?.campaignTitle}</strong>
+            </div>
+          </div>
+
           <div>
             <div className="des">
               <strong>Description:</strong>

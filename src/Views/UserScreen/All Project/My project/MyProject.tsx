@@ -1,5 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux"; // Nếu dùng Redux
+import { apiService } from "../../../../AxiosConfig/apiService";
+
 import "./MyProject.scss";
 import Button from "../../../../Components/Button/Button";
 import Input from "../../../../Components/Input/Input";
@@ -9,17 +11,30 @@ import { Plus } from "lucide-react";
 import ReactDOM from "react-dom";
 import ProjectCard from "../../../../Components/ProjectCard/ProjectCard";
 import useUserProjects from "./useUserProject";
-import { useAppSelector } from "../../../../store";
+import { useAppSelector, useAppDispatch } from "../../../../store";
+import { noticeActions } from "../../../../Reduxs/Notification/Notification";
 import Pagination from "../../../../Components/Pagination/Pagination";
+import FormUpdate from "../../../AdminScreen/ProjectManagement/Form/FormUpdate";
+import NoticeError from "../../../../Components/Notification/ErrorAlert/NoticeError";
+import NoticeSuccess from "../../../../Components/Notification/SuccessAlert/NoticeSuccess";
+
+export interface Project {
+  id: string;
+  userId: string;
+  title: string;
+  logo: string;
+  description: string;
+  address: string;
+  limitedNumber: number;
+  status: string;
+}
 
 const MyProject = () => {
+  const dispatch = useAppDispatch();
   const userId = useAppSelector((state) => state.ProfileStore.userId);
-  console.log("UserId from Redux:", userId); // Kiểm tra giá trị userId
-  const campaignOptions = useAppSelector(
-    (state) => state.CampaignStore.CampaignOption
-  );
-  console.log("UserId from Redux:", campaignOptions);
+
   const { projects, loading, error, refetch } = useUserProjects(userId);
+
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCampaign, setSelectedCampaign] = useState<string | undefined>(
     undefined
@@ -27,6 +42,52 @@ const MyProject = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [currentPage, setCurrentPage] = useState(1);
   const projectsPerPage = 8;
+  const [editProject, setEditProject] = useState<Project | null>(null);
+
+  // Lấy trạng thái từ Redux
+  const success = useAppSelector(
+    (state) => state.noticeStore.notifiactionSuccess
+  );
+  const errorMsg = useAppSelector((state) => state.noticeStore.notifiaction);
+  const isShowNoticeError = useAppSelector(
+    (state) => state.noticeStore.isShowNotice
+  );
+  const isShowNoticeSuccess = useAppSelector(
+    (state) => state.noticeStore.isShowNoticeSuccess
+  );
+
+  const handleCloseNotice = () => {
+    dispatch(noticeActions.setIsShowNotice(false));
+    dispatch(noticeActions.setIsShowNoticeSuccess(false));
+  };
+
+  // Xử lý hiển thị thông báo và tự động tắt sau 10s
+  useEffect(() => {
+    if (isShowNoticeError || isShowNoticeSuccess) {
+      setTimeout(() => {
+        handleCloseNotice();
+      }, 5000);
+    }
+  }, [isShowNoticeError, isShowNoticeSuccess]);
+
+  // Xử lý xóa project
+  const handleDeleteProject = async (id: string) => {
+    if (!window.confirm("Are you sure you want to delete this project?"))
+      return;
+
+    try {
+      await apiService.DeleteProject(id);
+      dispatch(
+        noticeActions.setNotificationSuccess("Project deleted successfully!")
+      );
+      dispatch(noticeActions.setIsShowNoticeSuccess(true));
+      refetch(); // Cập nhật danh sách sau khi xóa
+    } catch (error) {
+      console.error("Error deleting project:", error);
+      dispatch(noticeActions.setNotification("Failed to delete project."));
+      dispatch(noticeActions.setIsShowNotice(true));
+    }
+  };
 
   // Lọc danh sách project theo searchTerm
   const filteredProjects = projects.filter((project) =>
@@ -43,6 +104,26 @@ const MyProject = () => {
 
   return (
     <div className="my-projects">
+      {/* Thông báo thành công */}
+      <div
+        className={`notice-success ${isShowNoticeSuccess ? "open" : "close"}`}
+      >
+        <NoticeSuccess
+          successNotice={success ? success : ""}
+          onClose={handleCloseNotice}
+          showError={isShowNoticeSuccess}
+        />
+      </div>
+
+      {/* Thông báo lỗi */}
+      <div className={`notice-error ${isShowNoticeError ? "open" : "close"}`}>
+        <NoticeError
+          errorNotice={errorMsg ? errorMsg : ""}
+          onClose={handleCloseNotice}
+          showError={isShowNoticeError}
+        />
+      </div>
+
       <div className="header-myProject">
         <h2>All my projects</h2>
         <div className="search-filter">
@@ -56,7 +137,9 @@ const MyProject = () => {
           </div>
           <div className="filters">
             <DropDownField
-              options={campaignOptions}
+              options={useAppSelector(
+                (state) => state.CampaignStore.CampaignOption
+              )}
               selected={selectedCampaign}
               onChange={(option) =>
                 setSelectedCampaign(option ? option.value : undefined)
@@ -85,10 +168,15 @@ const MyProject = () => {
         ) : error ? (
           <p>{error}</p>
         ) : projects.length === 0 ? (
-          <p>Không có dự án nào.</p>
+          <p>No projects found.</p>
         ) : (
           displayedProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              onEdit={() => setEditProject(project as Project)}
+              onDelete={() => handleDeleteProject(project.id)}
+            />
           ))
         )}
       </div>
@@ -101,6 +189,16 @@ const MyProject = () => {
         />,
         document.body
       )}
+      {editProject &&
+        ReactDOM.createPortal(
+          <FormUpdate
+            isOpen={!!editProject}
+            onClose={() => setEditProject(null)}
+            idProject={editProject?.id}
+          />,
+          document.body
+        )}
+
       <Pagination
         totalData={filteredProjects.length}
         AmountDataPerPage={projectsPerPage}

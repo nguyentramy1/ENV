@@ -20,9 +20,15 @@ export interface Project {
 
 interface ProjectCardProps {
   project: Project;
+  onEdit?: () => void;
+  onDelete?: (id: string) => void;
 }
 
-const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
+const ProjectCard: React.FC<ProjectCardProps> = ({
+  project,
+  onEdit = () => {},
+  onDelete = () => {},
+}) => {
   const navigate = useNavigate();
   const formatDate = (dateString?: string) => {
     if (!dateString) return "N/A"; // Trả về "N/A" nếu không có giá trị
@@ -66,18 +72,18 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
           <strong>Status: </strong> <span>{displayStatus(project.status)}</span>
         </p>
         <Button
-          onClick={() => console.log("Edit", project.id)}
+          onClick={onEdit}
           label={<img src={edit} alt="Edit" />}
           className="btn-1"
         />
         <Button
-          onClick={() => console.log("Delete", project.id)}
+          onClick={() => onDelete(project.id)}
           label={<img src={trash} alt="Delete" />}
           className="btn-1"
         />
         <Button
           onClick={() =>
-            navigate(`/ProjectDetails/${project.id} `, { state: { project } })
+            navigate(`/ProjectDetails/${project.id}`, { state: { project } })
           }
           label={<img src={eye} alt="View" />}
           className="btn-1"

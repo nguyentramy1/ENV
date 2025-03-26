@@ -10,6 +10,11 @@
   h3 {
     color: #47e5a8;
     font-size: 18px;
+    white-space: nowrap; // Ngăn xuống dòng
+    overflow: hidden; // Ẩn phần vượt quá kích thước
+    text-overflow: ellipsis; // Hiển thị dấu "..."
+    max-width: 100%; // Đảm bảo không vượt quá kích thước card
+    display: block;
   }
 
   p {
