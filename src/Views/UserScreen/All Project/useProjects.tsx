@@ -27,10 +27,10 @@ const useProjects = () => {
       let total = 1;
 
       do {
-        const response = await apiService.getListProject({
+        const response = await apiService.getActiveProjects(
           pageIndex,
-          pageSize: PAGE_SIZE,
-        });
+          PAGE_SIZE
+        );
 
         if (response.data && response.data.items) {
           allProjects = [...allProjects, ...response.data.items];

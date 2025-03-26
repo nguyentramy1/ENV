@@ -1,14 +1,26 @@
 import "./ProjectDetails.scss";
 import Button from "../../../../Components/Button/Button";
-import { useParams } from "react-router-dom";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import useOneProjectData from "../../../AdminScreen/ProjectManagement/data/DataProject";
 import imgDefaul from "../../img/Group 2411.svg";
+import { useAppSelector } from "../../../../store";
 
 const ProjectDetails = () => {
   const location = useLocation();
+  const userId = useAppSelector((state) => state.ProfileStore.userId);
   const { project } = location.state || { project: "null" };
   const { ProjectData } = useOneProjectData(project.id || "");
+  const displayStatus = (status: number) => {
+    return status === 0
+      ? "Pending"
+      : status === 1
+      ? "Inprogress"
+      : status === 2
+      ? "Completed"
+      : status === 3
+      ? "Rejected"
+      : "Unknown";
+  };
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -27,8 +39,8 @@ const ProjectDetails = () => {
     <section className="project-details">
       <h1 className="title">Project details</h1>
       <div className="content">
-        {/* Logo + Apply button */}
-        <div className="left-section">
+        {/* Logo + Nút hành động */}
+        <div className="left-sectiona">
           <div className="logo-container">
             <div className="logo">
               <img
@@ -38,11 +50,33 @@ const ProjectDetails = () => {
               />
             </div>
           </div>
-          <Button
-            onClick={() => console.log("Apply button clicked!", project)}
-            label="Apply"
-            className="apply-button"
-          />
+
+          {/* Nếu user là chủ sở hữu, hiển thị nút quản lý */}
+          {ProjectData?.userId === userId ? (
+            <div className="project-actions">
+              <Button
+                onClick={() => console.log("Edit Project", ProjectData.id)}
+                label="Update"
+                className="edit-button"
+              />
+              <Button
+                onClick={() => console.log("Delete Project", ProjectData.id)}
+                label="Delete"
+                className="delete-button"
+              />
+              <Button
+                onClick={() => console.log("Add Result", ProjectData.id)}
+                label="Add Result"
+                className="addResult-button"
+              />
+            </div>
+          ) : (
+            <Button
+              onClick={() => console.log("Apply button clicked!", project)}
+              label="Apply"
+              className="button"
+            />
+          )}
         </div>
 
         {/* Thông tin dự án */}
@@ -77,6 +111,9 @@ const ProjectDetails = () => {
             <div className="row">
               <div className="column">
                 <strong>Limited members: {ProjectData?.limitedMember}</strong>
+              </div>
+              <div className="column">
+                <strong>Status: {displayStatus(ProjectData?.status)}</strong>
               </div>
             </div>
           )}

@@ -14,13 +14,15 @@ interface CardProps {
   onClick?: () => void; // Sự kiện click tùy chọn
 }
 
-const formatDate = (dateString: string) => {
+const formatDate = (dateString: string | null | undefined) => {
+  if (!dateString || dateString === "N/A") return "Chưa xác định";
+
   const date = new Date(dateString);
   if (isNaN(date.getTime())) {
-    console.error("Ngày không hợp lệ:", dateString);
-    return null;
+    return "Chưa xác định"; // Không log lỗi nữa
   }
-  return date.toISOString().split("T")[0]; // Cắt phần thời gian, chỉ lấy "yyyy-MM-dd"
+
+  return date.toISOString().split("T")[0];
 };
 
 const Card: React.FC<CardProps> = ({ project, onClick }) => {
