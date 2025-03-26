@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "./TableOthertype.scss";
-import { useAppSelector } from "../../../store";
+import { useAppDispatch, useAppSelector } from "../../../store";
 import Button from "../../Button/Button";
 import trashicon from "./assets/trash.svg";
 import editicon from "./assets/edit-contained.svg";
@@ -9,6 +9,8 @@ import ReactDOM from "react-dom";
 import FormUpdate from "../../../Views/AdminScreen/ProjectManagement/Form/FormUpdate";
 import FormPending from "../../../Views/AdminScreen/ProjectManagement/Form/FormApprove";
 import FormApproveMember from "../../../Views/AdminScreen/ProjectManagement/Form/FormApproveMem";
+import { useNavigate } from "react-router-dom";
+import { CurrentProjectInforActions } from "../../../Reduxs/CurrenlyProjectInfor/InforCurrentProjectSlice";
 
 export interface headerType<T = any> {
   label: React.ReactNode;
@@ -43,6 +45,8 @@ const Table: React.FC<Props> = ({
   needDelete,
   needViewResult,
 }) => {
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const currentIndex = useAppSelector(
     (state) => state.searchStore.currentPageIndexST
   );
@@ -97,7 +101,23 @@ const Table: React.FC<Props> = ({
     setIsPending(false);
     setIsApproveMem(false);
   };
+  const handleNavigation = (id: string, OwnerID: string) => {
+    dispatch(CurrentProjectInforActions.setId(id));
+    dispatch(CurrentProjectInforActions.setOwner(OwnerID));
+    console.log("pjid", id, "Userid", OwnerID);
+    // Lưu trạng thái vào sessionStorage
+    const projectInfo = {
+      id,
+      OwnerID,
+    };
+    try {
+      sessionStorage.setItem("currentProjectInfo", JSON.stringify(projectInfo));
+    } catch (e) {
+      console.error("Lỗi khi lưu vào sessionStorage:", e);
+    }
 
+    navigate(`/ProjectReport/${id}`, { state: { id, OwnerID } });
+  };
   return (
     <div className="table-father">
       <table className="main-table">
@@ -239,7 +259,9 @@ const Table: React.FC<Props> = ({
                             <span>Result</span>
                           </div>
                         }
-                        onClick={() => {}}
+                        onClick={() => {
+                          handleNavigation(row["id"], row["userId"]);
+                        }}
                         className="result"
                       ></Button>
                     )}

@@ -1,6 +1,5 @@
 import "./ListProject.scss";
-import Table from "../../../Components/Table/OtherType/TableCheckbox-delete";
-import { fakeData, fixedStatusMember } from "../FixData";
+import { fixedStatusMember } from "../FixData";
 import { useAppDispatch, useAppSelector } from "../../../store";
 import MultiDropDown, {
   optionType,
@@ -21,19 +20,8 @@ import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 import useDataCampaignOption from "../CampaignManagement/Data/useDataCampaignOption";
 import useListMemberData from "./data/useDataListMember";
-import { useLocation } from "react-router-dom";
 import TableDropDown from "./Component/TableCheckbox-dropdown";
 import { CurrentProjectInforActions } from "../../../Reduxs/CurrenlyProjectInfor/InforCurrentProjectSlice";
-export interface Project {
-  Id: string;
-  UserId: string;
-  Title: string;
-  Logo: string;
-  Description: string;
-  Address: string;
-  limitedNumber: number;
-  Status: string;
-}
 
 const ListMember = () => {
   const dispatch = useAppDispatch();

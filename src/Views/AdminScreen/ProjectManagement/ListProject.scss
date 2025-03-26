@@ -283,3 +283,21 @@
 //   overflow: hidden; /* Ẩn phần thừa */
 //   text-overflow: ellipsis; /* Thêm dấu "..." */
 // }
+.ProjectReport-container {
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px;
+  height: 100%;
+  .btn-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    margin: 10px;
+    gap: 10px;
+    .btn {
+      background-color: #1cb4a2;
+      width: 32px;
+      height: 32px;
+    }
+  }
+}

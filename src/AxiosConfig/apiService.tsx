@@ -389,7 +389,7 @@ export const apiService = {
     // Thêm ReportFiles nếu có (tùy chọn)
     if (reportFiles && reportFiles.length > 0) {
       reportFiles.forEach((file, index) => {
-        formData.append(`ReportFiles[${index}]`, file);
+        formData.append(`ReportFiles`, file);
       });
     }
 
