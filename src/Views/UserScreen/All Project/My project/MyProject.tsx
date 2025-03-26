@@ -18,6 +18,7 @@ const MyProject = () => {
   const campaignOptions = useAppSelector(
     (state) => state.CampaignStore.CampaignOption
   );
+  console.log("UserId from Redux:", campaignOptions);
   const { projects, loading, error, refetch } = useUserProjects(userId);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCampaign, setSelectedCampaign] = useState<string | undefined>(
