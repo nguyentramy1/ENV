@@ -10,7 +10,7 @@ import Welcome from "../Views/Welcome/Welcome";
 import ProjectDetails from "../Views/UserScreen/All Project/projectDetails/ProjectDetails";
 import Profile from "../Views/UserScreen/Profile/Profile";
 import ProjectPage from "../Views/UserScreen/All Project/ProjectPage";
-import MyProject from "../Views/UserScreen/My project/MyProject";
+import MyProject from "../Views/UserScreen/All Project/My project/MyProject";
 import ListCampaign from "../Views/AdminScreen/CampaignManagement/ListCampaign";
 import MemberProfile from "../Views/AdminScreen/ProjectManagement/MemberProfile";
 import ListExpense from "../Views/AdminScreen/Expense/ListExpense";
@@ -128,7 +128,7 @@ const routerManage = () => {
       element: <ProjectDetails />,
     },
     {
-      path: "/My-project",
+      path: "/My-project/:UserId",
       element: <MyProject />,
     },
   ];

@@ -11,7 +11,7 @@ import useProjects from "../All Project/useProjects";
 import useDataListCampaign from "../../AdminScreen/CampaignManagement/Data/useDataListCampaign";
 const Home = () => {
   const navigate = useNavigate();
-  useDataListCampaign(59);
+  useDataListCampaign(10);
   const { projects, loading, error } = useProjects();
 
   // Lấy 4 dự án mới nhất
@@ -20,7 +20,7 @@ const Home = () => {
       (a, b) =>
         new Date(b.startDate).getTime() - new Date(a.startDate).getTime()
     )
-    .slice(0, 4);
+    .slice(0, 8);
 
   return (
     <div className="home">
