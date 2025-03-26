@@ -14,6 +14,7 @@ import DropDownField, {
 import { fixedStatusAdmin } from "../../FixData";
 import { useAppSelector } from "../../../../store";
 import ImageBg from "../../../../Assets/Image/Image-Bg.svg";
+import useDataCampaignOption from "../../CampaignManagement/Data/useDataCampaignOption";
 
 type Props = {
   onClose: () => void;
@@ -22,6 +23,7 @@ type Props = {
 };
 
 const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
+  useDataCampaignOption();
   const fullname = useAppSelector((state) => state.ProfileStore.fullname);
   const [Title, setTexTitle] = useState("");
   const [Owner, setTexOwner] = useState(fullname);
@@ -168,7 +170,18 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
   const role = useAppSelector((state) => state.authStore.role)
     .toLocaleLowerCase()
     .trim();
-
+  console.log("data ưe: ", {
+    Title,
+    Owner,
+    Address,
+    Duration,
+    SelectedCampaign,
+    SelectedStatus,
+    StartDate,
+    EndDate,
+    LimitedMember,
+    Logo,
+  });
   return (
     <div className="Noti">
       <div
@@ -346,7 +359,6 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
                 !Address.trim() ||
                 !Duration.trim() ||
                 !SelectedCampaign ||
-                !SelectedStatus ||
                 !StartDate ||
                 !EndDate ||
                 !LimitedMember ||

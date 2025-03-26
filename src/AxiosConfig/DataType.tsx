@@ -122,3 +122,10 @@ export interface Expense {
   projectId: string;
   total: number;
 }
+export interface ProjectMedia {
+  id: string;
+  reportFile: string;
+  reportTitle: string;
+  description: string;
+  projectId: string;
+}
