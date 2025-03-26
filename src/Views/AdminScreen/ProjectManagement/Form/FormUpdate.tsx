@@ -59,6 +59,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
   const campaignOption = useAppSelector(
     (state) => state.CampaignStore.CampaignOption
   );
+  const Role = useAppSelector((state) => state.authStore.role);
   const dispatch = useDispatch();
 
   // Khởi tạo formData
@@ -245,7 +246,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
       Reason: null,
       UserId: formData.UserId,
       CampaignId: formData.Campaign?.value.toString() || "",
-      Action: 0,
+      Action: formData.StatusValue == 2 ? 3 : 0,
     };
 
     try {
@@ -391,6 +392,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       onChange={(e: string) => updateFormData("Title", e)}
                       placeHolder=""
                       value={formData.Title}
+                      disable={Role == "User" && formData.StatusValue != 0}
                     />
                   </div>
                   <div className="item-input">
@@ -401,6 +403,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       onChange={(e: string) => updateFormData("Address", e)}
                       placeHolder=""
                       value={formData.Address}
+                      disable={Role == "User" && formData.StatusValue != 0}
                     />
                   </div>
                   <div className="item-input">
@@ -411,6 +414,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       onChange={(e: string) => updateFormData("Duration", e)}
                       placeHolder=""
                       value={formData.Duration}
+                      disable={Role == "User" && formData.StatusValue != 0}
                     />
                   </div>
                   <div className="item-input">
@@ -428,6 +432,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       }}
                       selected={formData.Campaign?.label}
                       placeHolder="Choose campaign"
+                      disable={Role == "User" && formData.StatusValue != 0}
                     />
                   </div>
                   <div className="item-input">
@@ -438,6 +443,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       onChange={(e: string) => updateFormData("GroupLink", e)}
                       placeHolder="Enter grouplink"
                       value={formData.GroupLink}
+                      disable={Role == "User" && formData.StatusValue != 0}
                     />
                   </div>
                 </div>
@@ -448,13 +454,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       Status<span style={{ color: "red" }}>*</span>
                     </h2>
                     <DropDownField
-                      options={
-                        ProjectData?.status === 3
-                          ? fixedStatusReject
-                          : ProjectData?.status !== 0
-                          ? fixedStatus
-                          : fixedStatusPending
-                      }
+                      options={fixedStatus}
                       onChange={(value) => {
                         updateFormData("Status", value);
                         updateFormData(
@@ -464,6 +464,9 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       }}
                       selected={formData.Status?.label}
                       placeHolder="Status"
+                      disable={
+                        ProjectData?.status == 0 || ProjectData?.status == 3
+                      }
                     />
                   </div>
                   <div className="item-input">
@@ -486,6 +489,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                           ? formData.LimitedMember.toString()
                           : ""
                       }
+                      disable={Role == "User" && formData.StatusValue != 0}
                     />
                   </div>
                   <div className="item-input">
@@ -497,6 +501,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       value={parseDate(formData.StartDate)}
                       placeholder="Start date"
                       format="DD/MM/YYYY"
+                      disabled={Role === "User" && formData.StatusValue !== 0}
                     />
                   </div>
                   <div className="item-input">
@@ -508,6 +513,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       value={parseDate(formData.EndDate)}
                       placeholder="End date"
                       format="DD/MM/YYYY"
+                      disabled={Role === "User" && formData.StatusValue !== 0}
                     />
                   </div>
                   <div className="item-input">
@@ -518,6 +524,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       onChange={(e: string) => updateFormData("Owner", e)}
                       placeHolder=""
                       value={formData.Owner}
+                      disable={Role == "User" && formData.StatusValue != 0}
                     />
                   </div>
                 </div>
@@ -531,6 +538,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                     onChange={(e: string) => updateFormData("Description", e)}
                     placeHolder=""
                     value={formData.Description}
+                    disable={Role == "User" && formData.StatusValue != 0}
                   />
                 </div>
               </div>
