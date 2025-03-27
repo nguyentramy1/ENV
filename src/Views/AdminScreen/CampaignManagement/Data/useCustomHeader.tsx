@@ -5,20 +5,20 @@ import { Campaign } from "../../../../AxiosConfig/DataType";
 
 export const useCustomHeaders = () => {
   const headersCustom: headerType<Campaign>[] = [
-    {
-      label: "ID",
-      value: "id",
-      render: (e: Campaign) => (
-        <span
-          style={{
-            width: "139px",
-            display: "block",
-          }}
-        >
-          {e.id}
-        </span>
-      ),
-    },
+    // {
+    //   label: "ID",
+    //   value: "id",
+    //   render: (e: Campaign) => (
+    //     <span
+    //       style={{
+    //         width: "139px",
+    //         display: "block",
+    //       }}
+    //     >
+    //       {e.id}
+    //     </span>
+    //   ),
+    // },
     {
       label: "Title",
       value: "title",

@@ -1,6 +1,6 @@
 import "./TableOthertype.scss";
 import ReactDOM from "react-dom";
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import "./TableOthertype.scss";
 import { useAppSelector } from "../../../../store";
 import Button from "../../../../Components/Button/Button";
@@ -10,6 +10,7 @@ import FormPending from "../../ProjectManagement/Form/FormApprove";
 import FormApproveMember from "../../ProjectManagement/Form/FormApproveMem";
 import FormUpdate from "../../ProjectManagement/Form/FormUpdate";
 import { Select } from "antd";
+import useUpdateUserStatus from "../data/useupdateUserStatus";
 export interface headerType<T = any> {
   label: React.ReactNode;
   value: string;
@@ -29,6 +30,55 @@ type Props = {
   needEdit?: boolean;
   needDelete?: boolean;
   needViewResult?: boolean;
+};
+
+const Dropdown: React.FC<{
+  row: { [key: string]: any };
+  header: headerType;
+}> = ({ row, header }) => {
+  const [statusValue, setStatusValue] = useState<number>(row[header.value]);
+  const [trigger, setTrigger] = useState<boolean>(false);
+
+  const { refetch } = useUpdateUserStatus(row["id"], statusValue, trigger);
+
+  useEffect(() => {
+    if (trigger) {
+      refetch(); // Gọi API
+      setTrigger(false); // Reset trigger sau khi gọi
+    }
+  }, [trigger, refetch]);
+
+  const handleChange = (value: number) => {
+    if (value !== statusValue) {
+      // Chỉ trigger khi giá trị thay đổi
+      setStatusValue(value);
+      setTrigger(true); // Kích hoạt trigger để gọi API
+    }
+  };
+
+  return (
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        textAlign: "center",
+        width: "100%",
+      }}
+    >
+      <Select
+        value={statusValue}
+        placeholder="Applied"
+        style={{ width: "150px", color: "red" }}
+        onChange={handleChange}
+        options={[
+          { value: 0, label: "Active" },
+          { value: 1, label: "Inactive" },
+        ]}
+        // disabled={statusValue != 0}
+      />
+    </div>
+  );
 };
 
 const Table: React.FC<Props> = ({
@@ -112,30 +162,31 @@ const Table: React.FC<Props> = ({
               {headers.map((header) => (
                 <td key={header.value} className={`${header.value}-column`}>
                   {header.value === editField ? (
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent: "center", // Căn giữa theo chiều ngang
-                        alignItems: "center", // Căn giữa theo chiều dọc
-                        textAlign: "center",
-                        width: "100%", // Đảm bảo div chiếm toàn bộ chiều rộng
-                      }}
-                    >
-                      <Select
-                        value={row[header.value]}
-                        style={{ width: "150px" }}
-                        onChange={(value) => {
-                          setSelectedStatus(value); // Cập nhật giá trị khi chọn
+                    <Dropdown row={row} header={header} />
+                  ) : // <div
+                  //   style={{
+                  //     display: "flex",
+                  //     justifyContent: "center", // Căn giữa theo chiều ngang
+                  //     alignItems: "center", // Căn giữa theo chiều dọc
+                  //     textAlign: "center",
+                  //     width: "100%", // Đảm bảo div chiếm toàn bộ chiều rộng
+                  //   }}
+                  // >
+                  //   <Select
+                  //     value={row[header.value]}
+                  //     style={{ width: "150px" }}
+                  //     onChange={(value) => {
+                  //       setSelectedStatus(value); // Cập nhật giá trị khi chọn
 
-                          // Thêm logic gửi API nếu cần (value là 0 hoặc 1)
-                        }}
-                        options={[
-                          { value: 0, label: "Active" },
-                          { value: 1, label: "Inactive" },
-                        ]}
-                      />
-                    </div>
-                  ) : header.render ? (
+                  //       // Thêm logic gửi API nếu cần (value là 0 hoặc 1)
+                  //     }}
+                  //     options={[
+                  //       { value: 0, label: "Active" },
+                  //       { value: 1, label: "Inactive" },
+                  //     ]}
+                  //   />
+                  // </div>
+                  header.render ? (
                     header.render(row)
                   ) : (
                     row[header.value]

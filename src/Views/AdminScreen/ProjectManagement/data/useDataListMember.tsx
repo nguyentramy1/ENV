@@ -32,7 +32,7 @@ const useListMemberData = (pagesize: number, idProject: string) => {
           (proj) => proj.projectId === idProject
         );
         if (project && project.participants) {
-          console.log("participants", project.participants);
+          // console.log("participants", project.participants);
           setListMemberData(project.participants); // Chỉ lấy participants của projectId tương ứng
         } else {
           setError("Project not found or no participants available");

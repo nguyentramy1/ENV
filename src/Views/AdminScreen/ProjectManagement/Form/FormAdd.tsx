@@ -170,18 +170,18 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
   const role = useAppSelector((state) => state.authStore.role)
     .toLocaleLowerCase()
     .trim();
-  console.log("data ưe: ", {
-    Title,
-    Owner,
-    Address,
-    Duration,
-    SelectedCampaign,
-    SelectedStatus,
-    StartDate,
-    EndDate,
-    LimitedMember,
-    Logo,
-  });
+  // console.log("data ưe: ", {
+  //   Title,
+  //   Owner,
+  //   Address,
+  //   Duration,
+  //   SelectedCampaign,
+  //   SelectedStatus,
+  //   StartDate,
+  //   EndDate,
+  //   LimitedMember,
+  //   Logo,
+  // });
   return (
     <div className="Noti">
       <div

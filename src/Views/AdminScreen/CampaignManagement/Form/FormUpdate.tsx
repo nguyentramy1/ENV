@@ -266,9 +266,9 @@ const FormUpdateCampaign: React.FC<Props> = ({ onClose, isOpen, id }) => {
               </div>
             </div>
             <div className="infor-project">
-              <div className="item">
+              {/* <div className="item">
                 ID: <span>{CampaignData?.id}</span>
-              </div>
+              </div> */}
               <div className="item">
                 Project amount: <span>{CampaignData?.projectAmount}</span>
               </div>
@@ -289,9 +289,9 @@ const FormUpdateCampaign: React.FC<Props> = ({ onClose, isOpen, id }) => {
           </div>
 
           <div className="form-btn">
-            <Button label="Thoát" onClick={ClosedModal} className="btn-exit" />
+            <Button label="Cancel" onClick={ClosedModal} className="btn-exit" />
             <Button
-              label="Add"
+              label="Save"
               onClick={handleOnchange}
               className="btn-delete"
             />

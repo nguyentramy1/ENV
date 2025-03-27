@@ -46,7 +46,7 @@ const ListMember = () => {
       dispatch(CurrentProjectInforActions.setId(projectInfo.id));
       dispatch(CurrentProjectInforActions.setName(projectInfo.name));
       dispatch(CurrentProjectInforActions.setOwner(projectInfo.OwnerID));
-      console.log("Đã khôi phục từ sessionStorage:", projectInfo);
+      // console.log("Đã khôi phục từ sessionStorage:", projectInfo);
     }
   }, [dispatch]);
   // Gọi useCustomHeaders trực tiếp trong thân component
@@ -232,8 +232,8 @@ const ListMember = () => {
             idSelect="id"
             editField="status"
             dataTabletype="member"
-            // isOwner={userId == ownerId}
-            isOwner={true}
+            isOwner={userId == ownerId}
+            // isOwner={true}
           />
         </div>
         <div className="wrap-pagination">
