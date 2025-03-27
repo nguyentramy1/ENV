@@ -13,27 +13,27 @@ export const useCustomHeaders = () => {
   };
   const [selectedStatus, setSelectedStatus] = useState<number | undefined>(0);
   const headersCustom: headerType<UserProfile>[] = [
-    {
-      label: "ID",
-      value: "id",
-      render: (e: UserProfile) => (
-        <span
-          style={{
-            width: "139px",
-            display: "block",
-          }}
-        >
-          {e.id}
-        </span>
-      ),
-    },
+    // {
+    //   label: "ID",
+    //   value: "id",
+    //   render: (e: UserProfile) => (
+    //     <span
+    //       style={{
+    //         width: "139px",
+    //         display: "block",
+    //       }}
+    //     >
+    //       {e.id}
+    //     </span>
+    //   ),
+    // },
     {
       label: "First Name",
       value: "firstName",
       render: (e: UserProfile) => (
         <span
           style={{
-            width: "150px",
+            width: "120px",
             display: "block",
           }}
         >
@@ -86,16 +86,22 @@ export const useCustomHeaders = () => {
     {
       label: "DoB",
       value: "dateOfBirth",
-      render: (e: UserProfile) => (
-        <span
-          style={{
-            width: "150px",
-            display: "block",
-          }}
-        >
-          {e.dateOfBirth}
-        </span>
-      ),
+      render: (e: UserProfile) => {
+        const date = new Date(e.dateOfBirth);
+        const formattedDate = new Intl.DateTimeFormat("vi-VN", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        })
+          .format(date)
+          .replace(/\//g, "-"); // Thay "/" thành "-"
+
+        return (
+          <span style={{ width: "120px", display: "block" }}>
+            {formattedDate}
+          </span>
+        );
+      },
     },
     {
       label: "Gender",

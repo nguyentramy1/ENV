@@ -126,7 +126,7 @@ const FormPending: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
     };
     try {
       console.log("Editrojectdta approve ", updatedData);
-      const response = (await apiService.editproject(
+      const response = (await apiService.approveproject(
         idProject,
         updatedData
       )) as unknown as apiResponse<nullData>;
@@ -164,7 +164,7 @@ const FormPending: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
     };
     try {
       console.log("Editrojectdta reject ", updatedData);
-      const response = (await apiService.editproject(
+      const response = (await apiService.approveproject(
         idProject,
         updatedData
       )) as unknown as apiResponse<nullData>;

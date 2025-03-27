@@ -22,7 +22,6 @@ import ReactDOM from "react-dom";
 import { DatePicker } from "antd";
 import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
-import useDataListCampaign from "../CampaignManagement/Data/useDataListCampaign";
 import FormGroupLink from "./Form/FormLinkGroupInf";
 import useDataCampaignOption from "../CampaignManagement/Data/useDataCampaignOption";
 export interface Project {

@@ -97,6 +97,58 @@ export const apiService = {
     if (datas.Logo) {
       data.append("Logo", datas.Logo);
     }
+
+    data.append("Description", datas.Description);
+    data.append("Owner", datas.Owner);
+    data.append("CampaignTitle", datas.CampaignTitle);
+    data.append("Duration", datas.Duration);
+    data.append("StartDate", datas.StartDate);
+    data.append("EndDate", datas.EndDate);
+    data.append("Address", datas.Address);
+    data.append("LimitedMember", datas.LimitedMember.toString()); // Chuyển number thành string
+    data.append("Member", datas.Member.toString()); // Chuyển number thành string
+    data.append("Status", datas.Status.toString()); // Chuyển number thành string
+    data.append("GroupLink", datas.GroupLink);
+    data.append("Reason", datas.Reason || ""); // Xử lý trường hợp null
+    data.append("Action", datas.Action.toString());
+    data.append("UserId", datas.UserId);
+    data.append("CampaignId", datas.CampaignId);
+
+    return API.put(`/api/Project/edit/${id}`, data, {
+      headers: {
+        "Content-Type": "multipart/form-data", // Đặt header cho FormData
+      },
+    });
+  },
+  approveproject: (
+    id: string,
+    datas: {
+      Id: string;
+      Title: string;
+      Logo: File | null;
+      Description: string;
+      Owner: string;
+      CampaignTitle: string;
+      Duration: string;
+      StartDate: string;
+      EndDate: string;
+      Address: string;
+      LimitedMember: number;
+      Member: number;
+      Status: number;
+      GroupLink: string;
+      Reason: string | null;
+      UserId: string;
+      CampaignId: string;
+      Action: number;
+    }
+  ) => {
+    const data = new FormData();
+    data.append("Id", datas.Id);
+    data.append("Title", datas.Title);
+    if (datas.Logo) {
+      data.append("Logo", datas.Logo);
+    }
     data.append("Description", datas.Description);
     data.append("Owner", datas.Owner);
     data.append("CampaignTitle", datas.CampaignTitle);
@@ -243,6 +295,9 @@ export const apiService = {
   },
   DeleteAvaterUserProfile: (id: string) => {
     return API.delete(`/api/UserProfile/deleteAvatar?userId=${id}`);
+  },
+  updateUserStatus: (userId: string, status: number) => {
+    return API.put(`/api/UserProfile/status/${userId}`, status);
   },
 
   //expense

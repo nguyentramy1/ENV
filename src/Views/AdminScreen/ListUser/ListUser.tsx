@@ -1,9 +1,7 @@
 import "../ProjectManagement/ListProject.scss";
-import Table from "./Component/TableCheckbox-delete";
+import Table from "./Component/Table";
 import { useAppDispatch, useAppSelector } from "../../../store";
-import MultiDropDown, {
-  optionType,
-} from "../../../Components/FieldDropDown/Dropdown/Dropdown-multi";
+import { optionType } from "../../../Components/FieldDropDown/Dropdown/Dropdown-multi";
 import Input from "../../../Components/Input/Input";
 import NoticeError from "../../../Components/Notification/ErrorAlert/NoticeError";
 import NoticeSuccess from "../../../Components/Notification/SuccessAlert/NoticeSuccess";
@@ -11,13 +9,8 @@ import { noticeActions } from "../../../Reduxs/Notification/Notification";
 import { useState } from "react";
 import { searchAction } from "../../../Reduxs/FilterTable/SearchSlice";
 import Pagination from "../../../Components/Pagination/Pagination-nonFunc";
-import Button from "../../../Components/Button/Button";
-import { Plus, FileText } from "lucide-react";
 import { useCustomHeaders } from "./data/CustomHeader";
-import useExpenseData from "./data/DataListUserProfile";
-import useDataListCampaign from "../CampaignManagement/Data/useDataListCampaign";
 import useUserProfileData from "./data/DataListUserProfile";
-import useDataCampaignOption from "../CampaignManagement/Data/useDataCampaignOption";
 export interface Project {
   Id: string;
   UserId: string;
@@ -58,26 +51,11 @@ const ListUserProfile = () => {
     setTextSearch(e);
     dispatch(searchAction.setCurrentPageIndexST(1));
   };
-  const dropData = useAppSelector((state) => state.searchStore.dropString);
-
-  // Trạng thái để lưu trữ các tùy chọn đã chọn
-  const [SelectedCampain, setSelectedCampain] = useState<string[]>([]);
-
-  const setMultiCampaignDrop = (selectedOptions: optionType[]) => {
-    const selectedValues = selectedOptions.map((option) => option.label);
-    setSelectedCampain(selectedValues);
-    dispatch(searchAction.setFilterMultiDrop(selectedOptions)); // Lưu tất cả các tùy chọn
-    dispatch(searchAction.setCurrentPageIndexST(1)); // Đặt lại trang
-  };
 
   const { TotalCount, refetch, ListUserProfile } = useUserProfileData(11);
-  // useDataCampaignOption();
+
   //pagination
-  const [windowDimensions, setWindowDimensions] = useState({
-    width: window.innerWidth,
-    height: window.innerHeight,
-  });
-  const AmountDataPerPage = Math.floor((windowDimensions.height - 240) / 55);
+
   const currentPageIndex = useAppSelector(
     (state) => state.searchStore.currentPageIndexST
   );
@@ -119,7 +97,7 @@ const ListUserProfile = () => {
             data={ListUserProfile}
             headers={headersCustom}
             amountDataPerPage={11}
-            needNo={false}
+            needNo={true}
             idSelect="id"
             editField="status"
             dataTabletype="member"

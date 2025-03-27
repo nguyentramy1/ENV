@@ -11,12 +11,7 @@ import DropDownField, {
 } from "../../../../Components/FieldDropDown/DropDownField";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 import dayjs from "dayjs";
-import {
-  fixedStatus,
-  fixedStatusAdmin,
-  fixedStatusPending,
-  fixedStatusReject,
-} from "../../FixData";
+import { fixedStatus, fixedStatusAdmin } from "../../FixData";
 import { EditOutlined } from "@ant-design/icons";
 import useOneProjectData from "../data/DataProject";
 import ImageBg from "../../../../Assets/Image/Image-Bg.svg";
@@ -31,7 +26,6 @@ type Props = {
   idProject: string;
 };
 
-// Định nghĩa interface cho formData
 interface ProjectFormData {
   Id: string;
   Title: string;
@@ -62,7 +56,6 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
   const Role = useAppSelector((state) => state.authStore.role);
   const dispatch = useDispatch();
 
-  // Khởi tạo formData
   const [formData, setFormData] = useState<ProjectFormData>({
     Id: idProject,
     Title: "",
@@ -85,7 +78,6 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
     IsLogoChanged: false,
   });
 
-  // Cập nhật formData khi ProjectData thay đổi
   useEffect(() => {
     if (isOpen && ProjectData) {
       const statusLabels: Record<number, string> = {
@@ -132,32 +124,16 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
     }
   }, [isOpen, ProjectData, campaignOption]);
 
-  // Hàm cập nhật giá trị trong formData
-  const updateFormData = (field: keyof ProjectFormData, value: any) => {
-    setFormData((prev) => ({
-      ...prev,
-      [field]: value,
-    }));
-  };
-
-  // Xử lý upload file
   const handleImageChange = (info: UploadChangeParam) => {
     const file = info.fileList[0]?.originFileObj;
-    console.log("Selected file:", file);
     if (file) {
-      updateFormData("Logo", file);
-      updateFormData("IsLogoChanged", true);
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        if (e.target?.result) {
-          updateFormData("PreviewImage", e.target.result as string);
-        }
-      };
-      reader.readAsDataURL(file);
-    } else {
-      updateFormData("Logo", null);
-      updateFormData("IsLogoChanged", false);
-      updateFormData("PreviewImage", ProjectData?.logo || ImageBg);
+      const previewUrl = URL.createObjectURL(file);
+      setFormData((prev) => ({
+        ...prev,
+        Logo: file,
+        PreviewImage: previewUrl,
+        IsLogoChanged: true,
+      }));
     }
   };
 
@@ -173,18 +149,18 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
   const handleStartDateChange = (date: any) => {
     if (date) {
       const formattedDate = date.format("DD/MM/YYYY");
-      updateFormData("StartDate", formattedDate);
+      setFormData((prev) => ({ ...prev, StartDate: formattedDate }));
     } else {
-      updateFormData("StartDate", null);
+      setFormData((prev) => ({ ...prev, StartDate: null }));
     }
   };
 
   const handleEndDateChange = (date: any) => {
     if (date) {
       const formattedDate = date.format("DD/MM/YYYY");
-      updateFormData("EndDate", formattedDate);
+      setFormData((prev) => ({ ...prev, EndDate: formattedDate }));
     } else {
-      updateFormData("EndDate", null);
+      setFormData((prev) => ({ ...prev, EndDate: null }));
     }
   };
 
@@ -224,48 +200,58 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
   };
 
   const Editproject = async () => {
-    const data = {
-      Id: formData.Id,
-      Title: formData.Title.trim(),
-      Logo: formData.IsLogoChanged ? formData.Logo : null, // Chỉ gửi Logo nếu có thay đổi
-      Description: formData.Description.trim(),
-      Owner: formData.Owner.trim(),
-      CampaignTitle: formData.Campaign?.label || "",
-      Duration: formData.Duration.trim(),
-      StartDate: formData.StartDate
-        ? dayjs(formData.StartDate, "DD/MM/YYYY").format("YYYY-MM-DD")
-        : "",
-      EndDate: formData.EndDate
-        ? dayjs(formData.EndDate, "DD/MM/YYYY").format("YYYY-MM-DD")
-        : "",
-      Address: formData.Address.trim(),
-      LimitedMember: formData.LimitedMember || 0,
-      Member: formData.Member || 0,
-      Status: formData.StatusValue ?? ProjectData?.status ?? 0,
-      GroupLink: formData.GroupLink || "null",
-      Reason: null,
-      UserId: formData.UserId,
-      CampaignId: formData.Campaign?.value.toString() || "",
-      Action: formData.StatusValue == 2 ? 3 : 0,
-    };
-
     try {
+      const data = {
+        Id: formData.Id,
+        Title: formData.Title.trim(),
+        Description: formData.Description.trim(),
+        Owner: formData.Owner.trim(),
+        CampaignTitle: formData.Campaign?.label || "",
+        Duration: formData.Duration.trim(),
+        StartDate: formData.StartDate
+          ? dayjs(formData.StartDate, "DD/MM/YYYY").format("YYYY-MM-DD")
+          : "",
+        EndDate: formData.EndDate
+          ? dayjs(formData.EndDate, "DD/MM/YYYY").format("YYYY-MM-DD")
+          : "",
+        Address: formData.Address.trim(),
+        LimitedMember: formData.LimitedMember || 0,
+        Member: formData.Member || 0,
+        Status: formData.StatusValue ?? ProjectData?.status ?? 0,
+        GroupLink: formData.GroupLink || "null",
+        Reason: "null",
+        UserId: formData.UserId,
+        CampaignId: formData.Campaign?.value.toString() || "",
+        Action: formData.StatusValue == 2 ? 3 : 0,
+        Logo:
+          formData.Logo instanceof File
+            ? formData.Logo
+            : await (async () => {
+                if (!formData.IsLogoChanged && ProjectData?.logo) {
+                  const response = await fetch(ProjectData.logo);
+                  const blob = await response.blob();
+                  return new File([blob], "logo.jpg", { type: blob.type });
+                }
+                throw new Error("No logo selected");
+              })(),
+      };
+
       console.log("Editproject data:", data);
       const response = (await apiService.editproject(
         idProject,
         data
       )) as unknown as apiResponse<nullData>;
       if (!response) {
-        throw new Error("Network response was not ok");
+        throw new Error("Phản hồi mạng không ổn");
       }
 
       dispatch(
-        noticeActions.setNotificationSuccess("Edit project successfully")
+        noticeActions.setNotificationSuccess("Chỉnh sửa dự án thành công")
       );
       dispatch(noticeActions.setIsShowNoticeSuccess(true));
     } catch (error) {
-      console.error("Error message:", error);
-      let message = "Something went wrong!";
+      console.error("Thông báo lỗi:", error);
+      let message = "Có lỗi xảy ra!";
       if (error && typeof error === "object" && "message" in error) {
         message = (error as Error).message;
       }
@@ -328,25 +314,14 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                     width="200"
                     src={getIframeUrl(formData.PreviewImage)}
                     title="Profile Avatar"
-                    onError={(e) =>
-                      console.log(
-                        "Lỗi tải iframe từ:",
-                        formData.PreviewImage,
-                        e
-                      )
-                    }
                   />
                 ) : (
                   <img
                     src={formData.PreviewImage}
                     alt="Profile Avatar"
                     width="200"
-                    onError={(e) =>
-                      console.log("Lỗi tải ảnh từ:", formData.PreviewImage, e)
-                    }
                   />
                 )}
-
                 <Upload
                   accept="image/*"
                   fileList={
@@ -370,13 +345,12 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                   </Button>
                 </Upload>
               </div>
-
-              <div className="item">
+              {/* <div className="item">
                 ID: <span>{formData.Id}</span>
               </div>
               <div className="item">
                 User ID: <span>{formData.UserId}</span>
-              </div>
+              </div> */}
               <div className="item">
                 Member: <span>{formData.Member}</span>
               </div>
@@ -389,10 +363,12 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       Title<span style={{ color: "red" }}>*</span>
                     </h2>
                     <Input
-                      onChange={(e: string) => updateFormData("Title", e)}
+                      onChange={(e: string) =>
+                        setFormData({ ...formData, Title: e })
+                      }
                       placeHolder=""
                       value={formData.Title}
-                      disable={Role == "User" && formData.StatusValue != 0}
+                      disable={Role === "User" && formData.StatusValue !== 0}
                     />
                   </div>
                   <div className="item-input">
@@ -400,10 +376,12 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       Address<span style={{ color: "red" }}>*</span>
                     </h2>
                     <Input
-                      onChange={(e: string) => updateFormData("Address", e)}
+                      onChange={(e: string) =>
+                        setFormData({ ...formData, Address: e })
+                      }
                       placeHolder=""
                       value={formData.Address}
-                      disable={Role == "User" && formData.StatusValue != 0}
+                      disable={Role === "User" && formData.StatusValue !== 0}
                     />
                   </div>
                   <div className="item-input">
@@ -411,10 +389,12 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       Duration<span style={{ color: "red" }}>*</span>
                     </h2>
                     <Input
-                      onChange={(e: string) => updateFormData("Duration", e)}
+                      onChange={(e: string) =>
+                        setFormData({ ...formData, Duration: e })
+                      }
                       placeHolder=""
                       value={formData.Duration}
-                      disable={Role == "User" && formData.StatusValue != 0}
+                      disable={Role === "User" && formData.StatusValue !== 0}
                     />
                   </div>
                   <div className="item-input">
@@ -423,16 +403,12 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                     </h2>
                     <DropDownField
                       options={campaignOption}
-                      onChange={(value) => {
-                        updateFormData("Campaign", value);
-                        updateFormData(
-                          "CampaignId",
-                          value?.value.toString() || ""
-                        );
-                      }}
+                      onChange={(value) =>
+                        setFormData({ ...formData, Campaign: value })
+                      }
                       selected={formData.Campaign?.label}
                       placeHolder="Choose campaign"
-                      disable={Role == "User" && formData.StatusValue != 0}
+                      disable={Role === "User" && formData.StatusValue !== 0}
                     />
                   </div>
                   <div className="item-input">
@@ -440,14 +416,15 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       Group Link<span style={{ color: "red" }}>*</span>
                     </h2>
                     <Input
-                      onChange={(e: string) => updateFormData("GroupLink", e)}
+                      onChange={(e: string) =>
+                        setFormData({ ...formData, GroupLink: e })
+                      }
                       placeHolder="Enter grouplink"
                       value={formData.GroupLink}
-                      disable={Role == "User" && formData.StatusValue != 0}
+                      disable={Role === "User" && formData.StatusValue !== 0}
                     />
                   </div>
                 </div>
-
                 <div className="input-short">
                   <div className="item-input">
                     <h2>
@@ -455,17 +432,17 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                     </h2>
                     <DropDownField
                       options={fixedStatus}
-                      onChange={(value) => {
-                        updateFormData("Status", value);
-                        updateFormData(
-                          "StatusValue",
-                          value ? Number(value.value) : null
-                        );
-                      }}
+                      onChange={(value) =>
+                        setFormData({
+                          ...formData,
+                          Status: value,
+                          StatusValue: value ? Number(value.value) : null,
+                        })
+                      }
                       selected={formData.Status?.label}
                       placeHolder="Status"
                       disable={
-                        ProjectData?.status == 0 || ProjectData?.status == 3
+                        ProjectData?.status === 0 || ProjectData?.status === 3
                       }
                     />
                   </div>
@@ -477,10 +454,10 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       onChange={(e: string) => {
                         const regex = /^[0-9]*$/;
                         if (regex.test(e)) {
-                          updateFormData(
-                            "LimitedMember",
-                            e === "" ? null : Number(e)
-                          );
+                          setFormData((prev) => ({
+                            ...prev,
+                            LimitedMember: e === "" ? null : Number(e),
+                          }));
                         }
                       }}
                       placeHolder=""
@@ -489,7 +466,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                           ? formData.LimitedMember.toString()
                           : ""
                       }
-                      disable={Role == "User" && formData.StatusValue != 0}
+                      disable={Role === "User" && formData.StatusValue !== 0}
                     />
                   </div>
                   <div className="item-input">
@@ -521,30 +498,32 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       Owner<span style={{ color: "red" }}>*</span>
                     </h2>
                     <Input
-                      onChange={(e: string) => updateFormData("Owner", e)}
+                      onChange={(e: string) =>
+                        setFormData({ ...formData, Owner: e })
+                      }
                       placeHolder=""
                       value={formData.Owner}
-                      disable={Role == "User" && formData.StatusValue != 0}
+                      disable={Role === "User" && formData.StatusValue !== 0}
                     />
                   </div>
                 </div>
               </div>
-
               <div className="item-input-description">
                 <div className="description">
                   <h2>Description</h2>
                   <Input
                     as="textarea"
-                    onChange={(e: string) => updateFormData("Description", e)}
+                    onChange={(e: string) =>
+                      setFormData({ ...formData, Description: e })
+                    }
                     placeHolder=""
                     value={formData.Description}
-                    disable={Role == "User" && formData.StatusValue != 0}
+                    disable={Role === "User" && formData.StatusValue !== 0}
                   />
                 </div>
               </div>
             </div>
           </div>
-
           <div className="form-btn">
             <ButtonS
               label="Cancel"

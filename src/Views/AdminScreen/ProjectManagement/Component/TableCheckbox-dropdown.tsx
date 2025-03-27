@@ -42,7 +42,7 @@ const ParticipantRow: React.FC<{
   const [statusValue, setStatusValue] = useState<number>(row[header.value]);
   const [trigger, setTrigger] = useState<boolean>(false);
 
-  const { loading, error, refetch } = useApproveParticipant(
+  const { refetch } = useApproveParticipant(
     row["projectId"],
     row["id"],
     statusValue === 1 ? true : false,
@@ -78,22 +78,23 @@ const ParticipantRow: React.FC<{
       {isOwner ? (
         <Select
           value={statusValue === 0 ? undefined : statusValue}
-          placeholder="Pending"
-          style={{ width: "150px" }}
+          placeholder="Applied"
+          style={{ width: "150px", color: "red" }}
           onChange={handleChange}
           options={[
-            { value: 1, label: "Active" },
+            { value: 1, label: "Accepted" },
             { value: 2, label: "Rejected" },
           ]}
+          disabled={statusValue != 0}
         />
       ) : (
         <Button
           onClick={() => {}}
           label={
             row.status === 0 ? (
-              <div className="Pending">Pending</div>
+              <div className="Pending">Applied</div>
             ) : row.status === 1 ? (
-              <div className="Completed">Active</div>
+              <div className="Completed">Accepted</div>
             ) : (
               <div className="Rejected">Rejected</div>
             )
