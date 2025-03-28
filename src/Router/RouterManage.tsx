@@ -16,6 +16,7 @@ import MemberProfile from "../Views/AdminScreen/ProjectManagement/MemberProfile"
 import ListExpense from "../Views/AdminScreen/Expense/ListExpense";
 import ListUserProfile from "../Views/AdminScreen/ListUser/ListUser";
 import ProjectReport from "../Views/AdminScreen/ProjectManagement/ProjectReport";
+import ListMyProject from "../Views/AdminScreen/MyProject/ListMyProject";
 const routerManage = () => {
   const routerAdmin = [
     {
@@ -31,8 +32,8 @@ const routerManage = () => {
       element: <Navigate to={"/Welcome"} />,
     },
     {
-      path: "/MyProject",
-      element: <ComingSoon />,
+      path: "/my-project",
+      element: <ListMyProject />,
     },
     {
       path: "/Comingsoon",
