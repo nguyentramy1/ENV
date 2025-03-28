@@ -101,6 +101,7 @@ const ListUserProfile = () => {
             idSelect="id"
             editField="status"
             dataTabletype="member"
+            needDetail
           />
         </div>
         <div className="wrap-pagination">
