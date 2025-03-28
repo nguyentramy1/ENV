@@ -3,13 +3,17 @@ import { useNavigate } from "react-router-dom";
 import { headerType } from "../../../../Components/Table/OtherType/TableCheckbox-delete";
 import "../../ProjectManagement/ListProject.scss";
 import { UserProfile } from "../../../../AxiosConfig/DataType";
-import { Select } from "antd";
-
+import Image from "../../../../Assets/Image/Image-Bg.svg";
+import { CircleUser } from "lucide-react";
 export const useCustomHeaders = () => {
   const navigate = useNavigate();
-
-  const handleNavigationProfile = (idProfile: string) => {
-    navigate(`/list-detail/${idProfile}`, { state: { idProfile } });
+  const getIframeUrl = (avatar?: string) => {
+    if (!avatar) return "https://via.placeholder.com/200"; // URL mặc định nếu không có avatar
+    if (avatar.includes("drive.google.com")) {
+      const id = avatar.match(/id=([^&]+)/)?.[1];
+      return id ? `https://drive.google.com/file/d/${id}/preview` : avatar;
+    }
+    return avatar;
   };
   const [selectedStatus, setSelectedStatus] = useState<number | undefined>(0);
   const headersCustom: headerType<UserProfile>[] = [
@@ -28,33 +32,65 @@ export const useCustomHeaders = () => {
     //   ),
     // },
     {
-      label: "First Name",
-      value: "firstName",
+      label: "Full name",
+      value: "firstName,lastName",
       render: (e: UserProfile) => (
-        <span
-          style={{
-            width: "120px",
-            display: "block",
-          }}
-        >
-          {e.firstName}
-        </span>
+        <div style={{ display: "flex", alignItems: "center" }}>
+          {/* {e.avatar.includes("http") ? (
+            e.avatar.includes("drive.google.com") ? (
+              <div
+                style={{
+                  position: "relative",
+                  width: "24px",
+                  height: "24px",
+                  overflow: "hidden",
+                  borderRadius: "50%",
+                }}
+              >
+                <iframe
+                  src={getIframeUrl(e.avatar)}
+                  width="24px" // Kích thước lớn hơn để chứa nội dung
+                  height="24px"
+                />
+              </div>
+            ) : (
+              <img
+                src={e.avatar}
+                width="24px"
+                height="24px"
+                style={{ border: "none", borderRadius: "50%" }}
+              />
+            )
+          ) : (
+            <CircleUser size={24} />
+          )} */}
+
+          <span
+            style={{
+              width: "120px",
+              display: "block",
+              marginLeft: "5px",
+            }}
+          >
+            {e.firstName} {e.lastName}
+          </span>
+        </div>
       ),
     },
-    {
-      label: "Last Name",
-      value: "lastName",
-      render: (e: UserProfile) => (
-        <span
-          style={{
-            width: "150px",
-            display: "block",
-          }}
-        >
-          {e.lastName}
-        </span>
-      ),
-    },
+    // {
+    //   label: "Last Name",
+    //   value: "lastName",
+    //   render: (e: UserProfile) => (
+    //     <span
+    //       style={{
+    //         width: "150px",
+    //         display: "block",
+    //       }}
+    //     >
+    //       {e.lastName}
+    //     </span>
+    //   ),
+    // },
     {
       label: "Email",
       value: "email",

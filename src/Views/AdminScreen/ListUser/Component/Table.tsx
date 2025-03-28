@@ -1,16 +1,16 @@
 import "./TableOthertype.scss";
 import ReactDOM from "react-dom";
 import React, { useEffect, useState } from "react";
-import "./TableOthertype.scss";
 import { useAppSelector } from "../../../../store";
 import Button from "../../../../Components/Button/Button";
-import { Edit, Trash2 } from "lucide-react";
+import { Edit, Eye, Trash2 } from "lucide-react";
 import DeleteWarning from "../../../../Components/WarningForm/deleteWarning";
 import FormPending from "../../ProjectManagement/Form/FormApprove";
 import FormApproveMember from "../../ProjectManagement/Form/FormApproveMem";
 import FormUpdate from "../../ProjectManagement/Form/FormUpdate";
 import { Select } from "antd";
 import useUpdateUserStatus from "../data/useupdateUserStatus";
+import FormUserDetail from "../Form/UserDetail";
 export interface headerType<T = any> {
   label: React.ReactNode;
   value: string;
@@ -29,6 +29,7 @@ type Props = {
   idTable?: number;
   needEdit?: boolean;
   needDelete?: boolean;
+  needDetail?: boolean;
   needViewResult?: boolean;
 };
 
@@ -92,6 +93,7 @@ const Table: React.FC<Props> = ({
   needEdit,
   needDelete,
   needViewResult,
+  needDetail,
 }) => {
   const currentIndex = useAppSelector(
     (state) => state.searchStore.currentPageIndexST
@@ -101,9 +103,11 @@ const Table: React.FC<Props> = ({
   );
   const [IsDelete, setIsDelete] = useState<boolean>(false);
   const [isEdit, setIsEdit] = useState<boolean>(false);
+  const [isView, setIsView] = useState<boolean>(false);
   const [isPending, setIsPending] = useState<boolean>(false);
   const [isApproveMem, setIsApproveMem] = useState<boolean>(false);
   const [IdEdit, setIdEdit] = useState<string>("");
+  const [UserId, setUserId] = useState<string>("");
   const [selectedStatus, setSelectedStatus] = useState<number | undefined>();
   if (!data || data.length === 0) {
     return <div>Không có dữ liệu</div>;
@@ -113,6 +117,11 @@ const Table: React.FC<Props> = ({
     setCurrentIdToDelete(id);
     console.log("id pj", id);
     setIsDelete(true);
+  };
+  const handleDetailClick = (id: string) => {
+    setUserId(id);
+    console.log("id pj", id);
+    setIsView(true);
   };
 
   const handleEditClick = (id?: string) => {
@@ -126,6 +135,7 @@ const Table: React.FC<Props> = ({
   };
 
   const handleCloseModal = () => {
+    setIsView(false);
     setCurrentIdToDelete(null);
     setIsDelete(false);
     setIsEdit(false);
@@ -143,7 +153,7 @@ const Table: React.FC<Props> = ({
               <th key={index}> {header.label}</th>
             ))}
 
-            {(needEdit || needDelete) && (
+            {(needEdit || needDelete || needDetail) && (
               <th style={{ minWidth: "100px", textAlign: "center" }}> </th>
             )}
           </tr>
@@ -163,30 +173,7 @@ const Table: React.FC<Props> = ({
                 <td key={header.value} className={`${header.value}-column`}>
                   {header.value === editField ? (
                     <Dropdown row={row} header={header} />
-                  ) : // <div
-                  //   style={{
-                  //     display: "flex",
-                  //     justifyContent: "center", // Căn giữa theo chiều ngang
-                  //     alignItems: "center", // Căn giữa theo chiều dọc
-                  //     textAlign: "center",
-                  //     width: "100%", // Đảm bảo div chiếm toàn bộ chiều rộng
-                  //   }}
-                  // >
-                  //   <Select
-                  //     value={row[header.value]}
-                  //     style={{ width: "150px" }}
-                  //     onChange={(value) => {
-                  //       setSelectedStatus(value); // Cập nhật giá trị khi chọn
-
-                  //       // Thêm logic gửi API nếu cần (value là 0 hoặc 1)
-                  //     }}
-                  //     options={[
-                  //       { value: 0, label: "Active" },
-                  //       { value: 1, label: "Inactive" },
-                  //     ]}
-                  //   />
-                  // </div>
-                  header.render ? (
+                  ) : header.render ? (
                     header.render(row)
                   ) : (
                     row[header.value]
@@ -194,7 +181,7 @@ const Table: React.FC<Props> = ({
                 </td>
               ))}
 
-              {(needEdit || needDelete) && (
+              {(needEdit || needDelete || needDetail) && (
                 <td>
                   <div className="btn-actions">
                     {needEdit && (
@@ -241,6 +228,15 @@ const Table: React.FC<Props> = ({
                         className="result"
                       ></Button>
                     )}
+                    {needDetail && (
+                      <Button
+                        label={<Eye color="#168c7f" />}
+                        onClick={() => {
+                          handleDetailClick(row[idSelect]);
+                        }}
+                        className="detail"
+                      ></Button>
+                    )}
                   </div>
                 </td>
               )}
@@ -258,10 +254,10 @@ const Table: React.FC<Props> = ({
         document.body
       )}
       {ReactDOM.createPortal(
-        <FormUpdate
-          isOpen={isEdit}
+        <FormUserDetail
+          isOpen={isView}
           onClose={handleCloseModal}
-          idProject={IdEdit}
+          id={UserId}
         />,
         document.body
       )}
