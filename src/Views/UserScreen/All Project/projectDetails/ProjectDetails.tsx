@@ -3,35 +3,83 @@ import Button from "../../../../Components/Button/Button";
 import { useLocation } from "react-router-dom";
 import useOneProjectData from "../../../AdminScreen/ProjectManagement/data/DataProject";
 import imgDefaul from "../../img/Group 2411.svg";
-import { useAppSelector } from "../../../../store";
+import { useAppDispatch, useAppSelector } from "../../../../store";
+import { noticeActions } from "../../../../Reduxs/Notification/Notification";
 import { apiService } from "../../../../AxiosConfig/apiService";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import NoticeError from "../../../../Components/Notification/ErrorAlert/NoticeError";
+import NoticeSuccess from "../../../../Components/Notification/SuccessAlert/NoticeSuccess";
 
 const ProjectDetails = () => {
+  const dispatch = useAppDispatch();
+  const success = useAppSelector(
+    (state) => state.noticeStore.notifiactionSuccess
+  );
+  const errorMsg = useAppSelector((state) => state.noticeStore.notifiaction);
+  const isShowNoticeError = useAppSelector(
+    (state) => state.noticeStore.isShowNotice
+  );
+  const isShowNoticeSuccess = useAppSelector(
+    (state) => state.noticeStore.isShowNoticeSuccess
+  );
+
+  const handleCloseNotice = () => {
+    dispatch(noticeActions.setIsShowNotice(false));
+    dispatch(noticeActions.setIsShowNoticeSuccess(false));
+  };
+
+  useEffect(() => {
+    if (isShowNoticeError || isShowNoticeSuccess) {
+      setTimeout(() => {
+        handleCloseNotice();
+      }, 5000);
+    }
+  }, [isShowNoticeError, isShowNoticeSuccess]);
+
   const location = useLocation();
   const userId = useAppSelector((state) => state.ProfileStore.userId);
   const { project } = location.state || { project: "null" };
   const { ProjectData } = useOneProjectData(project.id || "");
   const [isApplying, setIsApplying] = useState(false);
+  const [hasApplied, setHasApplied] = useState(false); // Kiểm tra user đã apply chưa
+
   const applyToProject = async () => {
     if (!ProjectData?.id || !userId) {
-      console.error("Project ID hoặc User ID không hợp lệ");
+      dispatch(
+        noticeActions.setNotification("Project ID hoặc User ID không hợp lệ")
+      );
+      dispatch(noticeActions.setIsShowNotice(true));
+      return;
+    }
+
+    // Kiểm tra trạng thái dự án trước khi gửi request
+    if (ProjectData?.status !== 1) {
+      // Giả sử "Inprogress" = 1
+      dispatch(
+        noticeActions.setNotification(
+          "Only in-progress projects can be applied"
+        )
+      );
+      dispatch(noticeActions.setIsShowNotice(true));
       return;
     }
 
     setIsApplying(true);
     try {
       await apiService.applyToProject(ProjectData.id, userId);
-      alert("Apply thành công!");
+      dispatch(noticeActions.setNotificationSuccess("Apply thành công!"));
+      dispatch(noticeActions.setIsShowNoticeSuccess(true));
+      setHasApplied(true);
     } catch (error: any) {
-      console.error("Apply thất bại:", error.response?.data || error.message);
-      alert(
-        error.response?.data?.message || "Apply thất bại, vui lòng thử lại!"
-      );
+      console.error("Lỗi khi apply:", error.response?.data || error);
+      const errorMessage = error.response?.data || "Có lỗi xảy ra khi apply.";
+      dispatch(noticeActions.setNotification(errorMessage));
+      dispatch(noticeActions.setIsShowNotice(true));
     } finally {
       setIsApplying(false);
     }
   };
+
   const displayStatus = (status: number) => {
     return status === 0
       ? "Pending"
@@ -47,8 +95,7 @@ const ProjectDetails = () => {
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     if (isNaN(date.getTime())) {
-      console.error("Ngày không hợp lệ:", dateString);
-      return "Invalid Date";
+      return "Invalid Date"; // Không in lỗi ra console
     }
     return `${date.getDate().toString().padStart(2, "0")}/${(
       date.getMonth() + 1
@@ -59,6 +106,26 @@ const ProjectDetails = () => {
 
   return (
     <section className="project-details">
+      {/* Thông báo thành công */}
+      <div
+        className={`notice-success ${isShowNoticeSuccess ? "open" : "close"}`}
+      >
+        <NoticeSuccess
+          successNotice={success ? success : ""}
+          onClose={handleCloseNotice}
+          showError={isShowNoticeSuccess}
+        />
+      </div>
+
+      {/* Thông báo lỗi */}
+      <div className={`notice-error ${isShowNoticeError ? "open" : "close"}`}>
+        <NoticeError
+          errorNotice={errorMsg ? errorMsg : ""}
+          onClose={handleCloseNotice}
+          showError={isShowNoticeError}
+        />
+      </div>
+
       <h1 className="title">Project details</h1>
       <div className="content">
         {/* Logo + Nút hành động */}
@@ -92,12 +159,19 @@ const ProjectDetails = () => {
                 className="addResult-button"
               />
             </div>
+          ) : hasApplied ? (
+            <Button
+              onClick={() => {}}
+              label="Applied"
+              className="applied-button"
+              dis={true}
+            />
           ) : (
             <Button
               onClick={applyToProject}
               label={isApplying ? "Applying..." : "Apply"}
               className="button"
-              dis={isApplying}
+              dis={isApplying || ProjectData?.status !== 1}
             />
           )}
         </div>

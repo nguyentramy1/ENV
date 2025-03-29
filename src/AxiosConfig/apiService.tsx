@@ -179,9 +179,7 @@ export const apiService = {
   },
   applyToProject: (projectId: string, userId?: string) => {
     const params = userId ? { userId } : {};
-    return API.post(`/api/Project/apply/${projectId}`, null, {
-      params,
-    });
+    return API.post(`/api/Project/apply/${projectId}`, { userId });
   },
   getActiveProjects: (pageIndex: number, pageSize: number) => {
     const params = {
@@ -198,6 +196,19 @@ export const apiService = {
       pageSize,
     };
     return API.get(`/api/Project/byUser/${userId}/ownedProjects`, {
+      params,
+    });
+  },
+  getParticipatedProjectsByUser: (
+    userId: string,
+    pageIndex: number,
+    pageSize: number
+  ) => {
+    const params = {
+      pageIndex,
+      pageSize,
+    };
+    return API.get(`/api/Project/byUser/${userId}/participatedProjects`, {
       params,
     });
   },
