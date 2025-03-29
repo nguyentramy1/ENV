@@ -43,7 +43,12 @@ export const useMenuItems = (): MenuItem[] => {
           title: "My Project",
           path: userId ? `/my-project/${userId}` : "/my-project",
         },
-        { title: "Project Participated", path: "/list-project" },
+        {
+          title: "Project Participated",
+          path: userId
+            ? `/ParticipantProject/${userId}`
+            : "/ParticipantProject",
+        },
       ],
       role: "User",
       arrow: true,
