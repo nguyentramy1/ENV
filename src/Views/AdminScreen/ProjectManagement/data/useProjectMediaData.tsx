@@ -39,6 +39,7 @@ const useProjectMediaData = (ProjectID: string) => {
       } else {
         setError(response?.message || "Failed to load project list");
       }
+      // console.log("tròn aoi", ProjectMediaData);
     } catch (err) {
       setError("Error fetching projectlist");
     } finally {

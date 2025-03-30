@@ -217,7 +217,15 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
         Address: formData.Address.trim(),
         LimitedMember: formData.LimitedMember || 0,
         Member: formData.Member || 0,
-        Status: formData.StatusValue ?? ProjectData?.status ?? 0,
+        Status: formData.StatusValue
+          ? formData.StatusValue == 2
+            ? 1
+            : formData.StatusValue
+          : ProjectData?.status
+          ? ProjectData.status == 2
+            ? 1
+            : ProjectData.status
+          : 0,
         GroupLink: formData.GroupLink || "null",
         Reason: "null",
         UserId: formData.UserId,
