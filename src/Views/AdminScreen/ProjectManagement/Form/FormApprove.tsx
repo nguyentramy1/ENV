@@ -111,7 +111,7 @@ const FormPending: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
     Address: address.trim(),
     LimitedMember: limitedMember || 0,
     Member: ProjectData?.member || 0,
-    Status: statusValue ?? ProjectData?.status ?? 0,
+    Status: 0,
     GroupLink: GroupLink || "null",
     Reason: null,
     UserId: IdUser,
