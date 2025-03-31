@@ -6,11 +6,14 @@ import {
   apiResponseListData,
 } from "../../../../AxiosConfig/DataType";
 import { setTokenHeader } from "../../../../AxiosConfig/axiosConfig";
+import { loadingActions } from "../../../../Reduxs/LoadingSlice";
+import { useAppDispatch } from "../../../../store";
 
 const useProjectMediaData = (ProjectID: string) => {
   const [ListProjectMediaData, setListProjectMediaData] = useState<
     ProjectMedia[]
   >([]);
+  const dispatch = useAppDispatch();
   const [ProjectMediaData, setProjectMediaData] = useState<ProjectMedia>();
 
   const [loading, setLoading] = useState(true);
@@ -20,7 +23,7 @@ const useProjectMediaData = (ProjectID: string) => {
     const data = { pageIndex: 1, pageSize: 102 };
     try {
       setTokenHeader(sessionStorage.getItem("token")); // Thiết lập token
-      setLoading(true);
+      dispatch(loadingActions.setloading(true));
       const response = (await apiService.getListProjectMedia(
         data
       )) as unknown as apiResponse<apiResponseListData<ProjectMedia>>;
@@ -43,7 +46,7 @@ const useProjectMediaData = (ProjectID: string) => {
     } catch (err) {
       setError("Error fetching projectlist");
     } finally {
-      setLoading(false);
+      dispatch(loadingActions.setloading(false));
     }
   };
 

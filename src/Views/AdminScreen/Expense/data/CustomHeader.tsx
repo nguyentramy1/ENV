@@ -10,24 +10,30 @@ export const useCustomHeaders = () => {
     navigate(`/list-detail/${idProfile}`, { state: { idProfile } });
   };
 
+  // Sử dụng Intl.NumberFormat để định dạng tiền tệ VND
+  const formatter = new Intl.NumberFormat("vi-VN", {
+    style: "currency",
+    currency: "VND",
+  });
+
   const headersCustom: headerType<Expense>[] = [
+    // {
+    //   label: "ID",
+    //   value: "id",
+    //   render: (e: Expense) => (
+    //     <span
+    //       style={{
+    //         width: "300px",
+    //         display: "block",
+    //       }}
+    //     >
+    //       {e.id}
+    //     </span>
+    //   ),
+    // },
     {
-      label: "ID",
-      value: "id",
-      render: (e: Expense) => (
-        <span
-          style={{
-            width: "300px",
-            display: "block",
-          }}
-        >
-          {e.id}
-        </span>
-      ),
-    },
-    {
-      label: "Project ID",
-      value: "projectId",
+      label: "Project",
+      value: "title",
       render: (e: Expense) => (
         <span
           style={{
@@ -42,22 +48,23 @@ export const useCustomHeaders = () => {
           }}
           onClick={() => handleNavigationProfile(e.projectId)}
         >
-          {e.projectId}
+          {e.title}
         </span>
       ),
     },
     {
-      label: "Total",
+      label: "Total (VND)",
       value: "total",
       render: (e: Expense) => (
         <span
           style={{
-            width: "465px",
-            display: "block",
+            display: "flex",
+            justifyContent: "center",
+            width: "auto",
             textAlign: "center",
           }}
         >
-          {e.total}
+          {formatter.format(e.total)}
         </span>
       ),
     },

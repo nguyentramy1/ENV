@@ -519,41 +519,104 @@
       .form-container {
         display: flex;
         flex-direction: row;
-        width: 100%;
-        justify-content: center;
+        display: flex;
+        justify-content: space-between;
+        margin: 10px;
+
         .form-file {
           height: auto;
+
+          .item-input-import {
+            .ant-upload-list-item {
+              max-width: 100%; /* Giới hạn chiều rộng của mỗi file */
+              overflow: hidden;
+
+              .ant-upload-list-item-name {
+                max-width: 200px; /* Giới hạn chiều rộng tên file */
+                overflow: hidden;
+                text-overflow: ellipsis; /* Hiển thị ... khi tên dài */
+                white-space: nowrap; /* Không xuống dòng */
+              }
+            }
+            .ant-btn {
+              background: #1cb4a2;
+              color: #fff;
+              border: none;
+              border-radius: 8px;
+              padding: 6px 12px;
+              transition: background 0.3s ease;
+
+              &:hover {
+                background: #026d3f; /* Màu tối hơn khi hover */
+              }
+
+              .edit-icon {
+                margin-left: 6px;
+              }
+            }
+          }
         }
         .form-report {
+          margin-right: 10px;
           h2 {
-            display: flex;
-            justify-content: start;
-            align-items: center;
-            font-size: 14px;
-            font-weight: 400;
-            color: #038e54;
+            color: #1cb4a2;
           }
-          .input-container {
-            height: 32px;
-            width: 378px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+          .input-colum {
+            .description {
+              max-width: 927px;
+              h2 {
+                display: flex;
+                justify-content: start;
+                align-items: center;
+                font-size: 14px;
+                font-weight: 400;
+                margin: 2px;
+                font-weight: 700;
+              }
+              .input-container {
+                height: 100px;
+                width: 378px;
+                img {
+                  width: 0px;
+                }
+                .search-icon {
+                  display: none;
+                }
+                textarea {
+                  height: 90px;
+                  width: 622px;
+                  border: none;
+                  font-family: "Roboto", "Arial", sans-serif;
+                  &:focus {
+                    border: none; // Đảm bảo không bị viền bên trong
+                    outline: none;
+                  }
+                }
+              }
+            }
+            .item-input {
+              h2 {
+                display: flex;
+                justify-content: start;
+                align-items: center;
+                font-size: 14px;
+                font-weight: 400;
+                margin: 2px;
+                font-weight: 700;
+              }
+              .input-container {
+                height: 32px;
+                width: 378px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
 
-            img {
-              width: 0px;
-            }
-            .search-icon {
-              display: none;
-            }
-            textarea {
-              font-size: 16px;
-              height: 32px;
-              width: 378px;
-              border: none;
-              &:focus {
-                border: none; // Đảm bảo không bị viền bên trong
-                outline: none;
+                img {
+                  width: 0px;
+                }
+                .search-icon {
+                  display: none;
+                }
               }
             }
           }

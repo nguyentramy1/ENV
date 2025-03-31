@@ -17,17 +17,18 @@ import { jwtDecode } from "jwt-decode";
 import { profileActions } from "../Reduxs/UserInfor/ProfileSlice";
 import HeaderNotLoggedIn from "../Layouts/Header/HeaderNotLoggedIn";
 import HeaderUser from "../Layouts/Header/HeaderUser";
+import { loadingActions } from "../Reduxs/LoadingSlice";
 
 const MainRouter: React.FC = () => {
   const location = useLocation();
   const dispatch = useAppDispatch();
   const [initCheckLogin, setInitCheckLogin] = useState(true);
-  const [loading, setLoading] = useState(false);
+  // const [loading, setLoading] = useState(false);
+  const loading = useAppSelector((state) => state.loadingStore.isLoading);
   const isAuth = useAppSelector((state) => state.authStore.isAuth);
   const { routerAdmin, routerLogin, routerUser } = routerManage();
   const isHomePage = location.pathname === "/Home";
   const isUse = location.pathname === "/list-project";
-  const isMenuOpen = useAppSelector((state) => state.statusMenuStore.status);
 
   const fetchingAuth = async () => {
     const refreshToken = sessionStorage.getItem("refreshToken");
@@ -35,7 +36,7 @@ const MainRouter: React.FC = () => {
 
     if (refreshToken) {
       try {
-        setLoading(true);
+        dispatch(loadingActions.setloading(true));
         const response = (await apiService.refresh({
           refreshToken: refreshToken,
         })) as unknown as apiResponse<DataLoginType>;
@@ -66,11 +67,11 @@ const MainRouter: React.FC = () => {
         dispatch(authActions.setAuth(false));
         setTokenHeader(null);
       } finally {
-        setLoading(false);
+        dispatch(loadingActions.setloading(false));
         setInitCheckLogin(false);
       }
     } else {
-      setLoading(false);
+      dispatch(loadingActions.setloading(false));
       setInitCheckLogin(false);
     }
   };

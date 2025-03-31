@@ -10,6 +10,7 @@ import Input from "../../../../Components/Input/Input";
 import { useAppSelector } from "../../../../store";
 import { Upload, Button } from "antd";
 import { EditOutlined } from "@ant-design/icons";
+import { loadingActions } from "../../../../Reduxs/LoadingSlice";
 
 type Props = {
   onClose: () => void;
@@ -45,6 +46,7 @@ const FormAddReport: React.FC<Props> = ({
 
   const AddReport = async () => {
     try {
+      dispatch(loadingActions.setloading(true));
       const response = (await apiService.addProjectMedia(
         projectId,
         title.trim(),
@@ -69,6 +71,7 @@ const FormAddReport: React.FC<Props> = ({
       dispatch(noticeActions.setIsShowNotice(true));
     } finally {
       ClosedModal();
+      dispatch(loadingActions.setloading(false));
     }
   };
 
@@ -116,7 +119,7 @@ const FormAddReport: React.FC<Props> = ({
           <h1>Add project</h1>
           <div className="form-container">
             <div className="form-file">
-              <div className="item-input">
+              <div className="item-input-import">
                 <Upload
                   accept=""
                   fileList={fileList}
@@ -133,13 +136,11 @@ const FormAddReport: React.FC<Props> = ({
             </div>
             <div className="form-report">
               <div className="input-colum">
-                <div className="input-long">
-                  <div className="item-input">
-                    <h2>
-                      Title<span style={{ color: "red" }}>*</span>
-                    </h2>
-                    <Input onChange={setTitle} placeHolder="" value={title} />
-                  </div>
+                <div className="item-input">
+                  <h2>
+                    Title<span style={{ color: "red" }}>*</span>
+                  </h2>
+                  <Input onChange={setTitle} placeHolder="" value={title} />
                 </div>
 
                 <div className="description">
@@ -149,13 +150,18 @@ const FormAddReport: React.FC<Props> = ({
                     onChange={setDescription}
                     placeHolder=""
                     value={description}
+                    className="textarea"
                   />
                 </div>
               </div>
             </div>
           </div>
           <div className="form-btn">
-            <Buttons label="Thoát" onClick={ClosedModal} className="btn-exit" />
+            <Buttons
+              label="Cancel"
+              onClick={ClosedModal}
+              className="btn-exit"
+            />
             <Buttons
               label="Add"
               onClick={handleOnchange}
