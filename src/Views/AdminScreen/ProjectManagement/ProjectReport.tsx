@@ -13,11 +13,13 @@ import FormAddReport from "./Form/FormAddReport";
 import NoticeError from "../../../Components/Notification/ErrorAlert/NoticeError";
 import NoticeSuccess from "../../../Components/Notification/SuccessAlert/NoticeSuccess";
 import { noticeActions } from "../../../Reduxs/Notification/Notification";
-import Loading from "../../../Components/AnimationLoading/Loading";
+import { searchAction } from "../../../Reduxs/FilterTable/SearchSlice";
+import FormUpdateReport from "./Form/FormUpdateReport";
 
 const ProjectReport = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+  const loading = useAppSelector((state) => state.loadingStore.isLoading);
   const handleBackPage = () => {
     navigate(`/List-project/`);
   };
@@ -49,14 +51,16 @@ const ProjectReport = () => {
 
   const id = useAppSelector((state) => state.CurrentProjectInforStore.id);
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [isEdit, setIsEdit] = useState<boolean>(false);
   const ownerId = useAppSelector(
     (state) => state.CurrentProjectInforStore.OwnerID
   );
   const userId = useAppSelector((state) => state.ProfileStore.userId);
-  const { ProjectMediaData, loading, refetch } = useProjectMediaData(id);
+  const { ProjectMediaData, refetch } = useProjectMediaData(id);
 
   const handleCloseModal = () => {
     setIsOpen(false);
+    setIsEdit(false);
   };
 
   const getFileUrl = (avatar?: string) => {
@@ -72,8 +76,8 @@ const ProjectReport = () => {
     return file?.includes("drive.google.com") || false;
   };
 
-  console.log("ProjectMediaData", ProjectMediaData);
-  console.log("Projectmedia file", ProjectMediaData?.reportFiles);
+  // console.log("ProjectMediaData", ProjectMediaData);
+  // console.log("Projectmedia file", ProjectMediaData?.reportFiles);
   const error = useAppSelector((state) => state.noticeStore.notifiaction);
   const success = useAppSelector(
     (state) => state.noticeStore.notifiactionSuccess
@@ -89,15 +93,32 @@ const ProjectReport = () => {
     dispatch(noticeActions.setIsShowNotice(false));
     dispatch(noticeActions.setIsShowNoticeSuccess(false));
   };
+  //fetchdata
+  const [fetched, setFetched] = useState(false);
+  const needToFetch = () => {
+    if (isShowNoticeSuccess === true) {
+      setFetched((e) => !e);
+    }
+  };
+  useEffect(() => {
+    if (fetched) {
+      dispatch(searchAction.setCurrentPageIndexST(1));
+      refetch();
+      setFetched(false); // Reset after fetching
+    }
+  }, [fetched]);
+  useEffect(() => {
+    needToFetch();
+    setTimeout(() => {
+      dispatch(noticeActions.setNotification(null));
+      dispatch(noticeActions.setIsShowNotice(false));
+      dispatch(noticeActions.setNotificationSuccess(null));
+      dispatch(noticeActions.setIsShowNoticeSuccess(false));
+    }, 10000);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isShowNoticeError, isShowNoticeSuccess]);
   return (
     <div className="ProjectReport-container">
-      {/* <div className={`Loading-cover ${loading ? "active" : ""}`}>
-        {loading && (
-          <div className="modal">
-            <Loading />
-          </div>
-        )}
-      </div> */}
       <div
         className={`notice-success ${isShowNoticeSuccess ? "open" : "close"}`}
       >
@@ -120,7 +141,7 @@ const ProjectReport = () => {
             display: "flex",
             flexDirection: "row",
             justifyContent: "space-between",
-            alignItems: "flex-end",
+            alignItems: "flex-start",
           }}
         >
           <div className="back">
@@ -135,26 +156,32 @@ const ProjectReport = () => {
         </div>
 
         <div className="btn-container">
-          <Button
-            label={
-              <div className="icon-add" title="Add project">
-                <Plus size={18} color="#1cb4a2" />
-              </div>
-            }
-            onClick={() => {
-              setIsOpen(true);
-            }}
-            className="btn"
-          />
-          <Button
-            label={
-              <div className="icon-add" title="Edit project">
-                <Edit size={18} color="#1cb4a2" />
-              </div>
-            }
-            onClick={() => {}}
-            className="btn"
-          />
+          {userId == ownerId && !ProjectMediaData && (
+            <Button
+              label={
+                <div className="icon-add" title="Add project">
+                  <Plus size={18} color="#1cb4a2" />
+                </div>
+              }
+              onClick={() => {
+                setIsOpen(true);
+              }}
+              className="btn"
+            />
+          )}
+          {userId == ownerId && (
+            <Button
+              label={
+                <div className="icon-add" title="Edit project">
+                  <Edit size={18} color="#1cb4a2" />
+                </div>
+              }
+              onClick={() => {
+                setIsEdit(true);
+              }}
+              className="btn"
+            />
+          )}
           <Button
             label={
               <div className="icon-add" title="Edit project">
@@ -203,6 +230,15 @@ const ProjectReport = () => {
           onClose={handleCloseModal}
           refetch={refetch}
           projectId={id}
+        />,
+        document.body
+      )}
+      {ReactDOM.createPortal(
+        <FormUpdateReport
+          isOpen={isEdit}
+          onClose={handleCloseModal}
+          refetch={refetch}
+          id={ProjectMediaData?.id ?? ""}
         />,
         document.body
       )}

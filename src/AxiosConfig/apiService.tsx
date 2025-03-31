@@ -472,13 +472,16 @@ export const apiService = {
     projectId?: string, // ProjectId là tùy chọn
     reportTitle?: string, // ReportTitle là tùy chọn
     description?: string, // Description là tùy chọn
-    newFiles?: File[], // NewFiles là tùy chọn, danh sách các tệp mới
+    NewFiles?: File[], // NewFiles là tùy chọn, danh sách các tệp mới
     replaceFiles?: boolean // ReplaceFiles là tùy chọn, xác định xem có thay thế tệp hay không
   ) => {
     // Tạo FormData để gửi dữ liệu dưới dạng multipart/form-data
     const formData = new FormData();
 
     // Thêm ProjectId nếu có (tùy chọn)
+    if (projectMediaId) {
+      formData.append("ID", projectMediaId);
+    }
     if (projectId) {
       formData.append("ProjectId", projectId);
     }
@@ -494,9 +497,9 @@ export const apiService = {
     }
 
     // Thêm NewFiles nếu có (tùy chọn)
-    if (newFiles && newFiles.length > 0) {
-      newFiles.forEach((file, index) => {
-        formData.append(`NewFiles[${index}]`, file);
+    if (NewFiles && NewFiles.length > 0) {
+      NewFiles.forEach((file, index) => {
+        formData.append(`NewFiles`, file);
       });
     }
 
