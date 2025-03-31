@@ -10,6 +10,7 @@ import { setTokenHeader } from "../../AxiosConfig/axiosConfig";
 import { apiResponse, nullData } from "../../AxiosConfig/DataType";
 import ReactDOM from "react-dom";
 import ConfirmForm from "../../Components/Notification/ModalNotice/ConfirmForm";
+import { noticeActions } from "../../Reduxs/Notification/Notification";
 
 const Header = () => {
   const dispatch = useAppDispatch();
@@ -39,8 +40,16 @@ const Header = () => {
       setTokenHeader(null);
       sessionStorage.removeItem("token");
       sessionStorage.removeItem("refreshToken");
-    } catch {
-      alert("Có lỗi xảy ra!");
+      dispatch(noticeActions.setNotificationSuccess("Logout successful !"));
+      dispatch(noticeActions.setIsShowNoticeSuccess(true));
+    } catch (error) {
+      alert("Something went wrong!");
+      let message = "Something went wrong!";
+      if (error && typeof error === "object" && "message" in error) {
+        message = (error as Error).message;
+      }
+      dispatch(noticeActions.setNotification(message));
+      dispatch(noticeActions.setIsShowNotice(true));
     }
     setLoading(false);
     dispatch(authActions.setAuth(false));

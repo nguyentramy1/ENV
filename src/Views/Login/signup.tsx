@@ -9,9 +9,13 @@ import useLogin from "./Hooks/useLogin";
 import { apiService } from "../../AxiosConfig/apiService";
 import { apiResponse, nullData } from "../../AxiosConfig/DataType";
 import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { noticeActions } from "../../Reduxs/Notification/Notification";
 
 const SignupPage: React.FC = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+
   const [fullname, setFullName] = useState("");
   const [username, setUserName] = useState("");
   const [email, setEmail] = useState("");
@@ -73,8 +77,15 @@ const SignupPage: React.FC = () => {
       )) as unknown as apiResponse<nullData>;
 
       navigate("/login");
+      dispatch(noticeActions.setNotificationSuccess("Signup successful!"));
+      dispatch(noticeActions.setIsShowNoticeSuccess(true));
     } catch {
-      alert("Có lỗi xảy ra!");
+      let message = "Signup false !";
+      if (error && typeof error === "object" && "message" in error) {
+        message = (error as Error).message;
+      }
+      dispatch(noticeActions.setNotification(message));
+      dispatch(noticeActions.setIsShowNotice(true));
     }
     setLoading(false);
   };

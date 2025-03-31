@@ -174,12 +174,14 @@ const FormPending: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
 
       // Gọi action để hiển thị thông báo
       dispatch(
-        noticeActions.setNotificationSuccess("Edit project successfully")
+        noticeActions.setNotificationSuccess(
+          "Update project status successfully"
+        )
       );
       dispatch(noticeActions.setIsShowNoticeSuccess(true));
     } catch (error) {
       console.error("Erorr message:", error);
-      let message = "Something went wrong!";
+      let message = "Update project status failed!";
       if (error && typeof error === "object" && "message" in error) {
         message = (error as Error).message;
       }

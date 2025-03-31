@@ -156,7 +156,7 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
       refetch();
     } catch (error) {
       console.error("Error message:", error);
-      let message = "Có lỗi xảy ra!";
+      let message = "Add project failed";
       if (error && typeof error === "object" && "message" in error) {
         message = (error as Error).message;
       }

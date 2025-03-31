@@ -6,12 +6,15 @@ import {
   UserProfile,
 } from "../../../../AxiosConfig/DataType";
 import { useAppSelector } from "../../../../store";
+import { noticeActions } from "../../../../Reduxs/Notification/Notification";
+import { useDispatch } from "react-redux";
 
 const useUserProfileData = (pagesize: number) => {
   const [ListUserProfile, setListUserProfile] = useState<UserProfile[]>([]);
   const [TotalCount, setTotalCount] = useState<number>();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const dispatch = useDispatch();
   const currentPageIndex = useAppSelector(
     (state) => state.searchStore.currentPageIndexST
   );
@@ -31,7 +34,10 @@ const useUserProfileData = (pagesize: number) => {
         setError(response?.message || "Failed to load UserProfile list");
       }
     } catch (err) {
-      setError("Error fetching UserProfile list");
+      dispatch(
+        noticeActions.setNotification("Failed to load UserProfile list")
+      );
+      dispatch(noticeActions.setIsShowNotice(true));
     } finally {
       setLoading(false);
     }

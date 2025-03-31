@@ -2,15 +2,51 @@ import React from "react";
 import "./Welcome.scss";
 import Button from "../../Components/Button/Button";
 import { useNavigate } from "react-router-dom";
+import { useAppDispatch, useAppSelector } from "../../store";
+import NoticeError from "../../Components/Notification/ErrorAlert/NoticeError";
+import NoticeSuccess from "../../Components/Notification/SuccessAlert/NoticeSuccess";
+import { noticeActions } from "../../Reduxs/Notification/Notification";
 
 const Welcome = () => {
   const navigate = useNavigate();
   const handleOnPress = () => {
     return alert("success!");
   };
+  const dispatch = useAppDispatch();
+  const error = useAppSelector((state) => state.noticeStore.notifiaction);
+  const success = useAppSelector(
+    (state) => state.noticeStore.notifiactionSuccess
+  );
+
+  const isShowNoticeError = useAppSelector(
+    (state) => state.noticeStore.isShowNotice
+  );
+  const isShowNoticeSuccess = useAppSelector(
+    (state) => state.noticeStore.isShowNoticeSuccess
+  );
+  const handleCloseNotice = () => {
+    dispatch(noticeActions.setIsShowNotice(false));
+    dispatch(noticeActions.setIsShowNoticeSuccess(false));
+  };
 
   return (
     <div className="Welcome-container">
+      <div
+        className={`notice-success ${isShowNoticeSuccess ? "open" : "close"}`}
+      >
+        <NoticeSuccess
+          successNotice={success ? success : ""}
+          onClose={handleCloseNotice}
+          showError={isShowNoticeSuccess}
+        />
+      </div>
+      <div className={`notice-error ${isShowNoticeError ? "open" : "close"}`}>
+        <NoticeError
+          errorNotice={error ? error : ""}
+          onClose={handleCloseNotice}
+          showError={isShowNoticeError}
+        />
+      </div>
       <h1 className="title">Welcome !</h1>
       <p className="description">
         Welcome back, start your work with one of the options below.

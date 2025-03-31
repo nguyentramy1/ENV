@@ -31,7 +31,7 @@ const useUpdateUserStatus = (
       dispatch(noticeActions.setIsShowNoticeSuccess(true));
     } catch (error) {
       console.error("Error message:", error);
-      let message = "Something went wrong!";
+      let message = "User status update failed!";
       if (error && typeof error === "object" && "message" in error) {
         message = (error as Error).message;
       }

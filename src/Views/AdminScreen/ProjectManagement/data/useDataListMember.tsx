@@ -7,6 +7,7 @@ import {
 } from "../../../../AxiosConfig/DataType";
 import { useAppSelector } from "../../../../store";
 import { useDispatch } from "react-redux";
+import { noticeActions } from "../../../../Reduxs/Notification/Notification";
 
 const useListMemberData = (pagesize: number, idProject: string) => {
   const dispatch = useDispatch();
@@ -42,6 +43,10 @@ const useListMemberData = (pagesize: number, idProject: string) => {
       }
     } catch (err) {
       setError("Error fetching participant list");
+      dispatch(
+        noticeActions.setNotification("Error fetching participant list")
+      );
+      dispatch(noticeActions.setIsShowNotice(true));
     } finally {
       setLoading(false);
     }

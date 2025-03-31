@@ -47,7 +47,7 @@ const Warning: React.FC<Props> = ({ onClose, isOpen, dataType, id }) => {
     } catch (error) {
       console.error("Error:", error);
       // Sử dụng type assertion cho error
-      dispatch(noticeActions.setNotification("Fail"));
+      dispatch(noticeActions.setNotification("Delete project failed"));
       dispatch(noticeActions.setIsShowNotice(true));
     } finally {
       dispatch(loadingActions.setloading(false));
