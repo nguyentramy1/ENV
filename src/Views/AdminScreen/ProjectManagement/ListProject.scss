@@ -95,13 +95,24 @@
         display: flex;
         flex-direction: row;
         gap: 15px;
+
         .search-text-campaign {
           width: 355px;
           .input-container {
             height: 32px;
           }
         }
+
         .dropdown-area {
+          // Tùy chỉnh Ant Select
+          :where(.css-dev-only-do-not-override-240cud).ant-select-outlined:not(
+              .ant-select-customize-input
+            )
+            .ant-select-selector {
+            border: 1px solid #d1d0d0; // Viền 1px solid (màu mặc định sẽ là màu xám của trình duyệt, có thể chỉ định thêm)
+            background: #ffffff; // Màu nền trắng
+          }
+
           .input-dropdown {
             width: 150px;
             .custom-btn {
@@ -135,6 +146,7 @@
             height: 32px;
             padding: 10px;
           }
+
           &.hidden {
             display: none;
           }

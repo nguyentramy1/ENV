@@ -1,11 +1,12 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Button from "../../Components/Button/Button";
 import { apiResponse, nullData } from "../../AxiosConfig/DataType";
 import { apiService } from "../../AxiosConfig/apiService";
 import { setTokenHeader } from "../../AxiosConfig/axiosConfig";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { noticeActions } from "../../Reduxs/Notification/Notification";
 import "./DeleteForm.scss";
+import { loadingActions } from "../../Reduxs/LoadingSlice";
 type Props = {
   onClose: () => void;
   isOpen: boolean;
@@ -22,13 +23,14 @@ const Warning: React.FC<Props> = ({ onClose, isOpen, dataType, id }) => {
       DeleteCampaign();
     } else if (dataType === "project") {
       deleteProject();
+    } else if (dataType === "expense") {
+      DeleteExpense();
     }
 
     onClose();
   };
 
   const deleteProject = async () => {
-    setTokenHeader(sessionStorage.getItem("token"));
     try {
       const response = (await apiService.DeleteProject(
         id
@@ -48,10 +50,10 @@ const Warning: React.FC<Props> = ({ onClose, isOpen, dataType, id }) => {
       dispatch(noticeActions.setNotification("Fail"));
       dispatch(noticeActions.setIsShowNotice(true));
     } finally {
+      dispatch(loadingActions.setloading(false));
     }
   };
   const DeleteCampaign = async () => {
-    setTokenHeader(sessionStorage.getItem("token"));
     try {
       const response = (await apiService.DeleteCampaign(
         id
@@ -69,7 +71,27 @@ const Warning: React.FC<Props> = ({ onClose, isOpen, dataType, id }) => {
       console.error("Error:", error);
       // Sử dụng type assertion cho error
       dispatch(noticeActions.setNotification("Fail"));
-      dispatch(noticeActions.setIsShowNotice(true));
+    } finally {
+    }
+  };
+  const DeleteExpense = async () => {
+    try {
+      const response = (await apiService.DeleteExpense(
+        id
+      )) as unknown as apiResponse<nullData>;
+      if (!response) {
+        throw new Error("Network response was not ok");
+      }
+      onClose();
+      // Gọi action để hiển thị thông báo
+      dispatch(
+        noticeActions.setNotificationSuccess("Delete expense successfully !")
+      );
+      dispatch(noticeActions.setIsShowNoticeSuccess(true));
+    } catch (error) {
+      console.error("Error:", error);
+      // Sử dụng type assertion cho error
+      dispatch(noticeActions.setNotification("Fail"));
     } finally {
     }
   };

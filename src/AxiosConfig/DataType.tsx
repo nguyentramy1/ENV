@@ -121,6 +121,7 @@ export interface Expense {
   id: string;
   projectId: string;
   total: number;
+  title: string;
 }
 export interface ProjectMedia {
   id: string;

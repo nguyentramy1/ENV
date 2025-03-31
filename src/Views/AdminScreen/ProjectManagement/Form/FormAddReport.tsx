@@ -10,6 +10,7 @@ import Input from "../../../../Components/Input/Input";
 import { useAppSelector } from "../../../../store";
 import { Upload, Button } from "antd";
 import { EditOutlined } from "@ant-design/icons";
+import { loadingActions } from "../../../../Reduxs/LoadingSlice";
 
 type Props = {
   onClose: () => void;
@@ -45,6 +46,7 @@ const FormAddReport: React.FC<Props> = ({
 
   const AddReport = async () => {
     try {
+      dispatch(loadingActions.setloading(true));
       const response = (await apiService.addProjectMedia(
         projectId,
         title.trim(),
@@ -69,6 +71,7 @@ const FormAddReport: React.FC<Props> = ({
       dispatch(noticeActions.setIsShowNotice(true));
     } finally {
       ClosedModal();
+      dispatch(loadingActions.setloading(false));
     }
   };
 

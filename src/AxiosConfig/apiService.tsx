@@ -327,8 +327,6 @@ export const apiService = {
   editExpense: (
     id: string,
     data: {
-      Id: string;
-      total: number;
       projectId: string;
     },
     expenseId?: string

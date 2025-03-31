@@ -1,25 +1,22 @@
 import "../ProjectManagement/ListProject.scss";
 import Table from "./Component/TableCheckbox-delete";
 import { useAppDispatch, useAppSelector } from "../../../store";
-import MultiDropDown, {
-  optionType,
-} from "../../../Components/FieldDropDown/Dropdown/Dropdown-multi";
+import { Select } from "antd"; // Import Select từ antd
 import Input from "../../../Components/Input/Input";
 import NoticeError from "../../../Components/Notification/ErrorAlert/NoticeError";
 import NoticeSuccess from "../../../Components/Notification/SuccessAlert/NoticeSuccess";
 import { noticeActions } from "../../../Reduxs/Notification/Notification";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { searchAction } from "../../../Reduxs/FilterTable/SearchSlice";
 import Pagination from "../../../Components/Pagination/Pagination-nonFunc";
 import Button from "../../../Components/Button/Button";
 import { Plus, FileText } from "lucide-react";
 import { useCustomHeaders } from "./data/CustomHeader";
 import useExpenseData from "./data/DataListExpense";
-import useDataListCampaign from "../CampaignManagement/Data/useDataListCampaign";
 import useProjectData from "../ProjectManagement/data/DataListProject";
 import FormAdd from "./Form/FormAdd";
 import ReactDOM from "react-dom";
-import useDataCampaignOption from "../CampaignManagement/Data/useDataCampaignOption";
+
 export interface Project {
   Id: string;
   UserId: string;
@@ -35,14 +32,13 @@ const ListExpense = () => {
   useProjectData(101);
 
   const dispatch = useAppDispatch();
-  // Gọi useCustomHeaders trực tiếp trong thân component
   const { headersCustom } = useCustomHeaders();
   const error = useAppSelector((state) => state.noticeStore.notifiaction);
   const success = useAppSelector(
     (state) => state.noticeStore.notifiactionSuccess
   );
-  const campaignOption = useAppSelector(
-    (state) => state.CampaignStore.CampaignOption
+  const ProjectOption = useAppSelector(
+    (state) => state.ProjectStore.ProjectOption
   );
   const isShowNoticeError = useAppSelector(
     (state) => state.noticeStore.isShowNotice
@@ -57,39 +53,60 @@ const ListExpense = () => {
 
   /// filter
   const [search, setTextSearch] = useState("");
-
   const setSearch = (e: string) => {
     setTextSearch(e);
     dispatch(searchAction.setCurrentPageIndexST(1));
   };
-  const dropData = useAppSelector((state) => state.searchStore.dropString);
+  const dropData = useAppSelector(
+    (state) => state.searchStore.MultiDropStrings
+  );
 
-  // Trạng thái để lưu trữ các tùy chọn đã chọn
-  const [SelectedCampain, setSelectedCampain] = useState<string[]>([]);
-
-  const setMultiCampaignDrop = (selectedOptions: optionType[]) => {
-    const selectedValues = selectedOptions.map((option) => option.label);
-    setSelectedCampain(selectedValues);
-    dispatch(searchAction.setFilterMultiDrop(selectedOptions)); // Lưu tất cả các tùy chọn
-    dispatch(searchAction.setCurrentPageIndexST(1)); // Đặt lại trang
+  //fetchdata
+  const [fetched, setFetched] = useState(false);
+  const needToFetch = () => {
+    if (isShowNoticeSuccess === true) {
+      setFetched((e) => !e);
+    }
   };
+  useEffect(() => {
+    if (fetched) {
+      refetch();
+      setFetched(false); // Reset after fetching
+    }
+  }, [fetched]);
+  useEffect(() => {
+    needToFetch();
+    setTimeout(() => {
+      dispatch(noticeActions.setNotification(null));
+      dispatch(noticeActions.setIsShowNotice(false));
+      dispatch(noticeActions.setNotificationSuccess(null));
+      dispatch(noticeActions.setIsShowNoticeSuccess(false));
+    }, 10000);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isShowNoticeError, isShowNoticeSuccess]);
+  // Trạng thái để lưu trữ các tùy chọn đã chọn
+  const [SelectedCampaign, setSelectedCampaign] = useState<string[]>([]);
 
+  // Hàm xử lý khi chọn nhiều tùy chọn từ Select
+  const setMultiCampaignDrop = (selectedValues: string[]) => {
+    setSelectedCampaign(selectedValues);
+    const selectedOptions = selectedValues.map((value) => ({
+      value,
+      label: ProjectOption.find((opt) => opt.value === value)?.label || value,
+    }));
+    dispatch(searchAction.setFilterMultiDrop(selectedOptions));
+
+    dispatch(searchAction.setCurrentPageIndexST(1));
+  };
+  // console.log("dữ liệu lọc", dropData);
   const { TotalCount, refetch, ListExpense } = useExpenseData(11);
-  // useDataCampaignOption();
-  //pagination
-  const [windowDimensions, setWindowDimensions] = useState({
-    width: window.innerWidth,
-    height: window.innerHeight,
-  });
-  const AmountDataPerPage = Math.floor((windowDimensions.height - 240) / 55);
   const currentPageIndex = useAppSelector(
     (state) => state.searchStore.currentPageIndexST
   );
-  //modal
+
+  // Modal
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const handleOpenAdd = () => {
-    setIsOpen(true);
-  };
+
   return (
     <div className="ListProject-Container">
       <div
@@ -108,7 +125,7 @@ const ListExpense = () => {
           showError={isShowNoticeError}
         />
       </div>
-      <div className="content"> List Expense</div>
+      <div className="content">List Expense</div>
       <div className="filter-container">
         <div className="search-dropdown">
           <div className="dropdown-container-campaign">
@@ -121,20 +138,22 @@ const ListExpense = () => {
             </div>
 
             <div className="dropdown-area">
-              <MultiDropDown
-                options={campaignOption}
-                onChange={setMultiCampaignDrop}
-                selected={
-                  dropData
-                    ? [
-                        {
-                          value: dropData.label,
-                          label: dropData.label,
-                        },
-                      ]
-                    : []
-                }
-                placeHolder={"Select campaign"}
+              <Select
+                mode="multiple" // Chọn nhiều tùy chọn
+                showSearch // Hiển thị thanh tìm kiếm
+                placeholder="Select project"
+                style={{ width: 500, height: 34, borderRadius: 8 }} // Đặt chiều rộng cố định
+                maxTagCount={4} // Giới hạn số tag hiển thị (2 tag, còn lại hiển thị "+X more")
+                maxTagTextLength={10} // Giới hạn độ dài mỗi tag để tránh tràn
+                options={ProjectOption} // Danh sách tùy chọn từ Redux
+                onChange={setMultiCampaignDrop} // Xử lý khi chọn
+                value={SelectedCampaign} // Giá trị đã chọn
+                filterOption={(input, option) =>
+                  (option?.label ?? "")
+                    .toLowerCase()
+                    .includes(input.toLowerCase())
+                } // Lọc tùy chọn dựa trên label
+                dropdownStyle={{ minWidth: 200 }} // Đặt chiều rộng tối thiểu cho dropdown
               />
             </div>
           </div>
@@ -146,9 +165,7 @@ const ListExpense = () => {
                   <Plus size={18} color="white" />
                 </div>
               }
-              onClick={() => {
-                setIsOpen(true);
-              }}
+              onClick={() => setIsOpen(true)}
               className="btn"
             />
             <Button
@@ -157,9 +174,7 @@ const ListExpense = () => {
                   <FileText size={18} color="white" />
                 </div>
               }
-              onClick={() => {
-                setIsOpen(true);
-              }}
+              onClick={() => setIsOpen(true)}
               className="btn"
             />
           </div>
@@ -174,7 +189,7 @@ const ListExpense = () => {
             needNo={true}
             idSelect="id"
             editField="status"
-            dataTabletype="Expense"
+            dataTabletype="expense"
             needDelete={true}
             needEdit={true}
           />
