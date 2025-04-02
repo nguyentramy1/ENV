@@ -2,12 +2,14 @@ import { useEffect, useState } from "react";
 import { apiService } from "../../../../AxiosConfig/apiService";
 import { setTokenHeader } from "../../../../AxiosConfig/axiosConfig";
 import { apiResponse, UserProfile } from "../../../../AxiosConfig/DataType";
+import { useDispatch } from "react-redux";
+import { noticeActions } from "../../../../Reduxs/Notification/Notification";
 
 const useUserProfile = (id: string) => {
   const [profile, setProfile] = useState<UserProfile | undefined>(undefined); // Đổi Profile thành profile (theo quy ước)
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
-
+  const dispatch = useDispatch();
   const fetchDetailsUserProfile = async () => {
     setTokenHeader(sessionStorage.getItem("token")); // Thiết lập token
     try {
@@ -23,6 +25,12 @@ const useUserProfile = (id: string) => {
       }
     } catch (err) {
       setError("Error fetching UserProfile details");
+      let message = "Error fetching User Profile details!";
+      if (error && typeof error === "object" && "message" in error) {
+        message = (error as Error).message;
+      }
+      dispatch(noticeActions.setNotification(message));
+      dispatch(noticeActions.setIsShowNotice(true));
     } finally {
       setLoading(false);
     }

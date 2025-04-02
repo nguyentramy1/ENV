@@ -15,6 +15,7 @@ import NoticeSuccess from "../../../Components/Notification/SuccessAlert/NoticeS
 import { noticeActions } from "../../../Reduxs/Notification/Notification";
 import { searchAction } from "../../../Reduxs/FilterTable/SearchSlice";
 import FormUpdateReport from "./Form/FormUpdateReport";
+import DeleteWarning from "../../../Components/WarningForm/deleteWarning";
 
 const ProjectReport = () => {
   const dispatch = useAppDispatch();
@@ -52,6 +53,7 @@ const ProjectReport = () => {
   const id = useAppSelector((state) => state.CurrentProjectInforStore.id);
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [isEdit, setIsEdit] = useState<boolean>(false);
+  const [IsDelete, setIsDelete] = useState<boolean>(false);
   const ownerId = useAppSelector(
     (state) => state.CurrentProjectInforStore.OwnerID
   );
@@ -61,6 +63,7 @@ const ProjectReport = () => {
   const handleCloseModal = () => {
     setIsOpen(false);
     setIsEdit(false);
+    setIsDelete(false);
   };
 
   const getFileUrl = (avatar?: string) => {
@@ -117,6 +120,7 @@ const ProjectReport = () => {
     }, 10000);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isShowNoticeError, isShowNoticeSuccess]);
+
   return (
     <div className="ProjectReport-container">
       <div
@@ -182,15 +186,19 @@ const ProjectReport = () => {
               className="btn"
             />
           )}
-          <Button
-            label={
-              <div className="icon-add" title="Edit project">
-                <Trash2 size={18} color="red" />
-              </div>
-            }
-            onClick={() => {}}
-            className="btn"
-          />
+          {ProjectMediaData && (
+            <Button
+              label={
+                <div className="icon-add" title="Edit project">
+                  <Trash2 size={18} color="red" />
+                </div>
+              }
+              onClick={() => {
+                setIsDelete(true);
+              }}
+              className="btn"
+            />
+          )}
         </div>
       </div>
 
@@ -239,6 +247,16 @@ const ProjectReport = () => {
           onClose={handleCloseModal}
           refetch={refetch}
           id={ProjectMediaData?.id ?? ""}
+        />,
+        document.body
+      )}
+      {ReactDOM.createPortal(
+        <DeleteWarning
+          isOpen={IsDelete}
+          onClose={handleCloseModal}
+          dataType={"report"}
+          id={ProjectMediaData?.id ?? ""}
+          refetch={() => window.location.reload()}
         />,
         document.body
       )}

@@ -1,14 +1,17 @@
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Card from "../../../Components/Card/Card";
 import Input from "../../../Components/Input/Input";
 import useProjects from "./useProjects";
 import Pagination from "../../../Components/Pagination/Pagination";
 import "./ProjectPage.scss";
+import { useAppDispatch, useAppSelector } from "../../../store";
+import { noticeActions } from "../../../Reduxs/Notification/Notification";
 
 const PAGE_SIZE = 12; // Số lượng dự án trên mỗi trang
 
 const ProjectPage = () => {
+  const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { projects, loading, error, refetch } = useProjects();
   const [searchTerm, setSearchTerm] = useState("");
@@ -43,7 +46,24 @@ const ProjectPage = () => {
     startIndex,
     startIndex + PAGE_SIZE
   );
+  const isShowNoticeError = useAppSelector(
+    (state) => state.noticeStore.isShowNotice
+  );
+  const isShowNoticeSuccess = useAppSelector(
+    (state) => state.noticeStore.isShowNoticeSuccess
+  );
+  const handleCloseNotice = () => {
+    dispatch(noticeActions.setIsShowNotice(false));
+    dispatch(noticeActions.setIsShowNoticeSuccess(false));
+  };
 
+  useEffect(() => {
+    if (isShowNoticeError || isShowNoticeSuccess) {
+      setTimeout(() => {
+        handleCloseNotice();
+      }, 3000);
+    }
+  }, [isShowNoticeError, isShowNoticeSuccess]);
   return (
     <div className="project-page">
       <div className="project-header">

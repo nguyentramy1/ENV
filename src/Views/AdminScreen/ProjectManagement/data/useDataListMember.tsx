@@ -7,12 +7,14 @@ import {
 } from "../../../../AxiosConfig/DataType";
 import { useAppSelector } from "../../../../store";
 import { useDispatch } from "react-redux";
+import { noticeActions } from "../../../../Reduxs/Notification/Notification";
 
 const useListMemberData = (pagesize: number, idProject: string) => {
   const dispatch = useDispatch();
   const [ListMemberData, setListMemberData] = useState<Participant[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [TotalCount, setTotalCount] = useState<number>();
   const currentPageIndex = useAppSelector(
     (state) => state.searchStore.currentPageIndexST
   );
@@ -27,6 +29,7 @@ const useListMemberData = (pagesize: number, idProject: string) => {
           ParticipantProject[]
         >;
       if (response?.statusCode === "Success" && response.data) {
+        // setTotalCount(response.data);
         // Tìm project tương ứng với idProject
         const project = response.data.find(
           (proj) => proj.projectId === idProject
@@ -42,6 +45,10 @@ const useListMemberData = (pagesize: number, idProject: string) => {
       }
     } catch (err) {
       setError("Error fetching participant list");
+      dispatch(
+        noticeActions.setNotification("Error fetching participant list")
+      );
+      dispatch(noticeActions.setIsShowNotice(true));
     } finally {
       setLoading(false);
     }

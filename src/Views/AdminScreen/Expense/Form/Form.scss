@@ -32,10 +32,10 @@
       border-radius: 16px;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
       max-width: 100%;
-      width: 360px;
+      width: 320px;
       transition: transform 0.3s ease;
-      top: 125px;
-      height: 250px;
+      padding: 20px; // Thêm padding để nội dung không sát viền
+      height: auto; // Đảm bảo height tự động
 
       &.open {
         transform: translateY(-100px);
@@ -48,11 +48,11 @@
       h1 {
         font-size: 18px;
         color: #1cb4a2;
-        padding: 0px;
-        padding-left: 20px;
+        padding-left: 0; // Điều chỉnh padding nếu cần
         font-size: 30px;
-        margin: 10px;
+        margin: 0 0 20px 0; // Thêm margin dưới để cách form
       }
+
       .form-container {
         display: flex;
         flex-direction: column;
@@ -60,8 +60,6 @@
         .infor-project {
           font-size: 14px;
           font-weight: 600;
-          margin: 20px;
-          margin-left: 30px;
           max-width: 200px;
           .project-logo {
             max-width: 200px;
@@ -77,10 +75,10 @@
           flex-direction: column;
           justify-content: flex-start;
           max-height: none;
-          margin-left: 30px;
+          margin-left: 10px;
           .input-colum {
             display: flex;
-            justify-content: flex-start;
+            justify-content: center;
             flex-direction: column;
             .item-input {
               h2 {
@@ -89,7 +87,7 @@
                 align-items: center;
                 font-size: 14px;
                 font-weight: 600;
-                margin: 2px;
+                margin: 2px 0;
               }
               .input-container {
                 height: 30px;
@@ -135,49 +133,17 @@
               }
             }
           }
-
-          .item-input-description {
-            .description {
-              max-width: 927px;
-              h2 {
-                display: flex;
-                justify-content: start;
-                align-items: center;
-                font-size: 14px;
-                font-weight: 600;
-                margin: 2px;
-              }
-              .input-container {
-                height: 134px;
-                width: 478px;
-                .search-icon {
-                  display: none;
-                }
-                textarea {
-                  font-family: "Manrope", sans-serif;
-                  height: 124px;
-                  width: 470px;
-                  border: none;
-                  &:focus {
-                    border: none; // Đảm bảo không bị viền bên trong
-                    outline: none;
-                  }
-                }
-              }
-            }
-          }
         }
       }
 
       .form-btn {
         display: flex;
-        justify-content: end;
+        justify-content: flex-end; // Đổi thành flex-end để nút nằm bên phải
         align-items: center;
         gap: 8px;
-        position: absolute;
-        bottom: 0;
-        right: 0;
-        margin: 20px;
+        margin-top: 20px; // Thêm margin trên để cách form-container
+        margin-right: 5px;
+
         .btn-exit {
           width: 100px;
           background-color: #ffffff;

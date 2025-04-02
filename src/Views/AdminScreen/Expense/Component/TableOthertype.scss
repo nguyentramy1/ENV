@@ -26,7 +26,7 @@
       padding: 10px 15px; // Thêm padding cho td
       // Sử dụng chiều rộng phần trăm
       color: #001f2d;
-      width: fit-content;
+      width: 100%;
     }
 
     .table-header {
@@ -54,9 +54,8 @@
         }
         td {
           border-bottom: 1px solid #ddd;
-          // Nếu bạn muốn áp dụng trực tiếp lên span bên trong td
           span {
-            display: inline-block; // Đảm bảo span hoạt động như một khối
+            display: inline-block;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;

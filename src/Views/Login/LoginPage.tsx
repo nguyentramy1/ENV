@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./LoginPage.scss";
 import Logo from "../../Assets/Image/logo.png";
 import Input from "../../Components/Input/Input";
@@ -15,6 +15,9 @@ import { profileActions } from "../../Reduxs/UserInfor/ProfileSlice";
 import { useDispatch } from "react-redux";
 import { apiResponse, DataLoginType } from "../../AxiosConfig/DataType";
 import { jwtDecode } from "jwt-decode";
+import { noticeActions } from "../../Reduxs/Notification/Notification";
+import { useAppSelector } from "../../store";
+import NoticeSuccess from "../../Components/Notification/SuccessAlert/NoticeSuccess";
 
 const LoginPage: React.FC = () => {
   const navigate = useNavigate();
@@ -75,12 +78,14 @@ const LoginPage: React.FC = () => {
       sessionStorage.setItem("refreshToken", response.data.refreshToken);
       dispatch(authActions.setAuth(true));
       dispatch(authActions.setInfo(info));
+      dispatch(noticeActions.setNotificationSuccess("Login successful"));
+      dispatch(noticeActions.setIsShowNoticeSuccess(true));
     } catch (error: unknown | string) {
       // Kiểm tra kiểu dữ liệu của error
       if (error instanceof Error) {
         setError(error.message);
       } else {
-        setError(error ? (error as unknown as string) : "Lỗi không xác định");
+        setError(error ? (error as unknown as string) : "Something went wrong");
       }
       setShowError(true);
       setTimeout(() => {
@@ -91,6 +96,23 @@ const LoginPage: React.FC = () => {
     }
     setLoading(false);
   };
+  const success = useAppSelector(
+    (state) => state.noticeStore.notifiactionSuccess
+  );
+  const isShowNoticeSuccess = useAppSelector(
+    (state) => state.noticeStore.isShowNoticeSuccess
+  );
+  const handleCloseNotice = () => {
+    dispatch(noticeActions.setIsShowNotice(false));
+    dispatch(noticeActions.setIsShowNoticeSuccess(false));
+  };
+  useEffect(() => {
+    if (showError || isShowNoticeSuccess) {
+      setTimeout(() => {
+        handleCloseNotice();
+      }, 3000);
+    }
+  }, [showError, isShowNoticeSuccess]);
   const handleNavigate = () => {
     navigate("/signup"); // Điều hướng đến trang "/new-route"
   };
@@ -102,6 +124,13 @@ const LoginPage: React.FC = () => {
             <Loading />
           </div>
         )}
+      </div>
+      <div className={`notice-success `}>
+        <NoticeSuccess
+          successNotice={success ? success : ""}
+          onClose={handleCloseNotice}
+          showError={isShowNoticeSuccess}
+        />
       </div>
       <div className={`notice-error`}>
         <NoticeError

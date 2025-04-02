@@ -66,7 +66,7 @@ const MyProject = () => {
     if (isShowNoticeError || isShowNoticeSuccess) {
       setTimeout(() => {
         handleCloseNotice();
-      }, 5000);
+      }, 3000);
     }
   }, [isShowNoticeError, isShowNoticeSuccess]);
 

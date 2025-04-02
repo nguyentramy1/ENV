@@ -337,8 +337,8 @@ export const apiService = {
     });
   },
   //ExpenseDetail
-  getListExpensiveDetail: (data: { pageIndex: number; pageSize: number }) => {
-    return API.post("/api/ExpenseDetail/filter", data);
+  getListExpensiveDetail: () => {
+    return API.get(`/api/ExpenseDetail/listExpenseDetail`);
   },
   addExpenseDetail: (data: {
     unitPrice: number;
@@ -353,27 +353,21 @@ export const apiService = {
   getOneExpenseDetail: (id: string) => {
     return API.get(`/api/ExpenseDetail/${id}`);
   },
-  DeleteExpenseDetail: (id: string, expenseId: string) => {
-    const params = expenseId ? { expenseId } : {};
-    return API.delete(`/api/ExpenseDetail/delete/${id}`, { params });
+  DeleteExpenseDetail: (id: string) => {
+    return API.delete(`/api/ExpenseDetail/delete/${id}`);
   },
   editExpenseDetail: (
-    id: string,
+    expenseDetailId: string,
     data: {
-      id: string;
       unitPrice: number;
       quantity: number;
       item: string;
       unit: string;
       totalPrice: number;
       expenseId: string;
-    },
-    expenseDetailId: string
+    }
   ) => {
-    const params = expenseDetailId ? { expenseDetailId } : {};
-    return API.put(`/api/Expense/edit/${id}`, data, {
-      params,
-    });
+    return API.put(`/api/Expense/edit/${expenseDetailId}`, data);
   },
   //Participant
   getListParticipant: (data: { pageIndex: number; pageSize: number }) => {
@@ -514,6 +508,6 @@ export const apiService = {
     });
   },
   DeleteProjectMedia: (projectMediaId: string) => {
-    return API.delete(`/api/ProjectMedia/${projectMediaId}`);
+    return API.delete(`/api/ProjectMedia/delete/${projectMediaId}`);
   },
 };

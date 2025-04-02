@@ -36,7 +36,7 @@ const useApproveParticipant = (
 
       dispatch(
         noticeActions.setNotificationSuccess(
-          "Edit participant status successfully"
+          "Update participant status successfully"
         )
       );
       dispatch(noticeActions.setIsShowNoticeSuccess(true));
@@ -47,7 +47,11 @@ const useApproveParticipant = (
         message = (error as Error).message;
       }
       setError(message);
-      dispatch(noticeActions.setNotification(message));
+      dispatch(
+        noticeActions.setNotification(
+          message ?? "Update participant status failed"
+        )
+      );
       dispatch(noticeActions.setIsShowNotice(true));
     } finally {
       setLoading(false);

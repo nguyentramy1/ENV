@@ -2,7 +2,6 @@ import React from "react";
 import Button from "../../Components/Button/Button";
 import { apiResponse, nullData } from "../../AxiosConfig/DataType";
 import { apiService } from "../../AxiosConfig/apiService";
-import { setTokenHeader } from "../../AxiosConfig/axiosConfig";
 import { useDispatch } from "react-redux";
 import { noticeActions } from "../../Reduxs/Notification/Notification";
 import "./DeleteForm.scss";
@@ -12,9 +11,16 @@ type Props = {
   isOpen: boolean;
   dataType?: string; //bảng lương || khác
   id: string;
+  refetch?: () => void;
 };
 
-const Warning: React.FC<Props> = ({ onClose, isOpen, dataType, id }) => {
+const Warning: React.FC<Props> = ({
+  onClose,
+  isOpen,
+  dataType,
+  id,
+  refetch,
+}) => {
   const dispatch = useDispatch(); // Sử dụng useDispatch để gọi action
 
   const handleOnchange = () => {
@@ -25,13 +31,16 @@ const Warning: React.FC<Props> = ({ onClose, isOpen, dataType, id }) => {
       deleteProject();
     } else if (dataType === "expense") {
       DeleteExpense();
+    } else if (dataType === "report") {
+      DeleteReport();
+    } else if (dataType === "expensedetail") {
+      DeleteExpenseDetail();
     }
-
-    onClose();
   };
 
   const deleteProject = async () => {
     try {
+      dispatch(loadingActions.setloading(true));
       const response = (await apiService.DeleteProject(
         id
       )) as unknown as apiResponse<nullData>;
@@ -47,14 +56,16 @@ const Warning: React.FC<Props> = ({ onClose, isOpen, dataType, id }) => {
     } catch (error) {
       console.error("Error:", error);
       // Sử dụng type assertion cho error
-      dispatch(noticeActions.setNotification("Fail"));
+      dispatch(noticeActions.setNotification("Delete project failed"));
       dispatch(noticeActions.setIsShowNotice(true));
     } finally {
       dispatch(loadingActions.setloading(false));
+      onClose();
     }
   };
   const DeleteCampaign = async () => {
     try {
+      dispatch(loadingActions.setloading(true));
       const response = (await apiService.DeleteCampaign(
         id
       )) as unknown as apiResponse<nullData>;
@@ -70,12 +81,16 @@ const Warning: React.FC<Props> = ({ onClose, isOpen, dataType, id }) => {
     } catch (error) {
       console.error("Error:", error);
       // Sử dụng type assertion cho error
-      dispatch(noticeActions.setNotification("Fail"));
+      dispatch(noticeActions.setNotification("Delete campaign failed"));
+      dispatch(noticeActions.setIsShowNotice(true));
     } finally {
+      dispatch(loadingActions.setloading(false));
+      onClose();
     }
   };
   const DeleteExpense = async () => {
     try {
+      dispatch(loadingActions.setloading(true));
       const response = (await apiService.DeleteExpense(
         id
       )) as unknown as apiResponse<nullData>;
@@ -91,8 +106,69 @@ const Warning: React.FC<Props> = ({ onClose, isOpen, dataType, id }) => {
     } catch (error) {
       console.error("Error:", error);
       // Sử dụng type assertion cho error
-      dispatch(noticeActions.setNotification("Fail"));
+      dispatch(noticeActions.setNotification("Delete expense failed"));
+      dispatch(noticeActions.setIsShowNotice(true));
     } finally {
+      dispatch(loadingActions.setloading(false));
+      onClose();
+    }
+  };
+  const DeleteExpenseDetail = async () => {
+    try {
+      dispatch(loadingActions.setloading(true));
+      const response = (await apiService.DeleteExpenseDetail(
+        id
+      )) as unknown as apiResponse<nullData>;
+      if (!response) {
+        throw new Error("Network response was not ok");
+      }
+      onClose();
+      // Gọi action để hiển thị thông báo
+      dispatch(
+        noticeActions.setNotificationSuccess(
+          "Delete expense detail successfully !"
+        )
+      );
+      dispatch(noticeActions.setIsShowNoticeSuccess(true));
+    } catch (error) {
+      console.error("Error:", error);
+      // Sử dụng type assertion cho error
+      dispatch(noticeActions.setNotification("Delete expense detail failed"));
+      dispatch(noticeActions.setIsShowNotice(true));
+    } finally {
+      dispatch(loadingActions.setloading(false));
+      onClose();
+    }
+  };
+  const DeleteReport = async () => {
+    try {
+      dispatch(loadingActions.setloading(true));
+      const response = (await apiService.DeleteProjectMedia(
+        id
+      )) as unknown as apiResponse<nullData>;
+      if (!response) {
+        throw new Error("Network response was not ok");
+      }
+
+      // Gọi action để hiển thị thông báo
+      dispatch(
+        noticeActions.setNotificationSuccess(
+          "Delete project report successfully !"
+        )
+      );
+      dispatch(noticeActions.setIsShowNoticeSuccess(true));
+      if (refetch) {
+        console.log("Refetching data...");
+        refetch(); // Gọi refetch sau khi xóa thành công
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      // Sử dụng type assertion cho error
+      dispatch(noticeActions.setNotification("Delete project report failed"));
+      dispatch(noticeActions.setIsShowNotice(true));
+    } finally {
+      dispatch(loadingActions.setloading(false));
+      onClose();
     }
   };
 

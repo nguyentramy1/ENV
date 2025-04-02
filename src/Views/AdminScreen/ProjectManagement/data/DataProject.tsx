@@ -2,11 +2,14 @@ import { useEffect, useState } from "react";
 import { apiService } from "../../../../AxiosConfig/apiService"; // Nhập dịch vụ API
 import { setTokenHeader } from "../../../../AxiosConfig/axiosConfig"; // Nhập hàm để thiết lập token
 import { apiResponse, Project } from "../../../../AxiosConfig/DataType";
+import { useDispatch } from "react-redux";
+import { noticeActions } from "../../../../Reduxs/Notification/Notification";
 
 const useOneProjectData = (id: string) => {
   const [ProjectData, setProjectData] = useState<Project>();
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const dispatch = useDispatch();
   const fetchDetailsProject = async () => {
     setTokenHeader(sessionStorage.getItem("token")); // Thiết lập token
     try {
@@ -22,6 +25,8 @@ const useOneProjectData = (id: string) => {
       setError("Error fetching project details");
     } finally {
       setLoading(false);
+      // dispatch(noticeActions.setNotification("Failed to load project details"));
+      // dispatch(noticeActions.setIsShowNotice(true));
     }
   };
   useEffect(() => {

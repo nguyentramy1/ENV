@@ -8,6 +8,7 @@ import {
 import { useAppSelector } from "../../../../store";
 import { useDispatch } from "react-redux";
 import { ProjectAction } from "../../../../Reduxs/OptionDropdown/ProjectSlice";
+import { noticeActions } from "../../../../Reduxs/Notification/Notification";
 
 const useProjectData = (pagesize: number) => {
   const dispatch = useDispatch();
@@ -42,6 +43,12 @@ const useProjectData = (pagesize: number) => {
       }
     } catch (err) {
       setError("Error fetching projectlist");
+      let message = "Error fetching projectlist";
+      if (error && typeof error === "object" && "message" in error) {
+        message = (error as Error).message;
+      }
+      dispatch(noticeActions.setNotification(message));
+      dispatch(noticeActions.setIsShowNotice(true));
     } finally {
       setLoading(false);
     }

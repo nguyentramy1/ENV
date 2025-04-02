@@ -8,16 +8,20 @@ import Input from "../../../Components/Input/Input";
 import NoticeError from "../../../Components/Notification/ErrorAlert/NoticeError";
 import NoticeSuccess from "../../../Components/Notification/SuccessAlert/NoticeSuccess";
 import { noticeActions } from "../../../Reduxs/Notification/Notification";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { searchAction } from "../../../Reduxs/FilterTable/SearchSlice";
 import Pagination from "../../../Components/Pagination/Pagination-nonFunc";
 import Button from "../../../Components/Button/Button";
 import { Plus, FileText } from "lucide-react";
-import { useCustomHeaders } from "./data/CustomHeader";
+import { useCustomHeaders, useExpenseDetailHeader } from "./data/CustomHeader";
 import useExpenseData from "./data/DataListExpense";
 import useProjectData from "../ProjectManagement/data/DataListProject";
 import FormAdd from "./Form/FormAdd";
 import ReactDOM from "react-dom";
+import { CurrentProjectInforActions } from "../../../Reduxs/CurrenlyProjectInfor/InforCurrentProjectSlice";
+import useExpenseDetailData from "./data/DataListExpenseDetail";
+import useListExpenseDetail from "./data/DataListExpenseDetail";
+import FormAddExpenseDetail from "./Form/FormAddDetail";
 export interface Project {
   Id: string;
   UserId: string;
@@ -29,12 +33,49 @@ export interface Project {
   Status: string;
 }
 
-const ListExpense = () => {
+const ExpenseDetail = () => {
   useProjectData(101);
-
   const dispatch = useAppDispatch();
+  // Hàm lấy dữ liệu từ sessionStorage
+  const getProjectInfoFromSessionStorage = () => {
+    try {
+      const serializedState = sessionStorage.getItem("currentExpense");
+      if (serializedState === null) {
+        return null; // Không có dữ liệu
+      }
+      return JSON.parse(serializedState); // Chuyển chuỗi JSON về object
+    } catch (e) {
+      console.error("Lỗi khi lấy dữ liệu từ sessionStorage:", e);
+      return null;
+    }
+  };
+  // Khôi phục dữ liệu từ sessionStorage khi component mount
+  useEffect(() => {
+    const projectInfo = getProjectInfoFromSessionStorage();
+    if (projectInfo) {
+      dispatch(CurrentProjectInforActions.setExpenseId(projectInfo.ExpenseId));
+      dispatch(
+        CurrentProjectInforActions.setExpenseProjectId(projectInfo.ProjectId)
+      );
+      dispatch(
+        CurrentProjectInforActions.setExpenseTitle(projectInfo.ExpenseTitle)
+      );
+      // console.log("Đã khôi phục từ sessionStorage:", projectInfo);
+    }
+  }, [dispatch]);
+
+  //lấy dữ liệu từ currentprojectinfor
+  const ExpenseId = useAppSelector(
+    (state) => state.CurrentProjectInforStore.ExpenseId
+  );
+  const ExpenseTitle = useAppSelector(
+    (state) => state.CurrentProjectInforStore.ExpenseTitle
+  );
+  const ProejctId = useAppSelector(
+    (state) => state.CurrentProjectInforStore.ExpenseProjectId
+  );
   // Gọi useCustomHeaders trực tiếp trong thân component
-  const { headersCustom } = useCustomHeaders();
+  const { headersCustom } = useExpenseDetailHeader();
   const error = useAppSelector((state) => state.noticeStore.notifiaction);
   const success = useAppSelector(
     (state) => state.noticeStore.notifiactionSuccess
@@ -72,7 +113,7 @@ const ListExpense = () => {
     dispatch(searchAction.setCurrentPageIndexST(1)); // Đặt lại trang
   };
 
-  const { TotalCount, refetch, ListExpense } = useExpenseData(11);
+  const { refetch, ListExpenseDetail } = useListExpenseDetail(11, ExpenseId);
   // useDataCampaignOption();
   //pagination
 
@@ -84,6 +125,36 @@ const ListExpense = () => {
   const handleOpenAdd = () => {
     setIsOpen(true);
   };
+  //fetchdata
+  const [fetched, setFetched] = useState(false);
+  const needToFetch = () => {
+    if (isShowNoticeSuccess === true) {
+      setFetched((e) => !e);
+    }
+  };
+  useEffect(() => {
+    if (fetched) {
+      refetch();
+      setFetched(false); // Reset after fetching
+    }
+  }, [fetched]);
+  useEffect(() => {
+    needToFetch();
+    setTimeout(() => {
+      dispatch(noticeActions.setNotification(null));
+      dispatch(noticeActions.setIsShowNotice(false));
+      dispatch(noticeActions.setNotificationSuccess(null));
+      dispatch(noticeActions.setIsShowNoticeSuccess(false));
+    }, 10000);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isShowNoticeError, isShowNoticeSuccess]);
+  useEffect(() => {
+    if (isShowNoticeError || isShowNoticeSuccess) {
+      setTimeout(() => {
+        handleCloseNotice();
+      }, 3000);
+    }
+  }, [isShowNoticeError, isShowNoticeSuccess]);
   return (
     <div className="ListProject-Container">
       <div
@@ -102,7 +173,10 @@ const ListExpense = () => {
           showError={isShowNoticeError}
         />
       </div>
-      <div className="content"> List Expense</div>
+      <div className="content">
+        {" "}
+        List Expense Detail - Expense of {ExpenseTitle}
+      </div>
       <div className="filter-container">
         <div className="search-dropdown">
           <div className="dropdown-container-campaign">
@@ -111,24 +185,6 @@ const ListExpense = () => {
                 onChange={setSearch}
                 placeHolder="Find..."
                 value={search}
-              />
-            </div>
-
-            <div className="dropdown-area">
-              <MultiDropDown
-                options={campaignOption}
-                onChange={setMultiCampaignDrop}
-                selected={
-                  dropData
-                    ? [
-                        {
-                          value: dropData.label,
-                          label: dropData.label,
-                        },
-                      ]
-                    : []
-                }
-                placeHolder={"Select campaign"}
               />
             </div>
           </div>
@@ -162,13 +218,13 @@ const ListExpense = () => {
       <div className="table-area">
         <div className="wrap-table">
           <Table
-            data={ListExpense}
+            data={ListExpenseDetail}
             headers={headersCustom}
             amountDataPerPage={11}
             needNo={true}
             idSelect="id"
             editField="status"
-            dataTabletype="Expense"
+            dataTabletype="expensedetail"
             needDelete={true}
             needEdit={true}
           />
@@ -176,16 +232,17 @@ const ListExpense = () => {
       </div>
       <div className="wrap-pagination">
         <Pagination
-          totalData={TotalCount ?? 0}
+          totalData={1}
           AmountDataPerPage={11}
           currentPageIndex={currentPageIndex}
           refresh={refetch}
         />
       </div>
       {ReactDOM.createPortal(
-        <FormAdd
+        <FormAddExpenseDetail
           isOpen={isOpen}
           onClose={() => setIsOpen(false)}
+          ExpenseId={ExpenseId}
           refetch={refetch}
         />,
         document.body
@@ -194,4 +251,4 @@ const ListExpense = () => {
   );
 };
 
-export default ListExpense;
+export default ExpenseDetail;
