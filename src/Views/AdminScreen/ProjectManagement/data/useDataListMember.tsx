@@ -14,6 +14,7 @@ const useListMemberData = (pagesize: number, idProject: string) => {
   const [ListMemberData, setListMemberData] = useState<Participant[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [TotalCount, setTotalCount] = useState<number>();
   const currentPageIndex = useAppSelector(
     (state) => state.searchStore.currentPageIndexST
   );
@@ -28,6 +29,7 @@ const useListMemberData = (pagesize: number, idProject: string) => {
           ParticipantProject[]
         >;
       if (response?.statusCode === "Success" && response.data) {
+        // setTotalCount(response.data);
         // Tìm project tương ứng với idProject
         const project = response.data.find(
           (proj) => proj.projectId === idProject

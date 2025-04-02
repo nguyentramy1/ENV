@@ -25,8 +25,8 @@ const useOneProjectData = (id: string) => {
       setError("Error fetching project details");
     } finally {
       setLoading(false);
-      dispatch(noticeActions.setNotification("Failed to load project details"));
-      dispatch(noticeActions.setIsShowNotice(true));
+      // dispatch(noticeActions.setNotification("Failed to load project details"));
+      // dispatch(noticeActions.setIsShowNotice(true));
     }
   };
   useEffect(() => {

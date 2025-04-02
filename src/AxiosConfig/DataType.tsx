@@ -123,6 +123,19 @@ export interface Expense {
   total: number;
   title: string;
 }
+export interface ListExpenseDetail {
+  expenseId: string;
+  listExpenseDetails: ExpenseDetail[];
+}
+export interface ExpenseDetail {
+  id: string;
+  unitPrice: number;
+  quantity: number;
+  item: string;
+  unit: string;
+  totalPrice: number;
+  expenseId: string;
+}
 export interface ProjectMedia {
   id: string;
   reportFiles: [];

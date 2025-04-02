@@ -59,17 +59,19 @@ const FormUpdateReport: React.FC<Props> = ({
         throw new Error("Network response was not ok");
       }
 
-      dispatch(noticeActions.setNotificationSuccess("Add Report successfully"));
+      dispatch(
+        noticeActions.setNotificationSuccess("Update Report successfully")
+      );
       dispatch(noticeActions.setIsShowNoticeSuccess(true));
       refetch();
     } catch (error) {
       console.error("Error message:", error);
-      let message = "Error!";
+      let message = "Update report failed!";
       if (error && typeof error === "object" && "message" in error) {
         message = (error as Error).message;
       }
-      dispatch(noticeActions.setNotification(message));
-      dispatch(noticeActions.setIsShowNotice(true));
+      // dispatch(noticeActions.setNotification(message));
+      // dispatch(noticeActions.setIsShowNotice(true));
     } finally {
       ClosedModal();
     }
@@ -110,6 +112,10 @@ const FormUpdateReport: React.FC<Props> = ({
     setDescription(ReportData?.description ?? "");
     setProjectId(ReportData?.projectId ?? "");
   }, [id, isOpen]);
+
+  //loading in redux
+  const loading = useAppSelector((state) => state.loadingStore.isLoading);
+
   return (
     <div className="Noti">
       <div
@@ -167,10 +173,10 @@ const FormUpdateReport: React.FC<Props> = ({
               className="btn-exit"
             />
             <Buttons
-              label="Save"
+              label={`${loading ? "Waiting..." : "Save"}`}
               onClick={handleOnchange}
               className="btn-delete"
-              dis={!title.trim()}
+              dis={!title.trim() || loading}
             />
           </div>
         </div>

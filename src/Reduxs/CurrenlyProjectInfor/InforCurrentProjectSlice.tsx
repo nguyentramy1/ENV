@@ -4,12 +4,18 @@ interface CurrentProject {
   id: string;
   name: string;
   OwnerID: string;
+  ExpenseId: string;
+  ExpenseProjectId: string;
+  ExpenseTitle: string;
 }
 
 const initialState: CurrentProject = {
   id: "",
   name: "",
   OwnerID: "",
+  ExpenseId: "",
+  ExpenseProjectId: "",
+  ExpenseTitle: "",
 };
 
 const CurrentProjectInforSlice = createSlice({
@@ -24,6 +30,16 @@ const CurrentProjectInforSlice = createSlice({
     },
     setOwner: (state, action: PayloadAction<string>) => {
       state.OwnerID = action.payload;
+    },
+
+    setExpenseId: (state, action: PayloadAction<string>) => {
+      state.ExpenseId = action.payload;
+    },
+    setExpenseTitle: (state, action: PayloadAction<string>) => {
+      state.ExpenseTitle = action.payload;
+    },
+    setExpenseProjectId: (state, action: PayloadAction<string>) => {
+      state.ExpenseProjectId = action.payload;
     },
   },
 });

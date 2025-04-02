@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "./Welcome.scss";
 import Button from "../../Components/Button/Button";
 import { useNavigate } from "react-router-dom";
@@ -28,6 +28,14 @@ const Welcome = () => {
     dispatch(noticeActions.setIsShowNotice(false));
     dispatch(noticeActions.setIsShowNoticeSuccess(false));
   };
+  // Xử lý hiển thị thông báo và tự động tắt sau 10s
+  useEffect(() => {
+    if (isShowNoticeError || isShowNoticeSuccess) {
+      setTimeout(() => {
+        handleCloseNotice();
+      }, 3000);
+    }
+  }, [isShowNoticeError, isShowNoticeSuccess]);
 
   return (
     <div className="Welcome-container">

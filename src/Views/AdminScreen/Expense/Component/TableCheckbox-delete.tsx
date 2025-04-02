@@ -6,6 +6,7 @@ import { Edit, Trash2 } from "lucide-react";
 import DeleteWarning from "../../../../Components/WarningForm/deleteWarning";
 import ReactDOM from "react-dom";
 import FormUpdateExpense from "../Form/FormUpdate";
+import FormUpdateExpenseDetail from "../Form/FormUpdateExpenseDetail";
 
 export interface headerType<T = any> {
   label: React.ReactNode;
@@ -46,7 +47,7 @@ const Table: React.FC<Props> = ({
   );
   const [IsDelete, setIsDelete] = useState<boolean>(false);
   const [isEdit, setIsEdit] = useState<boolean>(false);
-  const [isPending, setIsPending] = useState<boolean>(false);
+  const [isEditDetail, setisEditDetail] = useState<boolean>(false);
   const [isApproveMem, setIsApproveMem] = useState<boolean>(false);
   const [IdEdit, setIdEdit] = useState<string>("");
 
@@ -64,7 +65,11 @@ const Table: React.FC<Props> = ({
     if (id && id !== "") {
       // console.log("id để update", id);
       setIdEdit(id);
-      setIsEdit(true);
+      if (dataTabletype == "expensedetail") {
+        setisEditDetail(true);
+      } else {
+        setIsEdit(true);
+      }
     } else {
       console.error("ID bị thiếu!");
     }
@@ -74,7 +79,7 @@ const Table: React.FC<Props> = ({
     setCurrentIdToDelete(null);
     setIsDelete(false);
     setIsEdit(false);
-    setIsPending(false);
+    setisEditDetail(false);
     setIsApproveMem(false);
   };
 
@@ -200,6 +205,14 @@ const Table: React.FC<Props> = ({
       {ReactDOM.createPortal(
         <FormUpdateExpense
           isOpen={isEdit}
+          onClose={handleCloseModal}
+          id={IdEdit ?? ""}
+        />,
+        document.body
+      )}
+      {ReactDOM.createPortal(
+        <FormUpdateExpenseDetail
+          isOpen={isEditDetail}
           onClose={handleCloseModal}
           id={IdEdit ?? ""}
         />,

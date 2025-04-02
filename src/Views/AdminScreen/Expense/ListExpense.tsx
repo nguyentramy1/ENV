@@ -106,6 +106,14 @@ const ListExpense = () => {
 
   // Modal
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  // Xử lý hiển thị thông báo và tự động tắt sau 10s
+  useEffect(() => {
+    if (isShowNoticeError || isShowNoticeSuccess) {
+      setTimeout(() => {
+        handleCloseNotice();
+      }, 5000);
+    }
+  }, [isShowNoticeError, isShowNoticeSuccess]);
 
   return (
     <div className="ListProject-Container">
@@ -168,7 +176,7 @@ const ListExpense = () => {
               onClick={() => setIsOpen(true)}
               className="btn"
             />
-            <Button
+            {/* <Button
               label={
                 <div className="icon-export" title="Export project">
                   <FileText size={18} color="white" />
@@ -176,7 +184,7 @@ const ListExpense = () => {
               }
               onClick={() => setIsOpen(true)}
               className="btn"
-            />
+            /> */}
           </div>
         </div>
       </div>

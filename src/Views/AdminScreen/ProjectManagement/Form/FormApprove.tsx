@@ -185,8 +185,8 @@ const FormPending: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
       if (error && typeof error === "object" && "message" in error) {
         message = (error as Error).message;
       }
-      dispatch(noticeActions.setNotification(message));
-      dispatch(noticeActions.setIsShowNotice(true));
+      // dispatch(noticeActions.setNotification(message));
+      // dispatch(noticeActions.setIsShowNotice(true));
     } finally {
       refetch();
       ClosedModal();

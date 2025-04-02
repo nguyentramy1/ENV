@@ -23,10 +23,10 @@ const useOneExpenseData = (id: string) => {
       if (response?.statusCode && response.data) {
         setExpenseData(response.data);
       } else {
-        throw new Error(response?.message || "Failed to load Expense details");
+        throw new Error(response?.message || "Failed to load Expense ");
       }
     } catch (err) {
-      setError("Error fetching Expense details");
+      setError("Error fetching Expense ");
     } finally {
       setLoading(false);
       dispatch(loadingActions.setloading(false));
