@@ -1,0 +1,35 @@
+.report-card {
+  max-width: 250px;
+  border: 1px solid #ddd;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: #fff;
+  transition: transform 0.3s ease-in-out;
+
+  .report-title {
+    color: #47e5a8;
+    font-size: 18px;
+    white-space: nowrap; // Ngăn xuống dòng
+    overflow: hidden; // Ẩn phần vượt quá kích thước
+    text-overflow: ellipsis; // Hiển thị dấu "..."
+    max-width: 100%; // Đảm bảo không vượt quá kích thước card
+    display: block;
+  }
+
+  .report-description {
+    font-size: 14px;
+    color: #7f8c8d;
+  }
+
+  .report-link {
+    display: block;
+    margin-top: 10px;
+    color: #3498db;
+    text-decoration: none;
+  }
+
+  .no-report {
+    font-size: 12px;
+    color: red;
+  }
+}

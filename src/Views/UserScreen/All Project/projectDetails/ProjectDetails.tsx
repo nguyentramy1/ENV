@@ -1,6 +1,6 @@
 import "./ProjectDetails.scss";
 import Button from "../../../../Components/Button/Button";
-import { useLocation } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 import useOneProjectData from "../../../AdminScreen/ProjectManagement/data/DataProject";
 import imgDefaul from "../../img/Group 2411.svg";
 import { useAppDispatch, useAppSelector } from "../../../../store";
@@ -37,9 +37,10 @@ const ProjectDetails = () => {
   }, [isShowNoticeError, isShowNoticeSuccess]);
 
   const location = useLocation();
+  const { ProjectId } = useParams();
   const userId = useAppSelector((state) => state.ProfileStore.userId);
   const { project } = location.state || { project: "null" };
-  const { ProjectData } = useOneProjectData(project.id || "");
+  const { ProjectData } = useOneProjectData(ProjectId || "");
   const [isApplying, setIsApplying] = useState(false);
   const [hasApplied, setHasApplied] = useState(false); // Kiểm tra user đã apply chưa
 

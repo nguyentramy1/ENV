@@ -19,6 +19,7 @@ import ProjectReport from "../Views/AdminScreen/ProjectManagement/ProjectReport"
 import ListMyProject from "../Views/AdminScreen/MyProject/ListMyProject";
 import ParticipantProject from "../Views/UserScreen/All Project/ParticipantProject/ParticipantProject";
 import ExpenseDetail from "../Views/AdminScreen/Expense/ExpenseDetail";
+import Reportlist from "../Views/UserScreen/ProjectReport/Reportlist";
 const routerManage = () => {
   const routerAdmin = [
     {
@@ -113,7 +114,6 @@ const routerManage = () => {
       path: "/Comingsoon",
       element: <ComingSoon />,
     },
-    ,
     {
       path: "/Home",
       element: <Home />,
@@ -137,6 +137,10 @@ const routerManage = () => {
     {
       path: "/ParticipantProject/:UserId",
       element: <ParticipantProject />,
+    },
+    {
+      path: "/ProjectResult",
+      element: <Reportlist />,
     },
   ];
 
