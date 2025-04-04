@@ -8,6 +8,7 @@ interface CardProps {
     title: string;
     logo: string;
     startDate: string;
+    campaignTitle?: string;
     endDate: string;
     address: string;
   };
@@ -36,7 +37,7 @@ const Card: React.FC<CardProps> = ({ project, onClick }) => {
         />
       </div>
       <h3>{project.title || "Không có tiêu đề"}</h3>
-      <p>Campaign: {"Không có chiến dịch"}</p>
+      <p>Campaign: {project.campaignTitle || "Không có chiến dịch"}</p>
       <p>Address: {project.address || "Không có địa chỉ"}</p>
       <p>
         StartDate: {formatDate(project.startDate)} - EndDate:{" "}
