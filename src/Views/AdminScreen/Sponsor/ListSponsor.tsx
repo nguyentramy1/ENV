@@ -7,12 +7,10 @@ import NoticeSuccess from "../../../Components/Notification/SuccessAlert/NoticeS
 import { noticeActions } from "../../../Reduxs/Notification/Notification";
 import { useEffect, useState } from "react";
 import { searchAction } from "../../../Reduxs/FilterTable/SearchSlice";
-import Pagination from "../../../Components/Pagination/Pagination-nonFunc";
 import Button from "../../../Components/Button/Button";
 import { Plus, FileText } from "lucide-react";
 import { useCustomHeaders } from "./data/CustomHeader";
 import useSponsorData from "./data/DataListSponsor";
-import useProjectData from "../ProjectManagement/data/DataListProject";
 import FormAdd from "./Form/FormAdd";
 import ReactDOM from "react-dom";
 import PaginationSearch from "../../../Components/Pagination/Pagination-SearchFunc";
@@ -31,8 +29,6 @@ export interface Project {
 }
 
 const ListSponsor = () => {
-  useProjectData(101);
-
   const dispatch = useAppDispatch();
   const { headersCustom } = useCustomHeaders();
   const error = useAppSelector((state) => state.noticeStore.notifiaction);
@@ -82,8 +78,8 @@ const ListSponsor = () => {
     dispatch(searchAction.setCurrentPageIndexST(e));
   };
   const pageData = filterMultiData.slice(
-    (currentPageIndex ? currentPageIndex - 1 : 0) * 10,
-    currentPageIndex ? currentPageIndex * 10 : 10
+    (currentPageIndex ? currentPageIndex - 1 : 0) * 11,
+    currentPageIndex ? currentPageIndex * 11 : 11
   );
 
   // Modal
@@ -171,7 +167,7 @@ const ListSponsor = () => {
           <Table
             data={pageData}
             headers={headersCustom}
-            amountDataPerPage={10}
+            amountDataPerPage={11}
             needNo={true}
             idSelect="id"
             editField="status"
@@ -184,7 +180,7 @@ const ListSponsor = () => {
       <div className="wrap-pagination">
         <PaginationSearch
           totalData={filterMultiData.length} // Dùng độ dài dữ liệu đã lọc
-          AmountDataPerPage={10}
+          AmountDataPerPage={11}
           currentPageIndex={currentPageIndex}
           onPageChange={setCurrentPageIndex}
         />
