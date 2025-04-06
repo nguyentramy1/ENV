@@ -4,7 +4,6 @@ import Table from "./Component/TableCheckbox-delete";
 import { useCustomHeaders } from "./Data/useCustomHeader";
 import { useAppDispatch, useAppSelector } from "../../../store";
 import { optionType } from "../../../Components/FieldDropDown/Dropdown/Dropdown-multi";
-import Input from "../../../Components/Input/Input";
 import NoticeError from "../../../Components/Notification/ErrorAlert/NoticeError";
 import NoticeSuccess from "../../../Components/Notification/SuccessAlert/NoticeSuccess";
 import { noticeActions } from "../../../Reduxs/Notification/Notification";
@@ -19,7 +18,9 @@ import { fixedStatusXCampaign } from "../FixData";
 import useDataListCampaign from "./Data/useDataListCampaign";
 import DatePicker from "antd/es/date-picker";
 import dayjs from "dayjs";
-import customParseFormat from "dayjs/plugin/customParseFormat";
+import { Input, Select } from "antd";
+import PaginationSearch from "../../../Components/Pagination/Pagination-SearchFunc";
+const { Search } = Input;
 
 const ListCampaign = () => {
   const dispatch = useAppDispatch();
@@ -39,51 +40,114 @@ const ListCampaign = () => {
     dispatch(noticeActions.setIsShowNoticeSuccess(false));
   };
   const { ListCampaign, refetch, TotalCount } = useDataListCampaign(11);
-  /// filter
-  const [search, setTextSearch] = useState("");
-
-  const setSearch = (e: string) => {
-    setTextSearch(e);
-    dispatch(searchAction.setCurrentPageIndexST(1));
-  };
-
-  // Trạng thái để lưu trữ các tùy chọn đã chọn
+  /// Filter
+  const campaignOption = useAppSelector(
+    (state) => state.CampaignStore.CampaignOption
+  );
+  const [inputValue, setInputValue] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [SelectedCampaign, setSelectedCampaign] = useState<string[]>([]);
   const [SelectedStartDate, setSelectedStartDate] = useState<string | null>(
     null
   );
   const [SelectedEndDate, setSelectedEndDate] = useState<string | null>(null);
-  const [Status, setStatus] = useState<optionType | null>(null);
-  // Hàm xử lý khi chọn ngày
-  const handleEndDateChange = (date: any) => {
-    if (date) {
-      // Định dạng ngày thành chuỗi, ví dụ "DD/MM/YYYY"
-      const formattedDate = date.format("DD/MM/YYYY");
-      setSelectedEndDate(formattedDate);
-      //   console.log(formattedDate);
-    } else {
-      setSelectedEndDate(null); // Nếu người dùng xóa ngày
-    }
+  const [SelectedStatus, setSelectedStatus] = useState<string[]>([]); // Thay đổi kiểu từ optionType sang string
+
+  const handleSearch = (value: string) => {
+    setSearchTerm(value);
+    dispatch(searchAction.setCurrentPageIndexST(1));
   };
-  dayjs.extend(customParseFormat);
+
+  const setMultiCampaignDrop = (selectedValues: string[]) => {
+    setSelectedCampaign(selectedValues);
+    dispatch(searchAction.setCurrentPageIndexST(1));
+  };
+
+  const handleStatusChange = (value: string[]) => {
+    setSelectedStatus(value);
+    dispatch(searchAction.setCurrentPageIndexST(1));
+  };
+
   const parseDate = (dateString: string | null) => {
     return dateString ? dayjs(dateString, "DD/MM/YYYY") : null;
   };
 
   const handleStartDateChange = (date: any) => {
     if (date) {
-      // Định dạng ngày thành chuỗi, ví dụ "DD/MM/YYYY"
       const formattedDate = date.format("DD/MM/YYYY");
       setSelectedStartDate(formattedDate);
-      //   console.log(formattedDate);
+      dispatch(searchAction.setCurrentPageIndexST(1));
     } else {
-      setSelectedStartDate(null); // Nếu người dùng xóa ngày
+      setSelectedStartDate(null);
     }
   };
 
-  //pagination
+  const handleEndDateChange = (date: any) => {
+    if (date) {
+      const formattedDate = date.format("DD/MM/YYYY");
+      setSelectedEndDate(formattedDate);
+      dispatch(searchAction.setCurrentPageIndexST(1));
+    } else {
+      setSelectedEndDate(null);
+    }
+  };
 
+  // Lọc dữ liệu dựa trên tất cả các filter
+  const filterMultiData = ListCampaign.filter((a) => {
+    // Lọc theo searchTerm
+    const term = searchTerm.trim().toLowerCase();
+    const matchesTitle =
+      !searchTerm || (a.title && a.title.toLowerCase().includes(term));
+    const matchescontactNumber =
+      !searchTerm ||
+      (a.contactNumber && a.contactNumber.toLowerCase().includes(term));
+    const matchesprojectAmount =
+      !searchTerm ||
+      (a.projectAmount && a.projectAmount.toString().includes(term));
+    const matchesmainOwner =
+      !searchTerm || (a.mainOwner && a.mainOwner.toLowerCase().includes(term));
+
+    // Lọc theo StartDate (ISO 8601 so với DD/MM/YYYY)
+    const matchesStartDate =
+      !SelectedStartDate ||
+      dayjs(a.startDate).isSame(
+        dayjs(SelectedStartDate, "DD/MM/YYYY"),
+        "day"
+      ) ||
+      dayjs(a.startDate).isAfter(dayjs(SelectedStartDate, "DD/MM/YYYY"), "day");
+
+    // Lọc theo EndDate (ISO 8601 so với DD/MM/YYYY)
+    const matchesEndDate =
+      !SelectedEndDate ||
+      dayjs(a.endDate).isSame(dayjs(SelectedEndDate, "DD/MM/YYYY"), "day") ||
+      dayjs(a.endDate).isBefore(dayjs(SelectedEndDate, "DD/MM/YYYY"), "day");
+
+    // Lọc theo Status
+    const matchesStatus =
+      SelectedStatus.length === 0 ||
+      SelectedStatus.includes(a.status.toString());
+    console.log("númatts", SelectedStatus);
+
+    // Kết hợp tất cả các điều kiện
+    return (
+      (matchesTitle ||
+        matchescontactNumber ||
+        matchesprojectAmount ||
+        matchesmainOwner) &&
+      matchesStartDate &&
+      matchesEndDate &&
+      matchesStatus
+    );
+  });
+
+  // Pagination
   const currentPageIndex = useAppSelector(
     (state) => state.searchStore.currentPageIndexST
+  );
+
+  const pageData = filterMultiData.slice(
+    (currentPageIndex ? currentPageIndex - 1 : 0) * 11,
+    currentPageIndex ? currentPageIndex * 11 : 11
   );
 
   //fetchdata
@@ -143,10 +207,12 @@ const ListCampaign = () => {
         <div className="search-dropdown">
           <div className="dropdown-container-campaign">
             <div className="search-text-campaign">
-              <Input
-                onChange={setSearch}
-                placeHolder="Find..."
-                value={search}
+              <Search
+                placeholder="Find..."
+                value={inputValue}
+                onChange={(e) => setInputValue(e.target.value)}
+                onSearch={handleSearch}
+                enterButton="Search"
               />
             </div>
             <div className="dropdown-area">
@@ -166,11 +232,22 @@ const ListCampaign = () => {
               />
             </div>
             <div className="dropdown-area">
-              <DropDownField
+              <Select
+                mode="multiple"
+                showSearch
+                placeholder="Select campaign"
+                style={{ width: 300, height: 34, borderRadius: 8 }}
+                maxTagCount={2}
+                maxTagTextLength={10}
                 options={fixedStatusXCampaign}
-                onChange={setStatus}
-                selected={Status?.label}
-                placeHolder={"Status"}
+                onChange={setSelectedStatus}
+                value={SelectedStatus}
+                filterOption={(input, option) =>
+                  (option?.label ?? "")
+                    .toLowerCase()
+                    .includes(input.toLowerCase())
+                }
+                dropdownStyle={{ minWidth: 200 }}
               />
             </div>
           </div>
@@ -200,7 +277,7 @@ const ListCampaign = () => {
       <div className="table-area">
         <div className="wrap-table">
           <Table
-            data={ListCampaign} // Đảm bảo luôn là mảng
+            data={pageData} // Đảm bảo luôn là mảng
             headers={headersCustom}
             amountDataPerPage={11}
             needNo={false}
