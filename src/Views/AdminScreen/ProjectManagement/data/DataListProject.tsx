@@ -10,7 +10,7 @@ import { useDispatch } from "react-redux";
 import { ProjectAction } from "../../../../Reduxs/OptionDropdown/ProjectSlice";
 import { noticeActions } from "../../../../Reduxs/Notification/Notification";
 
-const useProjectData = (pagesize: number) => {
+const useProjectData = (pageSize?: number, pageIndex?: number) => {
   const dispatch = useDispatch();
   const [ProjectData, setProjectData] = useState<ProjectList>([]);
   const [TotalCount, setTotalCount] = useState<number>();
@@ -19,14 +19,17 @@ const useProjectData = (pagesize: number) => {
   const currentPageIndex = useAppSelector(
     (state) => state.searchStore.currentPageIndexST
   );
-  const fetchProjectList = async (data: {
-    pageIndex: number;
-    pageSize: number;
+  const fetchProjectList = async (data?: {
+    pageIndex?: number;
+    pageSize?: number;
   }) => {
     try {
       setLoading(true);
+      // Nếu không có data hoặc data rỗng, vẫn gọi API
+      const params = data || {}; // Nếu data undefined thì dùng object rỗng
+
       const response = (await apiService.getListProject(
-        data
+        params
       )) as unknown as apiResponse<ResponeProjectList<ProjectList>>;
 
       if (response?.statusCode && response.data) {
@@ -54,14 +57,21 @@ const useProjectData = (pagesize: number) => {
     }
   };
 
+  // Gọi fetchProjectList khi mount hoặc khi pageIndex/pageSize thay đổi
   useEffect(() => {
     fetchProjectList({
-      pageIndex: currentPageIndex ? currentPageIndex : 1,
-      pageSize: pagesize,
+      pageIndex: pageIndex, // Có thể là undefined
+      pageSize: pageSize, // Có thể là undefined
     });
-  }, [currentPageIndex]); // Gọi một lần khi component mount
+  }, [pageIndex, pageSize]);
+
+  // Hàm refetch
   const refetch = () =>
-    fetchProjectList({ pageIndex: currentPageIndex || 1, pageSize: pagesize });
+    fetchProjectList({
+      pageIndex: pageIndex,
+      pageSize: pageSize,
+    });
+
   return {
     TotalCount,
     ProjectData,
