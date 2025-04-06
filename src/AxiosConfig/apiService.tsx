@@ -21,7 +21,7 @@ export const apiService = {
     return API.post("/api/AdminAuthen/signUp", data);
   },
   // Project
-  getListProject: (data: { pageIndex: number; pageSize: number }) => {
+  getListProject: (data: { pageIndex?: number; pageSize?: number }) => {
     return API.post("/api/Project/filter", data);
   },
   addproject: (data: {
@@ -213,7 +213,7 @@ export const apiService = {
     });
   },
   //Campaign
-  getListCampaign: (data: { pageIndex: number; pageSize: number }) => {
+  getListCampaign: (data: { pageIndex?: number; pageSize?: number }) => {
     return API.post("/api/Campaign/filter", data);
   },
   getCampaign: (id: string) => {
@@ -251,7 +251,7 @@ export const apiService = {
     return API.delete(`/api/Campaign/${id}`);
   },
   //UserProfile
-  getListUserProfile: (data: { pageIndex: number; pageSize: number }) => {
+  getListUserProfile: (data: { pageIndex?: number; pageSize?: number }) => {
     return API.post("/api/UserProfile/filter", data);
   },
   getUserProfile: (id: string) => {
@@ -312,7 +312,7 @@ export const apiService = {
   },
 
   //expense
-  getListExpensive: (data: { pageIndex: number; pageSize: number }) => {
+  getListExpensive: (data: { pageIndex?: number; pageSize?: number }) => {
     return API.post("/api/Expense/filter", data);
   },
   addExpense: (data: { projectId: string; total: number }) => {
@@ -370,7 +370,7 @@ export const apiService = {
     return API.put(`/api/Expense/edit/${expenseDetailId}`, data);
   },
   //Participant
-  getListParticipant: (data: { pageIndex: number; pageSize: number }) => {
+  getListParticipant: (data: { pageIndex?: number; pageSize?: number }) => {
     return API.post("/api/Participant/filter", data);
   },
   getOneParticipant: (id: string) => {
@@ -416,7 +416,7 @@ export const apiService = {
   },
 
   //Media
-  getListProjectMedia: (data: { pageIndex: number; pageSize: number }) => {
+  getListProjectMedia: (data: { pageIndex?: number; pageSize?: number }) => {
     return API.post("/api/ProjectMedia/filter", data);
   },
   getOneProjectMedia: (id: string) => {
@@ -512,7 +512,7 @@ export const apiService = {
   },
 
   //sponsor
-  getListSponsor: (data: { pageIndex: number; pageSize: number }) => {
+  getListSponsor: (data: { pageIndex?: number; pageSize?: number }) => {
     return API.post("/api/Sponsor/filter", data);
   },
   getSponsor: (id: string) => {
