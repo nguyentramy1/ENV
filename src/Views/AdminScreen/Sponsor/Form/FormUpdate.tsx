@@ -171,7 +171,7 @@ const FormUpdateSponsor: React.FC<Props> = ({ onClose, isOpen, id }) => {
           <div className="form-btn">
             <Button label="Cancel" onClick={ClosedModal} className="btn-exit" />
             <Button
-              label="Add"
+              label="Save"
               onClick={handleOnchange}
               className="btn-delete"
               dis={!SelectedContributeType || !Name}
