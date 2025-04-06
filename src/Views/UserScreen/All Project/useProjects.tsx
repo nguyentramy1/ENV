@@ -3,62 +3,50 @@ import { apiService } from "../../../AxiosConfig/apiService";
 
 interface Project {
   id: string;
-  title: string;
-  logo: string;
-  startDate: string;
-  endDate: string;
-  address: string;
+  title: string; // Tiêu đề
+  logo: string; // Logo
+  startDate: string; // Ngày bắt đầu
+  endDate: string; // Ngày kết thúc
+  address: string; // Địa chỉ
 }
 
-const PAGE_SIZE = 12;
+const PAGE_SIZE = 12; // Số lượng dự án trên mỗi trang
 
 const useProjects = () => {
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
+  const [projects, setProjects] = useState<Project[]>([]); // Danh sách dự án
+  const [loading, setLoading] = useState(true); // Trạng thái đang tải
+  const [error, setError] = useState<string | null>(null); // Lỗi nếu có
 
-  const fetchAllProjects = async () => {
-    setLoading(true);
+  const fetchAllProjects = async (
+    pageIndex?: number, // Tham số tùy chọn
+    pageSize?: number // Tham số tùy chọn
+  ) => {
+    setLoading(true); // Bắt đầu tải
     try {
-      let allProjects: Project[] = [];
-      let pageIndex = 1;
-      let total = 1;
+      const response = await apiService.getActiveProjects({
+        pageIndex: pageIndex || undefined, // Nếu không truyền thì để undefined
+        pageSize: pageSize || undefined, // Nếu không truyền thì để undefined
+      });
 
-      do {
-        const response = await apiService.getActiveProjects(
-          pageIndex,
-          PAGE_SIZE
-        );
-
-        if (response.data && response.data.items) {
-          allProjects = [...allProjects, ...response.data.items];
-          total = response.data.totalPages || 1;
-        }
-
-        pageIndex++;
-      } while (pageIndex <= total);
-
-      setProjects(allProjects);
-      setTotalPages(total);
+      if (response.data && response.data.items) {
+        setProjects(response.data.items); // Cập nhật danh sách dự án
+      }
     } catch {
-      setError("Không thể tải danh sách dự án.");
+      setError("Không thể tải danh sách dự án."); // Thông báo lỗi
     } finally {
-      setLoading(false);
+      setLoading(false); // Kết thúc tải
     }
   };
 
   useEffect(() => {
-    fetchAllProjects();
+    fetchAllProjects(); // Gọi hàm không truyền tham số khi mount
   }, []);
 
   return {
-    projects,
-    loading,
-    error,
-    totalPages,
-    refetch: fetchAllProjects,
+    projects, // Danh sách dự án
+    loading, // Trạng thái tải
+    error, // Lỗi
+    refetch: fetchAllProjects, // Hàm làm mới dữ liệu với tham số tùy chọn
   };
 };
 
