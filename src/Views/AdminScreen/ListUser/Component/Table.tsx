@@ -32,15 +32,23 @@ type Props = {
   needDetail?: boolean;
   needViewResult?: boolean;
 };
-
 const Dropdown: React.FC<{
   row: { [key: string]: any };
   header: headerType;
 }> = ({ row, header }) => {
-  const [statusValue, setStatusValue] = useState<number>(row[header.value]);
+  const [statusValue, setStatusValue] = useState<number>(
+    typeof row[header.value] === "number" ? row[header.value] : 0
+  );
   const [trigger, setTrigger] = useState<boolean>(false);
 
   const { refetch } = useUpdateUserStatus(row["id"], statusValue, trigger);
+
+  // Đồng bộ statusValue với row[header.value]
+  useEffect(() => {
+    setStatusValue(
+      typeof row[header.value] === "number" ? row[header.value] : 0
+    );
+  }, [row[header.value]]);
 
   useEffect(() => {
     if (trigger) {
@@ -51,11 +59,21 @@ const Dropdown: React.FC<{
 
   const handleChange = (value: number) => {
     if (value !== statusValue) {
-      // Chỉ trigger khi giá trị thay đổi
       setStatusValue(value);
       setTrigger(true); // Kích hoạt trigger để gọi API
     }
   };
+
+  // console.log(
+  //   "header.value",
+  //   header.value,
+  //   "status",
+  //   row["status"],
+  //   "email",
+  //   row["email"],
+  //   "statu",
+  //   row[header.value]
+  // );
 
   return (
     <div
@@ -76,12 +94,10 @@ const Dropdown: React.FC<{
           { value: 0, label: "Active" },
           { value: 1, label: "Inactive" },
         ]}
-        // disabled={statusValue != 0}
       />
     </div>
   );
 };
-
 const Table: React.FC<Props> = ({
   data,
   headers,

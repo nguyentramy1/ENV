@@ -85,6 +85,7 @@ export interface Participant {
   status: number;
   projectId: string;
   userId: string;
+  fullName: string;
 }
 export type apiResponseListData<T> = {
   items: T[];

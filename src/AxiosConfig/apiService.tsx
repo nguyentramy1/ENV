@@ -186,8 +186,10 @@ export const apiService = {
   },
   getProjectsByUser: (
     userId: string,
-    pageIndex?: number,
-    pageSize?: number
+
+    pageSize?: number,
+    pageIndex?: number
+
   ) => {
     const params = {
       pageIndex,

@@ -17,7 +17,7 @@ const FormReason: React.FC<Props> = ({ onClose, isOpen, onSave }) => {
   };
 
   const handleSave = () => {
-    onSave(Reason); // Gửi giá trị Reason ra ngoài
+    onSave(Reason.trim()); // Gửi giá trị Reason ra ngoài
     ClosedModal();
   };
 

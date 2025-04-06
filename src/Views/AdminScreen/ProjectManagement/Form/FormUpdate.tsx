@@ -92,7 +92,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
           c.label.toLocaleLowerCase().trim() ===
           ProjectData.campaignTitle?.toLocaleLowerCase().trim()
       );
-
+      // console.log("cam", foundCampaign, ProjectData.campaignTitle);
       const foundStatus = fixedStatusAdmin.find(
         (s) => s.label === statusLabels[ProjectData?.status]
       );
@@ -115,7 +115,9 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
         Status: foundStatus || null,
         Description: ProjectData.description || "",
         UserId: ProjectData.userId || "",
-        PreviewImage: ProjectData.logo || ImageBg,
+        PreviewImage: ProjectData.logo.includes("http")
+          ? ProjectData.logo
+          : ImageBg,
         GroupLink: ProjectData.groupLink || "",
         Member: ProjectData.member || 0,
         CampaignId: foundCampaign?.value.toString() || "",
@@ -250,16 +252,16 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
         data
       )) as unknown as apiResponse<nullData>;
       if (!response) {
-        throw new Error("Phản hồi mạng không ổn");
+        throw new Error("Network error");
       }
 
       dispatch(
-        noticeActions.setNotificationSuccess("Chỉnh sửa dự án thành công")
+        noticeActions.setNotificationSuccess("Update project sucessful")
       );
       dispatch(noticeActions.setIsShowNoticeSuccess(true));
     } catch (error) {
       console.error("Thông báo lỗi:", error);
-      let message = "Có lỗi xảy ra!";
+      let message = "Something went wrong!";
       if (error && typeof error === "object" && "message" in error) {
         message = (error as Error).message;
       }
@@ -353,12 +355,6 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                   </Button>
                 </Upload>
               </div>
-              {/* <div className="item">
-                ID: <span>{formData.Id}</span>
-              </div>
-              <div className="item">
-                User ID: <span>{formData.UserId}</span>
-              </div> */}
               <div className="item">
                 Member: <span>{formData.Member}</span>
               </div>
