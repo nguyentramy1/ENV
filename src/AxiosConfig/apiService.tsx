@@ -337,8 +337,8 @@ export const apiService = {
     });
   },
   //ExpenseDetail
-  getListExpensiveDetail: () => {
-    return API.get(`/api/ExpenseDetail/listExpenseDetail`);
+  getListExpensiveDetail: (id: string) => {
+    return API.get(`/api/ExpenseDetail/listExpenseDetail/${id}`);
   },
   addExpenseDetail: (data: {
     unitPrice: number;
@@ -509,5 +509,37 @@ export const apiService = {
   },
   DeleteProjectMedia: (projectMediaId: string) => {
     return API.delete(`/api/ProjectMedia/delete/${projectMediaId}`);
+  },
+
+  //sponsor
+  getListSponsor: (data: { pageIndex: number; pageSize: number }) => {
+    return API.post("/api/Sponsor/filter", data);
+  },
+  getSponsor: (id: string) => {
+    return API.get(`/api/Sponsor/${id}`);
+  },
+  addSponsor: (data: {
+    name: string;
+    contactInfo: string;
+    address: string;
+    contributeType: number;
+    notes: string;
+  }) => {
+    return API.post("/api/Sponsor/add", data);
+  },
+  editSponsor: (
+    id: string,
+    data: {
+      name: string;
+      contactInfo: string;
+      address: string;
+      contributeType: number;
+      notes: string;
+    }
+  ) => {
+    return API.put(`/api/Sponsor/edit/${id}`, data);
+  },
+  DeleteSponsor: (id: string) => {
+    return API.delete(`/api/Sponsor/${id}`);
   },
 };

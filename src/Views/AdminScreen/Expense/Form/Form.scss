@@ -7,8 +7,8 @@
     bottom: 0;
     background-color: rgba(0, 0, 0, 0.5);
     display: flex;
-    justify-content: center;
-    align-items: center;
+    justify-content: center; // Căn giữa ngang
+    align-items: center; // Căn giữa dọc
     z-index: 1000;
     width: 100%;
     visibility: hidden;
@@ -33,24 +33,25 @@
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
       max-width: 100%;
       width: 320px;
-      transition: transform 0.3s ease;
-      padding: 20px; // Thêm padding để nội dung không sát viền
-      height: auto; // Đảm bảo height tự động
+      padding: 20px;
+      height: auto;
+      transition: transform 0.3s ease, opacity 0.3s ease; // Thêm opacity cho animation mượt hơn
 
       &.open {
-        transform: translateY(-100px);
+        transform: scale(1); // Hiệu ứng mở nhẹ nhàng
+        opacity: 1;
       }
 
       &.close {
-        transform: translateY(100px);
+        transform: scale(0.9); // Hiệu ứng thu nhỏ khi đóng
+        opacity: 0;
       }
 
       h1 {
         font-size: 18px;
         color: #1cb4a2;
-        padding-left: 0; // Điều chỉnh padding nếu cần
         font-size: 30px;
-        margin: 0 0 20px 0; // Thêm margin dưới để cách form
+        margin: 0 0 20px 0;
       }
 
       .form-container {

@@ -1,15 +1,11 @@
 import React, { useState } from "react";
 import Button from "../../../../Components/Button/Button";
-import {
-  apiResponse,
-  nullData,
-  Option,
-} from "../../../../AxiosConfig/DataType";
+import { apiResponse, nullData } from "../../../../AxiosConfig/DataType";
 import { apiService } from "../../../../AxiosConfig/apiService";
 import { setTokenHeader } from "../../../../AxiosConfig/axiosConfig";
 import { useDispatch } from "react-redux";
 import { noticeActions } from "../../../../Reduxs/Notification/Notification";
-import "./Form.scss";
+// import "./Form.scss";
 import Input from "../../../../Components/Input/Input";
 import DropDownField, {
   optionType,
@@ -24,47 +20,56 @@ type Props = {
   isOpen: boolean;
   refetch: () => void;
 };
+// Định nghĩa interface cho Option
+interface Option {
+  value: number;
+  label: string;
+}
 
-const FormAddExpense: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
-  const ProjectOption = useAppSelector(
-    (state) => state.ProjectStore.ProjectOption
-  );
+const FormAddSponsor: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
+  const [Name, setName] = useState<string>("");
+  const [Address, setAddress] = useState("");
+  const [Contact, setContact] = useState("");
+  const [Note, setNote] = useState("");
+  const [SelectedContributeType, setSelectedContributeType] =
+    useState<Option | null>(null);
 
-  const [Total, setTotal] = useState<number | null>(null);
-  const [SelectedProject, setSelectedProject] = useState<Option | null>(null);
-
-  const setTotalText = (e: string) => {
-    const regex = /^[0-9]*$/; // Chỉ cho phép nhập số (0-9)
-    if (regex.test(e)) {
-      setTotal(e === "" ? null : Number(e));
-    }
-  };
+  // const setNameText = (e: string) => {
+  //   const regex = /^[0-9]*$/; // Chỉ cho phép nhập số (0-9)
+  //   if (regex.test(e)) {
+  //     setName(e === "" ? null : Number(e));
+  //   }
+  // };
   const dispatch = useDispatch(); // Sử dụng useDispatch để gọi action
 
   const handleOnchange = () => {
-    AddExpense();
-    console.log("addExpensedta ", data);
+    AddSponsor();
+    console.log("addSponsordta ", data);
   };
   const ClosedModal = () => {
-    setTotal(null); // Reset total
-    setSelectedProject(null); // Reset selectedProjectId
+    setName(""); // Reset Name
+    setSelectedContributeType(null); // Reset selectedContributeTypeId
     onClose();
   };
-
+  const contributeOptions: Option[] = [
+    { value: 0, label: "cash" },
+    { value: 1, label: "item" },
+    { value: 2, label: "service" },
+  ];
   const data = {
-    total: Total || 0,
-    projectId:
-      SelectedProject != null || SelectedProject != undefined
-        ? SelectedProject.toString()
-        : "",
+    name: Name,
+    contactInfo: Contact,
+    address: Address,
+    contributeType: SelectedContributeType?.value ?? 0,
+    notes: Note,
   };
 
-  const AddExpense = async () => {
+  const AddSponsor = async () => {
     setTokenHeader(sessionStorage.getItem("token"));
 
     try {
-      console.log("addExpensedta ", data);
-      const response = (await apiService.addExpense(
+      console.log("addSponsordta ", data);
+      const response = (await apiService.addSponsor(
         data
       )) as unknown as apiResponse<nullData>;
       if (!response) {
@@ -73,7 +78,7 @@ const FormAddExpense: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
 
       // Gọi action để hiển thị thông báo
       dispatch(
-        noticeActions.setNotificationSuccess("Add Expense successfully")
+        noticeActions.setNotificationSuccess("Add Sponsor successfully")
       );
       dispatch(noticeActions.setIsShowNoticeSuccess(true));
     } catch (error) {
@@ -100,29 +105,59 @@ const FormAddExpense: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
           className={`modal ${isOpen ? "open" : "close"}`}
           onClick={(e) => e.stopPropagation()}
         >
-          <h1>Add Expense</h1>
+          <h1>Add Sponsor</h1>
           <div className="form-container">
             <div className="form-input">
               <div className="input-colum">
                 <div className="item-input">
                   <h2>
-                    Project<span style={{ color: "red" }}>*</span>
+                    Contribute Type<span style={{ color: "red" }}>*</span>
                   </h2>
                   <Select
-                    value={SelectedProject}
+                    value={SelectedContributeType}
                     style={{ width: "300px" }}
-                    onChange={setSelectedProject}
-                    options={ProjectOption}
+                    onChange={setSelectedContributeType}
+                    options={contributeOptions}
                   />
                 </div>
                 <div className="item-input">
                   <h2>
-                    Total<span style={{ color: "red" }}>*</span>
+                    Name<span style={{ color: "red" }}>*</span>
                   </h2>
                   <Input
-                    onChange={setTotalText}
+                    onChange={(e) => setName(e)}
                     placeHolder=""
-                    value={Total !== null ? Total.toString() : ""}
+                    value={Name !== null ? Name.toString() : ""}
+                  />
+                </div>
+                <div className="item-input">
+                  <h2>
+                    Address<span style={{ color: "red" }}>*</span>
+                  </h2>
+                  <Input
+                    onChange={(e) => setAddress(e)}
+                    placeHolder=""
+                    value={Address !== null ? Address.toString() : ""}
+                  />
+                </div>
+                <div className="item-input">
+                  <h2>
+                    Contact<span style={{ color: "red" }}>*</span>
+                  </h2>
+                  <Input
+                    onChange={(e) => setContact(e)}
+                    placeHolder=""
+                    value={Contact !== null ? Contact.toString() : ""}
+                  />
+                </div>
+                <div className="item-input">
+                  <h2>
+                    Note<span style={{ color: "red" }}>*</span>
+                  </h2>
+                  <Input
+                    onChange={(e) => setNote(e)}
+                    placeHolder=""
+                    value={Note !== null ? Note.toString() : ""}
                   />
                 </div>
               </div>
@@ -135,7 +170,7 @@ const FormAddExpense: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
               label="Add"
               onClick={handleOnchange}
               className="btn-delete"
-              dis={!SelectedProject || !Total}
+              dis={!SelectedContributeType || !Name}
             />
           </div>
         </div>
@@ -144,4 +179,4 @@ const FormAddExpense: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
   );
 };
 
-export default FormAddExpense;
+export default FormAddSponsor;

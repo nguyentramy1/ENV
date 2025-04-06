@@ -8,13 +8,13 @@ import Input from "../../../Components/Input/Input";
 import NoticeError from "../../../Components/Notification/ErrorAlert/NoticeError";
 import NoticeSuccess from "../../../Components/Notification/SuccessAlert/NoticeSuccess";
 import { noticeActions } from "../../../Reduxs/Notification/Notification";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { searchAction } from "../../../Reduxs/FilterTable/SearchSlice";
 import Pagination from "../../../Components/Pagination/Pagination-nonFunc";
 import Button from "../../../Components/Button/Button";
 import { Plus, FileText } from "lucide-react";
 import { useCustomHeaders } from "./data/CustomHeader";
-import useExpenseData from "./data/DataListExpense";
+import useSponsorData from "./data/DataListSponsor";
 import useDataListCampaign from "../CampaignManagement/Data/useDataListCampaign";
 import useProjectData from "../ProjectManagement/data/DataListProject";
 import FormAdd from "./Form/FormAdd";
@@ -31,7 +31,7 @@ export interface Project {
   Status: string;
 }
 
-const ListExpense = () => {
+const ListSponsor = () => {
   useProjectData(101);
 
   const dispatch = useAppDispatch();
@@ -74,7 +74,7 @@ const ListExpense = () => {
     dispatch(searchAction.setCurrentPageIndexST(1)); // Đặt lại trang
   };
 
-  const { TotalCount, refetch, ListExpense } = useExpenseData(11);
+  const { TotalCount, refetch, ListSponsor } = useSponsorData(10);
   // useDataCampaignOption();
   //pagination
   const [windowDimensions, setWindowDimensions] = useState({
@@ -87,9 +87,39 @@ const ListExpense = () => {
   );
   //modal
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const handleOpenAdd = () => {
-    setIsOpen(true);
+
+  //fetchdata
+  const [fetched, setFetched] = useState(false);
+  const needToFetch = () => {
+    if (isShowNoticeSuccess === true) {
+      setFetched((e) => !e);
+    }
   };
+  useEffect(() => {
+    if (fetched) {
+      refetch();
+      setFetched(false); // Reset after fetching
+    }
+  }, [fetched]);
+  useEffect(() => {
+    needToFetch();
+    setTimeout(() => {
+      dispatch(noticeActions.setNotification(null));
+      dispatch(noticeActions.setIsShowNotice(false));
+      dispatch(noticeActions.setNotificationSuccess(null));
+      dispatch(noticeActions.setIsShowNoticeSuccess(false));
+    }, 10000);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isShowNoticeError, isShowNoticeSuccess]);
+
+  // Xử lý hiển thị thông báo và tự động tắt sau 10s
+  useEffect(() => {
+    if (isShowNoticeError || isShowNoticeSuccess) {
+      setTimeout(() => {
+        handleCloseNotice();
+      }, 5000);
+    }
+  }, [isShowNoticeError, isShowNoticeSuccess]);
   return (
     <div className="ListProject-Container">
       <div
@@ -108,7 +138,7 @@ const ListExpense = () => {
           showError={isShowNoticeError}
         />
       </div>
-      <div className="content"> List Expense</div>
+      <div className="content"> List Sponsor</div>
       <div className="filter-container">
         <div className="search-dropdown">
           <div className="dropdown-container-campaign">
@@ -117,24 +147,6 @@ const ListExpense = () => {
                 onChange={setSearch}
                 placeHolder="Find..."
                 value={search}
-              />
-            </div>
-
-            <div className="dropdown-area">
-              <MultiDropDown
-                options={campaignOption}
-                onChange={setMultiCampaignDrop}
-                selected={
-                  dropData
-                    ? [
-                        {
-                          value: dropData.label,
-                          label: dropData.label,
-                        },
-                      ]
-                    : []
-                }
-                placeHolder={"Select campaign"}
               />
             </div>
           </div>
@@ -168,13 +180,13 @@ const ListExpense = () => {
       <div className="table-area">
         <div className="wrap-table">
           <Table
-            data={ListExpense}
+            data={ListSponsor}
             headers={headersCustom}
-            amountDataPerPage={11}
+            amountDataPerPage={10}
             needNo={true}
             idSelect="id"
             editField="status"
-            dataTabletype="Expense"
+            dataTabletype="sponsor"
             needDelete={true}
             needEdit={true}
           />
@@ -183,7 +195,7 @@ const ListExpense = () => {
       <div className="wrap-pagination">
         <Pagination
           totalData={TotalCount ?? 0}
-          AmountDataPerPage={11}
+          AmountDataPerPage={10}
           currentPageIndex={currentPageIndex}
           refresh={refetch}
         />
@@ -200,4 +212,4 @@ const ListExpense = () => {
   );
 };
 
-export default ListExpense;
+export default ListSponsor;
