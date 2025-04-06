@@ -129,8 +129,9 @@ const fixedStatusXCampaign: Option[] = [
   { value: "1", label: "Completed" },
 ];
 const fixedStatusMember: Option[] = [
-  { value: "0", label: "active" },
-  { value: "1", label: "deactive" },
+  { value: "0", label: "pendding" },
+  { value: "1", label: "Accepted" },
+  { value: "2", label: "Rejected" },
 ];
 const fixedStatusReject: Option[] = [{ value: "3", label: "Rejected" }];
 

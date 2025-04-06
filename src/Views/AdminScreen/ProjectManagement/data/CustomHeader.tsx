@@ -214,38 +214,38 @@ export const useCustomHeaders = (
     },
   ];
   const headersMember: headerType<Participant>[] = [
+    // {
+    //   label: "ID",
+    //   value: "id",
+    //   render: (e: Participant) => (
+    //     <span
+    //       style={{
+    //         width: "139px",
+    //         display: "block",
+    //         padding: "5px",
+    //       }}
+    //     >
+    //       {e.id}
+    //     </span>
+    //   ),
+    // },
+    // {
+    //   label: "Project ID",
+    //   value: "ProjectID",
+    //   render: (e: Participant) => (
+    //     <span
+    //       style={{
+    //         width: "139px",
+    //         display: "block",
+    //       }}
+    //     >
+    //       {e.projectId}
+    //     </span>
+    //   ),
+    // },
     {
-      label: "ID",
-      value: "id",
-      render: (e: Participant) => (
-        <span
-          style={{
-            width: "139px",
-            display: "block",
-            padding: "5px",
-          }}
-        >
-          {e.id}
-        </span>
-      ),
-    },
-    {
-      label: "Project ID",
-      value: "ProjectID",
-      render: (e: Participant) => (
-        <span
-          style={{
-            width: "139px",
-            display: "block",
-          }}
-        >
-          {e.projectId}
-        </span>
-      ),
-    },
-    {
-      label: "UserID",
-      value: "UserID",
+      label: "Name",
+      value: "fullName",
       render: (e: Participant) => (
         <span
           style={{
@@ -260,7 +260,7 @@ export const useCustomHeaders = (
           }}
           onClick={() => handleNavigationProfile(e.userId, e.projectId)}
         >
-          {e.userId}
+          {e.fullName}
         </span>
       ),
     },

@@ -176,9 +176,6 @@ const Table: React.FC<Props> = ({
                               }}
                             >
                               Pending
-                              {header.render
-                                ? header.render("")
-                                : row[header.value]}
                             </div>
                           ) : row.status === 1 ? (
                             <div className="InProgress">

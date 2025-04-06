@@ -190,7 +190,11 @@ export const apiService = {
       params,
     });
   },
-  getProjectsByUser: (userId: string, pageIndex: number, pageSize: number) => {
+  getProjectsByUser: (
+    userId: string,
+    pageSize?: number,
+    pageIndex?: number
+  ) => {
     const params = {
       pageIndex,
       pageSize,
