@@ -1,56 +1,58 @@
 import React from "react";
+import useProjectMedia from "./useProjectMedia"; // Điều chỉnh đường dẫn import
 import ReportCard from "../../../Components/Card/ReportCard";
 import "./Reportlist.scss";
 
-const reportData = [
-  {
-    id: "4b5ad128-280d-42a4-d300-08dd64590bd8",
-    reportTitle: "aaaaaaa",
-    description: "aaaaaaa",
-    reportFiles: [
-      "https://drive.google.com/uc?id=1biuwdFdc1sopkHoTMw2iG1vVHAAJVRuo",
-    ],
-  },
-  {
-    id: "b25fe3aa-7d49-4e86-5998-08dd6b9a5bbf",
-    reportTitle: "Test report Project 01",
-    description: "MT",
-    reportFiles: [],
-  },
-  {
-    id: "1c1155bb-b4e2-441e-5999-08dd6b9a5bbf",
-    reportTitle: "Test report Project 02 GD",
-    description: "MT",
-    reportFiles: [],
-  },
-  {
-    id: "1c1155bb-b4e2-441e-5999-08dd6b9a5bbf",
-    reportTitle: "Test report Project 02 GD",
-    description: "MT",
-    reportFiles: [],
-  },
-  {
-    id: "1c1155bb-b4e2-441e-5999-08dd6b9a5bbf",
-    reportTitle: "Test report Project 02 GD",
-    description: "MT",
-    reportFiles: [],
-  },
-];
-
 const Reportlist: React.FC = () => {
+  const pageSize = 8; // Điều chỉnh theo nhu cầu
+  const [pageIndex, setPageIndex] = React.useState(1);
+
+  const { data, loading, error, total, refetch } = useProjectMedia({
+    pageIndex,
+    pageSize,
+  });
+
+  if (loading) {
+    return <div className="report-list">Đang tải...</div>;
+  }
+
+  if (error) {
+    return <div className="report-list">Lỗi: {error}</div>;
+  }
+
   return (
     <div className="report-list">
-      <h2 className="report-list-title">All project results</h2>
+      <h2 className="report-list-title">Project results</h2>
       <div className="report-grid">
-        {reportData.map((report) => (
+        {data.map((report) => (
           <ReportCard
             key={report.id}
             reportTitle={report.reportTitle}
             description={report.description}
-            reportFiles={report.reportFiles}
+            reportFiles={report.reportFiles || []}
           />
         ))}
       </div>
+      {/* Điều khiển phân trang */}
+      {total > pageSize && (
+        <div className="pagination">
+          <button
+            disabled={pageIndex === 1}
+            onClick={() => setPageIndex(pageIndex - 1)}
+          >
+            Trước
+          </button>
+          <span>
+            Trang {pageIndex} / {Math.ceil(total / pageSize)}
+          </span>
+          <button
+            disabled={pageIndex >= Math.ceil(total / pageSize)}
+            onClick={() => setPageIndex(pageIndex + 1)}
+          >
+            Tiếp
+          </button>
+        </div>
+      )}
     </div>
   );
 };
