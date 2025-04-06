@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import "../../Views/UserScreen/All Project/My project/MyProject.scss";
 import Button from "../../Components/Button/Button";
 import edit from "../../Assets/Image/edit.svg";
@@ -51,14 +51,32 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       ? "Rejected"
       : "Unknown";
   };
+
+  const getDriveThumbnail = (logo?: string) => {
+    if (!logo) return "https://via.placeholder.com/200";
+    if (logo.includes("drive.google.com")) {
+      const id = logo.match(/id=([^&]+)/)?.[1];
+      return id
+        ? `https://drive.google.com/thumbnail?id=${id}`
+        : "https://via.placeholder.com/200";
+    }
+    return logo;
+  };
+
+  const [logoError, setLogoError] = useState(false);
+  const thumbnailUrl = getDriveThumbnail(project.logo);
   return (
     <div className="project-card">
       <div className="image-placeholder">
-        <img
-          src={project.logo || imgDefaul}
-          alt={project.title}
-          onError={(e) => (e.currentTarget.src = imgDefaul)} // Nếu lỗi, thay ảnh mặc định
-        />
+        {logoError ? (
+          <img src={imgDefaul} alt={project.title} />
+        ) : (
+          <img
+            src={thumbnailUrl}
+            alt={project.title}
+            onError={() => setLogoError(true)}
+          />
+        )}
       </div>
       <div className="project-info">
         <h3>{project.title}</h3>

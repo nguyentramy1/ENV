@@ -93,6 +93,20 @@ const ProjectDetails = () => {
       : "Unknown";
   };
 
+  const getDriveThumbnail = (logo?: string) => {
+    if (!logo) return "https://via.placeholder.com/200";
+    if (logo.includes("drive.google.com")) {
+      const id = logo.match(/id=([^&]+)/)?.[1];
+      return id
+        ? `https://drive.google.com/thumbnail?id=${id}`
+        : "https://via.placeholder.com/200";
+    }
+    return logo;
+  };
+
+  const [logoError, setLogoError] = useState(false);
+  const thumbnailUrl = getDriveThumbnail(project.logo);
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     if (isNaN(date.getTime())) {
@@ -133,11 +147,15 @@ const ProjectDetails = () => {
         <div className="left-sectiona">
           <div className="logo-container">
             <div className="logo">
-              <img
-                src={project.logo || imgDefaul}
-                alt={project.title}
-                onError={(e) => (e.currentTarget.src = imgDefaul)}
-              />
+              {logoError ? (
+                <img src={imgDefaul} alt={project.title} />
+              ) : (
+                <img
+                  src={thumbnailUrl}
+                  alt={project.title}
+                  onError={() => setLogoError(true)}
+                />
+              )}
             </div>
           </div>
 
