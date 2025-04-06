@@ -34,7 +34,7 @@ export const useCustomHeaders = () => {
     } catch (e) {
       console.error("Lỗi khi lưu vào sessionStorage:", e);
     }
-
+    console.log(`/list-expen-detail/${ExpenseId}`);
     navigate(`/list-expen-detail/${ExpenseId}`, {
       state: { ExpenseId, ExpenseTitle },
     });

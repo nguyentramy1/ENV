@@ -123,8 +123,13 @@ export interface Expense {
   total: number;
   title: string;
 }
+// export interface ListExpenseDetail {
+//   expenseId: string;
+//   listExpenseDetails: ExpenseDetail[];
+// }
 export interface ListExpenseDetail {
   expenseId: string;
+  total: number;
   listExpenseDetails: ExpenseDetail[];
 }
 export interface ExpenseDetail {
@@ -142,6 +147,14 @@ export interface ProjectMedia {
   reportTitle: string;
   description: string;
   projectId: string;
+}
+export interface Sponsor {
+  id: string;
+  name: string;
+  contactInfo: string;
+  address: string;
+  contributeType: number;
+  notes: string;
 }
 // export interface ProjectMedia {
 //   id: string;

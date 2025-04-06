@@ -35,6 +35,8 @@ const Warning: React.FC<Props> = ({
       DeleteReport();
     } else if (dataType === "expensedetail") {
       DeleteExpenseDetail();
+    } else if (dataType === "sponsor") {
+      DeleteSponsor();
     }
   };
 
@@ -165,6 +167,37 @@ const Warning: React.FC<Props> = ({
       console.error("Error:", error);
       // Sử dụng type assertion cho error
       dispatch(noticeActions.setNotification("Delete project report failed"));
+      dispatch(noticeActions.setIsShowNotice(true));
+    } finally {
+      dispatch(loadingActions.setloading(false));
+      onClose();
+    }
+  };
+  const DeleteSponsor = async () => {
+    try {
+      dispatch(loadingActions.setloading(true));
+      const response = (await apiService.DeleteSponsor(
+        id
+      )) as unknown as apiResponse<nullData>;
+      if (!response) {
+        throw new Error("Network response was not ok");
+      }
+
+      // Gọi action để hiển thị thông báo
+      dispatch(
+        noticeActions.setNotificationSuccess(
+          "Delete project Sponsor successfully !"
+        )
+      );
+      dispatch(noticeActions.setIsShowNoticeSuccess(true));
+      if (refetch) {
+        console.log("Refetching data...");
+        refetch(); // Gọi refetch sau khi xóa thành công
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      // Sử dụng type assertion cho error
+      dispatch(noticeActions.setNotification("Delete project Sponsor failed"));
       dispatch(noticeActions.setIsShowNotice(true));
     } finally {
       dispatch(loadingActions.setloading(false));

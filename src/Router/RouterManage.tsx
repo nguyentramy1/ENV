@@ -20,6 +20,7 @@ import ListMyProject from "../Views/AdminScreen/MyProject/ListMyProject";
 import ParticipantProject from "../Views/UserScreen/All Project/ParticipantProject/ParticipantProject";
 import ExpenseDetail from "../Views/AdminScreen/Expense/ExpenseDetail";
 import Reportlist from "../Views/UserScreen/ProjectReport/Reportlist";
+import ListSponsor from "../Views/AdminScreen/Sponsor/ListSponsor";
 const routerManage = () => {
   const routerAdmin = [
     {
@@ -89,7 +90,7 @@ const routerManage = () => {
     },
     {
       path: "/list-sponsors",
-      element: <ComingSoon />,
+      element: <ListSponsor />,
     },
 
     {

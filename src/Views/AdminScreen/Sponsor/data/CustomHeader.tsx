@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { headerType } from "../../../../Components/Table/OtherType/TableCheckbox-delete";
 import "../../ProjectManagement/ListProject.scss";
-import { Expense } from "../../../../AxiosConfig/DataType";
+import { Sponsor } from "../../../../AxiosConfig/DataType";
 
 export const useCustomHeaders = () => {
   const navigate = useNavigate();
@@ -10,54 +10,100 @@ export const useCustomHeaders = () => {
     navigate(`/list-detail/${idProfile}`, { state: { idProfile } });
   };
 
-  const headersCustom: headerType<Expense>[] = [
+  const headersCustom: headerType<Sponsor>[] = [
+    // {
+    //   label: "ID",
+    //   value: "id",
+    //   render: (e: Sponsor) => (
+    //     <span
+    //       style={{
+    //         width: "300px",
+    //         display: "block",
+    //       }}
+    //     >
+    //       {e.id}
+    //     </span>
+    //   ),
+    // },
     {
-      label: "ID",
-      value: "id",
-      render: (e: Expense) => (
+      label: "Full Name",
+      value: "name",
+      render: (e: Sponsor) => (
         <span
           style={{
-            width: "300px",
-            display: "block",
-          }}
-        >
-          {e.id}
-        </span>
-      ),
-    },
-    {
-      label: "Project ID",
-      value: "projectId",
-      render: (e: Expense) => (
-        <span
-          style={{
-            width: "400px",
-            display: "block",
-            color: "#038E54",
-            cursor: "pointer",
-            fontWeight: "600",
-            whiteSpace: "nowrap", // Ngăn không cho tên xuống dòng
-            overflow: "hidden", // Ẩn phần thừa
-            textOverflow: "ellipsis",
-          }}
-          onClick={() => handleNavigationProfile(e.projectId)}
-        >
-          {e.projectId}
-        </span>
-      ),
-    },
-    {
-      label: "Total",
-      value: "total",
-      render: (e: Expense) => (
-        <span
-          style={{
-            width: "465px",
+            width: "auto",
             display: "block",
             textAlign: "center",
           }}
         >
-          {e.total}
+          {e.name}
+        </span>
+      ),
+    },
+    {
+      label: "Contribute type",
+      value: "contributeType",
+      render: (e: Sponsor) => {
+        const typeMap: { [key: number]: string } = {
+          0: "cash",
+          1: "item",
+          2: "service",
+        };
+        return (
+          <span
+            style={{
+              width: "auto",
+              display: "block",
+              textAlign: "center",
+            }}
+          >
+            {typeMap[e.contributeType] || "unknown"}
+          </span>
+        );
+      },
+    },
+    {
+      label: "Contact",
+      value: "contactInfo",
+      render: (e: Sponsor) => (
+        <span
+          style={{
+            width: "auto",
+            display: "block",
+            textAlign: "center",
+          }}
+        >
+          {e.contactInfo}
+        </span>
+      ),
+    },
+    {
+      label: "Address",
+      value: "address",
+      render: (e: Sponsor) => (
+        <span
+          style={{
+            width: "auto",
+            display: "block",
+            textAlign: "center",
+          }}
+        >
+          {e.address}
+        </span>
+      ),
+    },
+    {
+      label: "Notes",
+      value: "notes",
+      render: (e: Sponsor) => (
+        <span
+          style={{
+            width: "auto",
+            display: "block",
+            textAlign: "center",
+          }}
+        >
+          {e.notes}
         </span>
       ),
     },

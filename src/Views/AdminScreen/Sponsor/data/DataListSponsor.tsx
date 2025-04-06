@@ -3,12 +3,12 @@ import { apiService } from "../../../../AxiosConfig/apiService"; // Nhập dịc
 import {
   apiResponse,
   apiResponseListData,
-  Expense,
+  Sponsor,
 } from "../../../../AxiosConfig/DataType";
 import { useAppSelector } from "../../../../store";
 
-const useExpenseData = (pagesize: number) => {
-  const [ListExpense, setListExpense] = useState<Expense[]>([]);
+const useSponsorData = (pagesize: number) => {
+  const [ListSponsor, setListSponsor] = useState<Sponsor[]>([]);
   const [TotalCount, setTotalCount] = useState<number>();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -20,18 +20,18 @@ const useExpenseData = (pagesize: number) => {
     pageSize: number;
   }) => {
     try {
-      const response = (await apiService.getListExpensive(
+      const response = (await apiService.getListSponsor(
         data
-      )) as unknown as apiResponse<apiResponseListData<Expense>>;
+      )) as unknown as apiResponse<apiResponseListData<Sponsor>>;
 
       if (response?.statusCode && response.data) {
-        setListExpense(response.data.items);
+        setListSponsor(response.data.items);
         setTotalCount(response.data.totalCount);
       } else {
-        setError(response?.message || "Failed to load Expense list");
+        setError(response?.message || "Failed to load Sponsor list");
       }
     } catch (err) {
-      setError("Error fetching Expense list");
+      setError("Error fetching Sponsor list");
     } finally {
       setLoading(false);
     }
@@ -47,11 +47,11 @@ const useExpenseData = (pagesize: number) => {
     fetchProjectList({ pageIndex: currentPageIndex || 1, pageSize: pagesize });
   return {
     TotalCount,
-    ListExpense,
+    ListSponsor,
     loading,
     error,
     refetch, // Cung cấp hàm refetch
   };
 };
 
-export default useExpenseData;
+export default useSponsorData;
