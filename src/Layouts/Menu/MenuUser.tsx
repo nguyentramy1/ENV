@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import ToggleMenu from "../../Assets/Image/toggleMenu.svg";
 import { useNavigate } from "react-router-dom";
 import "./Menu.scss";
 import { filterMenuItemsByRole, useMenuItems } from "./Hooks/useMenuItems";
-import Arrow from "../../Assets/Image/ArrowDown.svg";
 import { useDispatch } from "react-redux";
 import { menuActions } from "../../Reduxs/OptionsMenu/OptionsMenuSlice";
 import { statusMenuActions } from "../../Reduxs/OptionsMenu/StatusMenuSlice";
@@ -18,6 +17,7 @@ const MenuUser: React.FC = () => {
     number[]
   >([]);
   const [isOpen, setIsOpen] = useState<boolean>(true); // Mở mặc định cho menu ngang
+  const menuRef = useRef<HTMLDivElement>(null); // Ref để tham chiếu đến menu container
 
   const currentMenuOption = useAppSelector(
     (state) => state.menuStore.indexOption
@@ -64,12 +64,29 @@ const MenuUser: React.FC = () => {
     }
   };
 
+  // Đóng submenu khi nhấp ra ngoài, không ảnh hưởng đến isOpen
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setOpenIndexes([]); // Chỉ đóng submenu
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
   useEffect(() => {
     dispatch(statusMenuActions.setMenustatus(isOpen));
   }, [isOpen, dispatch]);
 
   return (
-    <div className={`menu-row-container-${isOpen ? "open" : "closed"}`}>
+    <div
+      ref={menuRef} // Gắn ref vào container chính của menu
+      className={`menu-row-container-${isOpen ? "open" : "closed"}`}
+    >
       <div className={`menu-${isOpen ? "open" : "closed"}`}>
         {filteredMenuItems.map((item, index) => (
           <div key={index} className="menu-item">
@@ -81,16 +98,15 @@ const MenuUser: React.FC = () => {
                 <span className="menu-icon">{item.icon}</span>
                 <span className="label">{item.title}</span>
               </div>
-              {item.subItems &&
-                item.arrow && ( // Chỉ hiển thị mũi tên nếu có submenu
-                  <span
-                    className={`arrow-${
-                      openIndexes.includes(index) ? "icon-open" : "icon-close"
-                    }`}
-                  >
-                    <ChevronDown color="#1cb4a2" />
-                  </span>
-                )}
+              {item.subItems && item.arrow && (
+                <span
+                  className={`arrow-${
+                    openIndexes.includes(index) ? "icon-open" : "icon-close"
+                  }`}
+                >
+                  <ChevronDown color="#1cb4a2" />
+                </span>
+              )}
             </div>
 
             {item.subItems && (
