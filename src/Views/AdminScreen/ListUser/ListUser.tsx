@@ -1,16 +1,14 @@
 import "../ProjectManagement/ListProject.scss";
 import Table from "./Component/Table";
 import { useAppDispatch, useAppSelector } from "../../../store";
-import { optionType } from "../../../Components/FieldDropDown/Dropdown/Dropdown-multi";
 import NoticeError from "../../../Components/Notification/ErrorAlert/NoticeError";
 import NoticeSuccess from "../../../Components/Notification/SuccessAlert/NoticeSuccess";
 import { noticeActions } from "../../../Reduxs/Notification/Notification";
 import { useState } from "react";
 import { searchAction } from "../../../Reduxs/FilterTable/SearchSlice";
-import Pagination from "../../../Components/Pagination/Pagination-nonFunc";
 import { useCustomHeaders } from "./data/CustomHeader";
 import useUserProfileData from "./data/DataListUserProfile";
-import { fixedStatusMember } from "../FixData";
+import { fixedStatusMember, fixedUser } from "../FixData";
 import { Input, Select } from "antd";
 import PaginationSearch from "../../../Components/Pagination/Pagination-SearchFunc";
 const { Search } = Input;
@@ -145,7 +143,7 @@ const ListUserProfile = () => {
                 style={{ width: 200, height: 34, borderRadius: 8 }}
                 maxTagCount={2}
                 maxTagTextLength={10}
-                options={fixedStatusMember}
+                options={fixedUser}
                 onChange={setMultiCampaignDrop} // Lọc ngay khi thay đổi Select
                 value={SelectedStatus}
                 filterOption={(input, option) =>
