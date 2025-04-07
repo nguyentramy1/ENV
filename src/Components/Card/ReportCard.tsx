@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./ReportCard.scss";
-import defaultImage from "../../Views/UserScreen/img/Group 2411.svg";
+import defaultImage from "../../Assets/Image/Image-Bg.svg";
 
 interface ReportProps {
   reportTitle: string;
@@ -62,11 +62,9 @@ const ReportCard: React.FC<ReportProps> = ({
           target="_blank"
           rel="noopener noreferrer"
           className="report-link"
-        >
-          📄 Xem báo cáo
-        </a>
+        ></a>
       ) : (
-        <p className="no-report">Không có file báo cáo</p>
+        <p className="no-report"></p>
       )}
     </div>
   );

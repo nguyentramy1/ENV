@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "../Card/Card.scss";
-import imgDefaul from "../../Views/UserScreen/img/Group 2411.svg";
+import imgDefaul from "../../Assets/Image/Image-Bg.svg";
 
 interface CardProps {
   project: {

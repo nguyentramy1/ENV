@@ -4,7 +4,7 @@ import Button from "../../Components/Button/Button";
 import edit from "../../Assets/Image/edit.svg";
 import trash from "../../Assets/Image/trash.png";
 import eye from "../../Assets/Image/eye-open.png";
-import imgDefaul from "../../Views/UserScreen/img/Group 2411.svg";
+import imgDefaul from "../../Assets/Image/Image-Bg.svg";
 import { useNavigate } from "react-router-dom";
 
 export interface Project {

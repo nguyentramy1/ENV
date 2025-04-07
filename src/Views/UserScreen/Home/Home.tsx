@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import "./Home.scss";
-import Banner from "../img/Green Creative Save Our Earth Banner - Copy.png";
+import Banner from "../img/Green Creative Save Our Earth Banner.svg";
 import Call from "../img/phone-call-01.svg";
 import Location from "../img/marker-02.svg";
 import Mail from "../img/mail-03.svg";
@@ -34,8 +34,8 @@ const Home = () => {
       (a, b) =>
         new Date(b.startDate).getTime() - new Date(a.startDate).getTime()
     )
-    .slice(0, 8);
-  const latestReports = projectMedia.slice(0, 4);
+    .slice(0, 6);
+  const latestReports = projectMedia.slice(0, 3);
   const handleCardClick = (id: string) => {
     navigate(`/ProjectResult/${id}`);
   };
