@@ -78,26 +78,6 @@ const MyProject = () => {
     setCurrentIdToDelete(id);
     setIsDeleteOpen(true);
   };
-
-  const handleDeleteProject = async () => {
-    if (currentIdToDelete) {
-      try {
-        await apiService.DeleteProject(currentIdToDelete);
-        dispatch(
-          noticeActions.setNotificationSuccess("Project deleted successfully!")
-        );
-        dispatch(noticeActions.setIsShowNoticeSuccess(true));
-        refetch(); // Cập nhật danh sách sau khi xóa
-      } catch (error) {
-        console.error("Error deleting project:", error);
-        dispatch(noticeActions.setNotification("Failed to delete project."));
-        dispatch(noticeActions.setIsShowNotice(true));
-      } finally {
-        setIsDeleteOpen(false);
-      }
-    }
-  };
-
   // Lọc danh sách project theo searchTerm
   const filteredProjects = projects.filter((project) =>
     project.title.toLowerCase().includes(searchTerm.toLowerCase())

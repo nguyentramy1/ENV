@@ -14,7 +14,11 @@ interface Project {
 
 const PAGE_SIZE = 12; // Số lượng dự án mỗi trang
 
-const useUserProjects = (userId: string) => {
+const useUserProjects = (
+  userId: string,
+  pagesize?: number,
+  pageindex?: number
+) => {
   const [projects, setProjects] = useState<Project[]>([]); // Danh sách dự án
   const [loading, setLoading] = useState(true); // Trạng thái đang tải
   const [error, setError] = useState<string | null>(null); // Lỗi nếu có
@@ -36,18 +40,22 @@ const useUserProjects = (userId: string) => {
         setProjects(response.data.items); // Cập nhật danh sách dự án
         setTotalPages(response.data.totalPages || 1); // Cập nhật tổng số trang
       }
-    } catch {
+    } catch (err) {
       setError("Không thể tải danh sách dự án."); // Ghi nhận lỗi
     } finally {
       setLoading(false); // Kết thúc tải
     }
   };
 
+  // Gọi dữ liệu ngay khi component mount lần đầu
   useEffect(() => {
     if (userId) {
-      fetchUserProjects(1, PAGE_SIZE); // Gọi hàm khi userId thay đổi
+      fetchUserProjects(
+        pageindex, // Có thể là undefined
+        pagesize // Có thể là undefined
+      ); // Gọi với pageIndex = 1 và pageSize mặc định
     }
-  }, [userId]);
+  }, [userId, pageindex, pagesize]); // Chỉ chạy khi userId thay đổi, nhưng vẫn chạy lần đầu nếu userId có giá trị
 
   return {
     projects, // Danh sách dự án

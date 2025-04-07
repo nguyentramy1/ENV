@@ -158,23 +158,23 @@ const ProjectDetails = () => {
     setIsDeleteOpen(true);
   };
 
-  const handleDeleteProject = async () => {
-    if (currentIdToDelete) {
-      try {
-        await apiService.DeleteProject(currentIdToDelete);
-        dispatch(
-          noticeActions.setNotificationSuccess("Project deleted successfully!")
-        );
-        dispatch(noticeActions.setIsShowNoticeSuccess(true));
-      } catch (error) {
-        console.error("Error deleting project:", error);
-        dispatch(noticeActions.setNotification("Failed to delete project."));
-        dispatch(noticeActions.setIsShowNotice(true));
-      } finally {
-        setIsDeleteOpen(false);
-      }
-    }
-  };
+  // const handleDeleteProject = async () => {
+  //   if (currentIdToDelete) {
+  //     try {
+  //       await apiService.DeleteProject(currentIdToDelete);
+  //       dispatch(
+  //         noticeActions.setNotificationSuccess("Project deleted successfully!")
+  //       );
+  //       dispatch(noticeActions.setIsShowNoticeSuccess(true));
+  //     } catch (error) {
+  //       console.error("Error deleting project:", error);
+  //       dispatch(noticeActions.setNotification("Failed to delete project."));
+  //       dispatch(noticeActions.setIsShowNotice(true));
+  //     } finally {
+  //       setIsDeleteOpen(false);
+  //     }
+  //   }
+  // };
 
   return (
     <section className="project-details">
@@ -233,10 +233,16 @@ const ProjectDetails = () => {
                 className="addResult-button"
               />
             </div>
-          ) : hasApplied ? (
+          ) : ProjectData?.applicationStatus != 0 ? (
             <Button
               onClick={() => {}}
-              label="Applied"
+              label={
+                ProjectData?.applicationStatus == 1
+                  ? "Applied"
+                  : ProjectData?.applicationStatus == 2
+                  ? "Joined"
+                  : "Reject"
+              }
               className="applied-button"
               dis={true}
             />

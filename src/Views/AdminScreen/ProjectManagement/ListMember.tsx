@@ -1,23 +1,13 @@
 import "./ListProject.scss";
 import { fixedStatusMember } from "../FixData";
 import { useAppDispatch, useAppSelector } from "../../../store";
-import MultiDropDown, {
-  optionType,
-} from "../../../Components/FieldDropDown/Dropdown/Dropdown-multi";
 import NoticeError from "../../../Components/Notification/ErrorAlert/NoticeError";
 import NoticeSuccess from "../../../Components/Notification/SuccessAlert/NoticeSuccess";
 import { noticeActions } from "../../../Reduxs/Notification/Notification";
 import { useEffect, useState } from "react";
 import { searchAction } from "../../../Reduxs/FilterTable/SearchSlice";
-import Pagination from "../../../Components/Pagination/Pagination-nonFunc";
-import DropDownField from "../../../Components/FieldDropDown/DropDownField";
-import Button from "../../../Components/Button/Button";
-import { Plus, FileText } from "lucide-react";
 import { useCustomHeaders } from "./data/CustomHeader";
-import { DatePicker, Select } from "antd";
-import dayjs from "dayjs";
-import customParseFormat from "dayjs/plugin/customParseFormat";
-import useDataCampaignOption from "../CampaignManagement/Data/useDataCampaignOption";
+import { Select } from "antd";
 import useListMemberData from "./data/useDataListMember";
 import TableDropDown from "./Component/TableCheckbox-dropdown";
 import { CurrentProjectInforActions } from "../../../Reduxs/CurrenlyProjectInfor/InforCurrentProjectSlice";
