@@ -1,0 +1,169 @@
+.ReportDetail-container {
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px;
+  height: 100%;
+
+  .Loading-cover {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+
+    &.active {
+      opacity: 1;
+      z-index: 1000;
+    }
+
+    .modal {
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+    }
+  }
+
+  .notice-error {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    transition: all 1s linear;
+
+    &.close {
+      z-index: -1;
+    }
+
+    &.open {
+      z-index: 999999;
+    }
+  }
+
+  .notice-success {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    transition: all 1s linear;
+    width: 200px;
+
+    &.close {
+      z-index: -1;
+    }
+
+    &.open {
+      z-index: 1000;
+    }
+  }
+
+  .report-wrap {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    border-bottom: 1px solid #414242;
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 10px;
+    }
+
+    .report-title {
+      font-size: 30px;
+      color: #1cb4a2;
+      font-weight: 700;
+    }
+
+    .btn-container {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-end;
+      margin: 10px;
+      gap: 10px;
+
+      .btn {
+        background-color: transparent;
+        border: 2px solid #1cb4a2;
+        width: 32px;
+        height: 32px;
+      }
+    }
+  }
+
+  .report-descript {
+    margin-bottom: 20px;
+    p {
+      font-size: 18px;
+      color: #414242;
+      font-weight: 400;
+      margin-bottom: 20px;
+      overflow: hidden;
+      overflow-wrap: break-word;
+      word-break: break-word; // thêm dòng này để xử lý chuỗi không có khoảng trắng
+      white-space: pre-wrap; // giữ định dạng xuống dòng (nếu có)
+    }
+    span {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+  }
+
+  .report-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 10px;
+
+    .report-iframe {
+      width: 100%;
+      max-width: 700px;
+      height: 600px;
+      border: 1px solid #414242;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease;
+      margin-bottom: 10px;
+    }
+  }
+
+  .coming-soon-container {
+    text-align: center;
+    padding: 40px;
+
+    .title {
+      font-size: 24px;
+      font-weight: bold;
+      color: #1cb4a2;
+      margin-bottom: 10px;
+    }
+
+    .description {
+      color: #666;
+    }
+  }
+
+  .refresh-btn {
+    margin: 20px auto;
+    padding: 10px 20px;
+    background-color: #1cb4a2;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: #149e8b;
+    }
+  }
+}

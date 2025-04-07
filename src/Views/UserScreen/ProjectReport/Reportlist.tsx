@@ -1,19 +1,34 @@
-import React from "react";
-import useProjectMedia from "./useProjectMedia"; // Điều chỉnh đường dẫn import
+import React, { useState, useEffect } from "react";
+import useProjectMedia from "./useProjectMedia";
 import ReportCard from "../../../Components/Card/ReportCard";
+import Pagination from "../../../Components/Pagination/Pagination";
+import { useNavigate, useParams } from "react-router-dom";
 import "./Reportlist.scss";
 
-const Reportlist: React.FC = () => {
-  const pageSize = 8; // Điều chỉnh theo nhu cầu
-  const [pageIndex, setPageIndex] = React.useState(1);
+const pageSize = 8;
 
-  const { data, loading, error, total, refetch } = useProjectMedia({
-    pageIndex,
-    pageSize,
-  });
+const Reportlist: React.FC = () => {
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const { data: allReports, loading, error, refetch } = useProjectMedia();
+
+  const totalPages = Math.ceil(allReports.length / pageSize);
+  const startIndex = (currentPage - 1) * pageSize;
+  const paginatedReports = allReports.slice(startIndex, startIndex + pageSize);
+  const navigate = useNavigate();
+
+  const { ProjectId } = useParams();
+
+  const handleCardClick = (id: string) => {
+    navigate(`/ProjectResult/${id}`);
+  };
+
+  useEffect(() => {
+    refetch(); // Chỉ cần gọi 1 lần để load toàn bộ dữ liệu
+  }, []);
 
   if (loading) {
-    return <div className="report-list">Đang tải...</div>;
+    return <div className="report-list">Loading...</div>;
   }
 
   if (error) {
@@ -23,35 +38,29 @@ const Reportlist: React.FC = () => {
   return (
     <div className="report-list">
       <h2 className="report-list-title">Project results</h2>
+
       <div className="report-grid">
-        {data.map((report) => (
+        {paginatedReports.map((report) => (
           <ReportCard
             key={report.id}
             reportTitle={report.reportTitle}
+            projectId={report.projectId}
+            projectTitle={report.projectTitle}
             description={report.description}
             reportFiles={report.reportFiles || []}
+            onClick={() => handleCardClick(report.id)}
           />
         ))}
       </div>
-      {/* Điều khiển phân trang */}
-      {total > pageSize && (
-        <div className="pagination">
-          <button
-            disabled={pageIndex === 1}
-            onClick={() => setPageIndex(pageIndex - 1)}
-          >
-            Trước
-          </button>
-          <span>
-            Trang {pageIndex} / {Math.ceil(total / pageSize)}
-          </span>
-          <button
-            disabled={pageIndex >= Math.ceil(total / pageSize)}
-            onClick={() => setPageIndex(pageIndex + 1)}
-          >
-            Tiếp
-          </button>
-        </div>
+
+      {totalPages > 1 && (
+        <Pagination
+          totalData={allReports.length}
+          AmountDataPerPage={pageSize}
+          currentPageIndex={currentPage}
+          onPageChange={setCurrentPage}
+          refresh={() => refetch()}
+        />
       )}
     </div>
   );

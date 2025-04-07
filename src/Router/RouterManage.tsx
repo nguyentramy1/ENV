@@ -21,6 +21,7 @@ import ParticipantProject from "../Views/UserScreen/All Project/ParticipantProje
 import ExpenseDetail from "../Views/AdminScreen/Expense/ExpenseDetail";
 import Reportlist from "../Views/UserScreen/ProjectReport/Reportlist";
 import ListSponsor from "../Views/AdminScreen/Sponsor/ListSponsor";
+import ReportDetail from "../Views/UserScreen/ProjectReport/ReportDetail";
 const routerManage = () => {
   const routerAdmin = [
     {
@@ -142,6 +143,10 @@ const routerManage = () => {
     {
       path: "/ProjectResult",
       element: <Reportlist />,
+    },
+    {
+      path: "/ProjectResult/:id",
+      element: <ReportDetail />,
     },
   ];
 
