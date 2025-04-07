@@ -1,9 +1,10 @@
 .project-details {
   width: 80%;
-  margin: auto;
-  padding: 20px;
+  display: flex;
+  flex-direction: column;
   font-family: Arial, sans-serif;
-
+  align-items: center;
+  justify-content: center;
   .title {
     color: #47e5a8;
     font-size: 24px;
@@ -156,5 +157,10 @@
         margin-top: 0;
       }
     }
+  }
+  .listmember {
+    margin-left: 20px;
+    position: relative;
+    left: 11vw;
   }
 }

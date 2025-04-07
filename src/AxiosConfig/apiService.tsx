@@ -189,7 +189,6 @@ export const apiService = {
 
     pageSize?: number,
     pageIndex?: number
-
   ) => {
     const params = {
       pageIndex,
