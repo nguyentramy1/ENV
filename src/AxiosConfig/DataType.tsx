@@ -148,6 +148,7 @@ export interface ProjectMedia {
   reportTitle: string;
   description: string;
   projectId: string;
+  projectTitle: string;
 }
 export interface Sponsor {
   id: string;

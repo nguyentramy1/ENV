@@ -1,61 +1,59 @@
 import { useState, useEffect } from "react";
 import { apiService } from "../../../AxiosConfig/apiService";
 
-// Định nghĩa kiểu cho dữ liệu báo cáo
+// Kiểu dữ liệu cho từng media item
 export interface ProjectMedia {
   id: string;
-  reportFiles: string[]; // Đảm bảo reportFiles là mảng string
+  reportFiles: string[];
   reportTitle: string;
   description: string;
   projectId: string;
+  projectTitle: string;
 }
 
 interface PaginationParams {
-  pageIndex: number;
-  pageSize: number;
+  pageIndex?: number;
+  pageSize?: number;
 }
 
-// Định nghĩa kiểu cho phản hồi API
-interface ApiResponse {
-  items: ProjectMedia[]; // Dựa trên cấu trúc API thực tế
-  totalItems: number; // Dựa trên cấu trúc API thực tế
-}
-
-const useProjectMedia = ({ pageIndex, pageSize }: PaginationParams) => {
-  const [data, setData] = useState<ProjectMedia[]>([]); // Sử dụng ProjectMedia thay vì Report
-  const [total, setTotal] = useState<number>(0);
-  const [loading, setLoading] = useState<boolean>(false);
+const useProjectMedia = () => {
+  const [data, setData] = useState<ProjectMedia[]>([]);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [total, setTotal] = useState<number>(0);
 
-  const fetchProjectMedia = async () => {
+  const fetchProjectMedia = async (params?: PaginationParams) => {
+    setLoading(true);
     try {
-      setLoading(true);
-      // Sử dụng apiService.getListProjectMedia để gọi API
       const response = await apiService.getListProjectMedia({
-        pageIndex,
-        pageSize,
+        pageIndex: params?.pageIndex,
+        pageSize: params?.pageSize,
       });
 
-      // Kiểm tra dữ liệu trả về
-      if (response && response.data) {
-        const apiData = response.data as ApiResponse; // Ép kiểu dữ liệu trả về
-        setData(apiData.items || []); // Sử dụng items thay vì data
-        setTotal(apiData.totalItems || 0); // Sử dụng totalItems thay vì total
+      if (response.data && response.data.items) {
+        setData(response.data.items);
+        setTotal(response.data.totalItems || 0);
       } else {
-        setError("Không thể tải dữ liệu từ API");
+        setError("Không thể tải dữ liệu báo cáo.");
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Đã xảy ra lỗi");
+      setError(err instanceof Error ? err.message : "Đã xảy ra lỗi.");
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchProjectMedia();
-  }, [pageIndex, pageSize]);
+    fetchProjectMedia(); // Gọi khi mount lần đầu
+  }, []);
 
-  return { data, total, loading, error, refetch: fetchProjectMedia };
+  return {
+    data,
+    total,
+    loading,
+    error,
+    refetch: fetchProjectMedia, // Có thể truyền pageIndex, pageSize khi gọi
+  };
 };
 
 export default useProjectMedia;

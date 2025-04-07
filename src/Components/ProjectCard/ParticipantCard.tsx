@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import Button from "../../Components/Button/Button";
 import eye from "../../Assets/Image/eye-open.png";
 import imgDefault from "../../Views/UserScreen/img/Group 2411.svg";
@@ -47,15 +47,33 @@ const ParticipantCard: React.FC<ParticipantCardProps> = ({ project }) => {
     }
   };
 
+  const getDriveThumbnail = (logo?: string) => {
+    if (!logo) return "https://via.placeholder.com/200";
+    if (logo.includes("drive.google.com")) {
+      const id = logo.match(/id=([^&]+)/)?.[1];
+      return id
+        ? `https://drive.google.com/thumbnail?id=${id}`
+        : "https://via.placeholder.com/200";
+    }
+    return logo;
+  };
+
+  const [logoError, setLogoError] = useState(false);
+  const thumbnailUrl = getDriveThumbnail(project.logo);
+
   return (
     <div className="project-card">
       {/* Hình ảnh dự án */}
       <div className="image-placeholder">
-        <img
-          src={project.logo || imgDefault}
-          alt={project.title}
-          onError={(e) => (e.currentTarget.src = imgDefault)} // Nếu lỗi, thay ảnh mặc định
-        />
+        {logoError ? (
+          <img src={imgDefault} alt={project.title} />
+        ) : (
+          <img
+            src={thumbnailUrl}
+            alt={project.title}
+            onError={() => setLogoError(true)}
+          />
+        )}
       </div>
 
       {/* Thông tin dự án */}
