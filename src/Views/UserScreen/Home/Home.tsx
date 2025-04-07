@@ -12,10 +12,21 @@ import useDataListCampaign from "../../AdminScreen/CampaignManagement/Data/useDa
 import img1 from "../img/img1.png";
 import img2 from "../img/img2.png";
 import img3 from "../img/img3.png";
+import ReportCard from "../../../Components/Card/ReportCard";
+import useProjectMedia from "../ProjectReport/hooks/useProjectMedia";
 const Home = () => {
   const navigate = useNavigate();
   useDataListCampaign(10);
-  const { projects, loading, error } = useProjects();
+  const {
+    projects,
+    loading: projectsLoading,
+    error: projectsError,
+  } = useProjects();
+  const {
+    data: projectMedia,
+    loading: mediaLoading,
+    error: mediaError,
+  } = useProjectMedia(); // Get project media
 
   // Lấy 4 dự án mới nhất
   const latestProjects = projects
@@ -24,7 +35,10 @@ const Home = () => {
         new Date(b.startDate).getTime() - new Date(a.startDate).getTime()
     )
     .slice(0, 8);
-
+  const latestReports = projectMedia.slice(0, 4);
+  const handleCardClick = (id: string) => {
+    navigate(`/ProjectResult/${id}`);
+  };
   return (
     <div className="home">
       {/* SlideBanner */}
@@ -39,10 +53,10 @@ const Home = () => {
         <h2>Recently Projects</h2>
         <div className="scroll-container">
           <div className="project-list">
-            {loading ? (
-              <p>Loading...</p>
-            ) : error ? (
-              <p>{error}</p>
+            {projectsLoading ? (
+              <p>Loading projects...</p>
+            ) : projectsError ? (
+              <p>{projectsError}</p>
             ) : (
               latestProjects.map((project) => (
                 <Card
@@ -62,22 +76,25 @@ const Home = () => {
 
       {/* News */}
       <section className="news">
-        <h2>New project result</h2>
+        <h2>New project results</h2>
         <div className="scroll-container">
           <div className="news-list">
-            {[...Array(4)].map((_, index) => (
-              <Card
-                key={index}
-                project={{
-                  id: `${index}`,
-                  title: "News Title",
-                  logo: "",
-                  startDate: "N/A",
-                  endDate: "N/A",
-                  address: "N/A",
-                }}
-              />
-            ))}
+            {mediaLoading ? (
+              <p>Loading reports...</p>
+            ) : mediaError ? (
+              <p>{mediaError}</p>
+            ) : (
+              latestReports.map((media) => (
+                <ReportCard
+                  key={media.id}
+                  reportTitle={media.reportTitle}
+                  description={media.description}
+                  reportFiles={media.reportFiles}
+                  projectTitle={media.projectTitle}
+                  onClick={() => handleCardClick(media.id)}
+                />
+              ))
+            )}
           </div>
         </div>
       </section>

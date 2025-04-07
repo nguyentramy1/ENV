@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import useProjectMedia from "./useProjectMedia";
+import useProjectMedia from "./hooks/useProjectMedia";
 import ReportCard from "../../../Components/Card/ReportCard";
 import Pagination from "../../../Components/Pagination/Pagination";
 import { useNavigate, useParams } from "react-router-dom";

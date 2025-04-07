@@ -1,6 +1,6 @@
 import "./ProjectDetails.scss";
 import Button from "../../../../Components/Button/Button";
-import { useLocation, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import useOneProjectData from "../../../AdminScreen/ProjectManagement/data/DataProject";
 import imgDefaul from "../../img/Group 2411.svg";
 import { useAppDispatch, useAppSelector } from "../../../../store";
@@ -9,8 +9,23 @@ import { apiService } from "../../../../AxiosConfig/apiService";
 import { useEffect, useState } from "react";
 import NoticeError from "../../../../Components/Notification/ErrorAlert/NoticeError";
 import NoticeSuccess from "../../../../Components/Notification/SuccessAlert/NoticeSuccess";
+import FormUpdate from "../../../AdminScreen/ProjectManagement/Form/FormUpdate";
+import ReactDOM from "react-dom";
+import DeleteWarning from "../../../../Components/WarningForm/deleteWarning"; // Import DeleteWarning
+import FormAddReport from "../../../AdminScreen/ProjectManagement/Form/FormAddReport";
+export interface Project {
+  id: string;
+  userId: string;
+  title: string;
+  logo: string;
+  description: string;
+  address: string;
+  limitedNumber: number;
+  status: string;
+}
 
 const ProjectDetails = () => {
+  const navigate = useNavigate(); // Khởi tạo useNavigate
   const dispatch = useAppDispatch();
   const success = useAppSelector(
     (state) => state.noticeStore.notifiactionSuccess
@@ -38,11 +53,31 @@ const ProjectDetails = () => {
 
   const location = useLocation();
   const { ProjectId } = useParams();
+  const id = useAppSelector((state) => state.CurrentProjectInforStore.id);
   const userId = useAppSelector((state) => state.ProfileStore.userId);
   const { project } = location.state || { project: "null" };
   const { ProjectData } = useOneProjectData(ProjectId || "");
   const [isApplying, setIsApplying] = useState(false);
   const [hasApplied, setHasApplied] = useState(false); // Kiểm tra user đã apply chưa
+  const [editProject, setEditProject] = useState<Project | null>(null);
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [isAddReportOpen, setIsAddReportOpen] = useState(false); // Quản lý trạng thái mở modal
+
+  // Hàm xử lý khi nhấn nút "Add Result"
+  const handleAddResultClick = () => {
+    setIsAddReportOpen(true); // Mở modal
+  };
+
+  // Hàm đóng modal
+  const closeAddReportModal = () => {
+    setIsAddReportOpen(false); // Đóng modal
+  };
+
+  // Trạng thái modal xóa
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const [currentIdToDelete, setCurrentIdToDelete] = useState<string | null>(
+    null
+  );
 
   const applyToProject = async () => {
     if (!ProjectData?.id || !userId) {
@@ -53,9 +88,7 @@ const ProjectDetails = () => {
       return;
     }
 
-    // Kiểm tra trạng thái dự án trước khi gửi request
     if (ProjectData?.status !== 1) {
-      // Giả sử "Inprogress" = 1
       dispatch(
         noticeActions.setNotification(
           "Only in-progress projects can be applied"
@@ -110,13 +143,37 @@ const ProjectDetails = () => {
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     if (isNaN(date.getTime())) {
-      return "Invalid Date"; // Không in lỗi ra console
+      return "Invalid Date";
     }
     return `${date.getDate().toString().padStart(2, "0")}/${(
       date.getMonth() + 1
     )
       .toString()
       .padStart(2, "0")}/${date.getFullYear()}`;
+  };
+
+  // Hàm xử lý khi nhấn nút Delete
+  const handleDeleteConfirmation = (id: string) => {
+    setCurrentIdToDelete(id);
+    setIsDeleteOpen(true);
+  };
+
+  const handleDeleteProject = async () => {
+    if (currentIdToDelete) {
+      try {
+        await apiService.DeleteProject(currentIdToDelete);
+        dispatch(
+          noticeActions.setNotificationSuccess("Project deleted successfully!")
+        );
+        dispatch(noticeActions.setIsShowNoticeSuccess(true));
+      } catch (error) {
+        console.error("Error deleting project:", error);
+        dispatch(noticeActions.setNotification("Failed to delete project."));
+        dispatch(noticeActions.setIsShowNotice(true));
+      } finally {
+        setIsDeleteOpen(false);
+      }
+    }
   };
 
   return (
@@ -126,7 +183,7 @@ const ProjectDetails = () => {
         className={`notice-success ${isShowNoticeSuccess ? "open" : "close"}`}
       >
         <NoticeSuccess
-          successNotice={success ? success : ""}
+          successNotice={success || ""}
           onClose={handleCloseNotice}
           showError={isShowNoticeSuccess}
         />
@@ -135,7 +192,7 @@ const ProjectDetails = () => {
       {/* Thông báo lỗi */}
       <div className={`notice-error ${isShowNoticeError ? "open" : "close"}`}>
         <NoticeError
-          errorNotice={errorMsg ? errorMsg : ""}
+          errorNotice={errorMsg || ""}
           onClose={handleCloseNotice}
           showError={isShowNoticeError}
         />
@@ -143,7 +200,6 @@ const ProjectDetails = () => {
 
       <h1 className="title">Project details</h1>
       <div className="content">
-        {/* Logo + Nút hành động */}
         <div className="left-sectiona">
           <div className="logo-container">
             <div className="logo">
@@ -159,21 +215,20 @@ const ProjectDetails = () => {
             </div>
           </div>
 
-          {/* Nếu user là chủ sở hữu, hiển thị nút quản lý */}
           {ProjectData?.userId === userId ? (
             <div className="project-actions">
               <Button
-                onClick={() => console.log("Edit Project", ProjectData.id)}
+                onClick={() => setEditProject(project as Project)}
                 label="Update"
                 className="edit-button"
               />
               <Button
-                onClick={() => console.log("Delete Project", ProjectData.id)}
+                onClick={() => handleDeleteConfirmation(ProjectData.id)}
                 label="Delete"
                 className="delete-button"
               />
               <Button
-                onClick={() => console.log("Add Result", ProjectData.id)}
+                onClick={handleAddResultClick}
                 label="Add Result"
                 className="addResult-button"
               />
@@ -195,7 +250,6 @@ const ProjectDetails = () => {
           )}
         </div>
 
-        {/* Thông tin dự án */}
         <div className="details">
           <h3 className="project-name">{ProjectData?.title}</h3>
           {ProjectData?.owner && (
@@ -247,6 +301,34 @@ const ProjectDetails = () => {
           </div>
         </div>
       </div>
+
+      {editProject &&
+        ReactDOM.createPortal(
+          <FormUpdate
+            isOpen={!!editProject}
+            onClose={() => setEditProject(null)}
+            idProject={editProject?.id}
+          />,
+          document.body
+        )}
+
+      {ReactDOM.createPortal(
+        <DeleteWarning
+          isOpen={isDeleteOpen}
+          onClose={() => setIsDeleteOpen(false)}
+          id={currentIdToDelete ?? ""}
+          refetch={() => window.location.reload()} // Reload lại trang sau khi xóa
+          dataType="project"
+        />,
+        document.body
+      )}
+      {/* Hiển thị modal Add Report */}
+      <FormAddReport
+        onClose={closeAddReportModal}
+        isOpen={isAddReportOpen} // Truyền trạng thái mở modal
+        refetch={() => window.location.reload()} // Làm mới dữ liệu sau khi thêm kết quả
+        projectId={id} // Truyền ID của dự án
+      />
     </section>
   );
 };
