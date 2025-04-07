@@ -1,5 +1,5 @@
 import { useParams, useNavigate } from "react-router-dom";
-import useReportDetail from "./useReportDetail";
+import useReportDetail from "./hooks/useReportDetail";
 import { ArrowLeftCircle } from "lucide-react";
 import "./ReportDetail.scss";
 

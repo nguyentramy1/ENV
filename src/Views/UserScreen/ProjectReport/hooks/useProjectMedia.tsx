@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { apiService } from "../../../AxiosConfig/apiService";
+import { apiService } from "../../../../AxiosConfig/apiService";
 
 // Kiểu dữ liệu cho từng media item
 export interface ProjectMedia {

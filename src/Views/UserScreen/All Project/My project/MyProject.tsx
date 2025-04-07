@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { useSelector } from "react-redux"; // Nếu dùng Redux
+import { useAppSelector, useAppDispatch } from "../../../../store";
 import { apiService } from "../../../../AxiosConfig/apiService";
-
 import "./MyProject.scss";
 import Button from "../../../../Components/Button/Button";
 import Input from "../../../../Components/Input/Input";
@@ -11,12 +10,12 @@ import { Plus } from "lucide-react";
 import ReactDOM from "react-dom";
 import ProjectCard from "../../../../Components/ProjectCard/ProjectCard";
 import useUserProjects from "./useUserProject";
-import { useAppSelector, useAppDispatch } from "../../../../store";
 import { noticeActions } from "../../../../Reduxs/Notification/Notification";
 import Pagination from "../../../../Components/Pagination/Pagination";
 import FormUpdate from "../../../AdminScreen/ProjectManagement/Form/FormUpdate";
 import NoticeError from "../../../../Components/Notification/ErrorAlert/NoticeError";
 import NoticeSuccess from "../../../../Components/Notification/SuccessAlert/NoticeSuccess";
+import DeleteWarning from "../../../../Components/WarningForm/deleteWarning";
 
 export interface Project {
   id: string;
@@ -44,7 +43,7 @@ const MyProject = () => {
   const projectsPerPage = 8;
   const [editProject, setEditProject] = useState<Project | null>(null);
 
-  // Lấy trạng thái từ Redux
+  // Trạng thái thông báo từ Redux
   const success = useAppSelector(
     (state) => state.noticeStore.notifiactionSuccess
   );
@@ -56,12 +55,16 @@ const MyProject = () => {
     (state) => state.noticeStore.isShowNoticeSuccess
   );
 
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const [currentIdToDelete, setCurrentIdToDelete] = useState<string | null>(
+    null
+  );
+
   const handleCloseNotice = () => {
     dispatch(noticeActions.setIsShowNotice(false));
     dispatch(noticeActions.setIsShowNoticeSuccess(false));
   };
 
-  // Xử lý hiển thị thông báo và tự động tắt sau 10s
   useEffect(() => {
     if (isShowNoticeError || isShowNoticeSuccess) {
       setTimeout(() => {
@@ -70,22 +73,28 @@ const MyProject = () => {
     }
   }, [isShowNoticeError, isShowNoticeSuccess]);
 
-  // Xử lý xóa project
-  const handleDeleteProject = async (id: string) => {
-    if (!window.confirm("Are you sure you want to delete this project?"))
-      return;
+  // Xử lý hiển thị modal xác nhận xóa
+  const handleDeleteConfirmation = (id: string) => {
+    setCurrentIdToDelete(id);
+    setIsDeleteOpen(true);
+  };
 
-    try {
-      await apiService.DeleteProject(id);
-      dispatch(
-        noticeActions.setNotificationSuccess("Project deleted successfully!")
-      );
-      dispatch(noticeActions.setIsShowNoticeSuccess(true));
-      refetch(); // Cập nhật danh sách sau khi xóa
-    } catch (error) {
-      console.error("Error deleting project:", error);
-      dispatch(noticeActions.setNotification("Failed to delete project."));
-      dispatch(noticeActions.setIsShowNotice(true));
+  const handleDeleteProject = async () => {
+    if (currentIdToDelete) {
+      try {
+        await apiService.DeleteProject(currentIdToDelete);
+        dispatch(
+          noticeActions.setNotificationSuccess("Project deleted successfully!")
+        );
+        dispatch(noticeActions.setIsShowNoticeSuccess(true));
+        refetch(); // Cập nhật danh sách sau khi xóa
+      } catch (error) {
+        console.error("Error deleting project:", error);
+        dispatch(noticeActions.setNotification("Failed to delete project."));
+        dispatch(noticeActions.setIsShowNotice(true));
+      } finally {
+        setIsDeleteOpen(false);
+      }
     }
   };
 
@@ -94,7 +103,7 @@ const MyProject = () => {
     project.title.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  // Tính toán dữ liệu phân trang
+  // Phân trang
   const indexOfLastProject = currentPage * projectsPerPage;
   const indexOfFirstProject = indexOfLastProject - projectsPerPage;
   const displayedProjects = filteredProjects.slice(
@@ -109,7 +118,7 @@ const MyProject = () => {
         className={`notice-success ${isShowNoticeSuccess ? "open" : "close"}`}
       >
         <NoticeSuccess
-          successNotice={success ? success : ""}
+          successNotice={success || ""}
           onClose={handleCloseNotice}
           showError={isShowNoticeSuccess}
         />
@@ -118,7 +127,7 @@ const MyProject = () => {
       {/* Thông báo lỗi */}
       <div className={`notice-error ${isShowNoticeError ? "open" : "close"}`}>
         <NoticeError
-          errorNotice={errorMsg ? errorMsg : ""}
+          errorNotice={errorMsg || ""}
           onClose={handleCloseNotice}
           showError={isShowNoticeError}
         />
@@ -175,7 +184,7 @@ const MyProject = () => {
               key={project.id}
               project={project}
               onEdit={() => setEditProject(project as Project)}
-              onDelete={() => handleDeleteProject(project.id)}
+              onDelete={() => handleDeleteConfirmation(project.id)}
             />
           ))
         )}
@@ -198,6 +207,16 @@ const MyProject = () => {
           />,
           document.body
         )}
+      {ReactDOM.createPortal(
+        <DeleteWarning
+          isOpen={isDeleteOpen}
+          onClose={() => setIsDeleteOpen(false)}
+          id={currentIdToDelete ?? ""}
+          refetch={refetch} // Gọi refetch sau khi xóa
+          dataType="project" // Loại dữ liệu cần xóa là project
+        />,
+        document.body
+      )}
 
       <Pagination
         totalData={filteredProjects.length}
