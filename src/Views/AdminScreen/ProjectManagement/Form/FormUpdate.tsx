@@ -92,7 +92,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
           c.label.toLocaleLowerCase().trim() ===
           ProjectData.campaignTitle?.toLocaleLowerCase().trim()
       );
-      // console.log("cam", foundCampaign, ProjectData.campaignTitle);
+
       const foundStatus = fixedStatusAdmin.find(
         (s) => s.label === statusLabels[ProjectData?.status]
       );
@@ -115,9 +115,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
         Status: foundStatus || null,
         Description: ProjectData.description || "",
         UserId: ProjectData.userId || "",
-        PreviewImage: ProjectData.logo.includes("http")
-          ? ProjectData.logo
-          : ImageBg,
+        PreviewImage: ProjectData.logo || ImageBg,
         GroupLink: ProjectData.groupLink || "",
         Member: ProjectData.member || 0,
         CampaignId: foundCampaign?.value.toString() || "",
@@ -219,31 +217,13 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
         Address: formData.Address.trim(),
         LimitedMember: formData.LimitedMember || 0,
         Member: formData.Member || 0,
-        Status: formData.StatusValue
-          ? formData.StatusValue == 2
-            ? 1
-            : formData.StatusValue
-          : ProjectData?.status
-          ? ProjectData.status == 2
-            ? 1
-            : ProjectData.status
-          : 0,
+        Status: formData.StatusValue ?? ProjectData?.status ?? 0,
         GroupLink: formData.GroupLink || "null",
         Reason: "null",
         UserId: formData.UserId,
         CampaignId: formData.Campaign?.value.toString() || "",
         Action: formData.StatusValue == 2 ? 3 : 0,
-        Logo:
-          formData.Logo instanceof File
-            ? formData.Logo
-            : await (async () => {
-                if (!formData.IsLogoChanged && ProjectData?.logo) {
-                  const response = await fetch(ProjectData.logo);
-                  const blob = await response.blob();
-                  return new File([blob], "logo.jpg", { type: blob.type });
-                }
-                throw new Error("No logo selected");
-              })(),
+        Logo: formData.Logo,
       };
 
       console.log("Editproject data:", data);
@@ -252,16 +232,16 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
         data
       )) as unknown as apiResponse<nullData>;
       if (!response) {
-        throw new Error("Network error");
+        throw new Error("Phản hồi mạng không ổn");
       }
 
       dispatch(
-        noticeActions.setNotificationSuccess("Update project sucessful")
+        noticeActions.setNotificationSuccess("Chỉnh sửa dự án thành công")
       );
       dispatch(noticeActions.setIsShowNoticeSuccess(true));
     } catch (error) {
       console.error("Thông báo lỗi:", error);
-      let message = "Something went wrong!";
+      let message = "Có lỗi xảy ra!";
       if (error && typeof error === "object" && "message" in error) {
         message = (error as Error).message;
       }

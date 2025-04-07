@@ -40,6 +40,7 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
   const [SelectedStatus, setSelectedStatus] = useState<optionType | null>(null);
   const [Description, setTexDescription] = useState(""); // Đồng bộ PascalCase
   const [previewImage, setPreviewImage] = useState<string>(ImageBg); // Ảnh xem trước
+  const [loading, setLoading] = useState(false);
 
   const setTitle = (e: string) => setTexTitle(e);
   const setAddress = (e: string) => setTexAddress(e);
@@ -134,7 +135,7 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
       EndDate: EndDate || "",
       Address: Address.trim(),
       LimitedMember: LimitedMember || 0,
-      Member: 1,
+      Member: 0,
       Status: statusValue || 0,
       GroupLink: GroupLink || "null",
       Reason: null,
@@ -142,7 +143,8 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
       CampaignId: SelectedCampaign?.value.toString() || "",
     };
     try {
-      console.log("addprojectdta ", data);
+      setLoading(true);
+      console.log("loading ", loading);
       const response = (await apiService.addproject(
         data
       )) as unknown as apiResponse<nullData>;
@@ -163,6 +165,8 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
       dispatch(noticeActions.setNotification(message));
       dispatch(noticeActions.setIsShowNotice(true));
     } finally {
+      setLoading(false);
+      console.log("loading ", loading);
       ClosedModal();
     }
   };
@@ -170,18 +174,7 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
   const role = useAppSelector((state) => state.authStore.role)
     .toLocaleLowerCase()
     .trim();
-  // console.log("data ưe: ", {
-  //   Title,
-  //   Owner,
-  //   Address,
-  //   Duration,
-  //   SelectedCampaign,
-  //   SelectedStatus,
-  //   StartDate,
-  //   EndDate,
-  //   LimitedMember,
-  //   Logo,
-  // });
+
   return (
     <div className="Noti">
       <div
@@ -350,7 +343,7 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
           <div className="form-btn">
             <Button label="Thoát" onClick={ClosedModal} className="btn-exit" />
             <Button
-              label="Add"
+              label={loading ? "loading..." : "Add"}
               onClick={handleOnchange}
               className="btn-delete"
               dis={
@@ -362,7 +355,8 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
                 !StartDate ||
                 !EndDate ||
                 !LimitedMember ||
-                !Logo // Thêm kiểm tra Logo
+                !Logo || // Thêm kiểm tra Logo
+                loading
               }
             />
           </div>
