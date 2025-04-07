@@ -345,7 +345,6 @@ const ListProject = () => {
             editField="status"
             dataTabletype="project"
             needDelete={true}
-            needEdit={true}
             needViewResult={true}
           />
         </div>

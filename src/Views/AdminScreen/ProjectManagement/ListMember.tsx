@@ -117,6 +117,40 @@ const ListMember: React.FC<ListMemberProps> = ({ needNotification = true }) => {
     currentPageIndex ? currentPageIndex * 11 : 11
   );
 
+  //fetchdata
+  const [fetched, setFetched] = useState(false);
+  const needToFetch = () => {
+    if (isShowNoticeSuccess === true) {
+      setFetched((e) => !e);
+    }
+  };
+  useEffect(() => {
+    if (fetched) {
+      dispatch(searchAction.setCurrentPageIndexST(1));
+      refetch();
+      setFetched(false); // Reset after fetching
+    }
+  }, [fetched]);
+  useEffect(() => {
+    needToFetch();
+    setTimeout(() => {
+      dispatch(noticeActions.setNotification(null));
+      dispatch(noticeActions.setIsShowNotice(false));
+      dispatch(noticeActions.setNotificationSuccess(null));
+      dispatch(noticeActions.setIsShowNoticeSuccess(false));
+    }, 10000);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isShowNoticeError, isShowNoticeSuccess]);
+
+  // Xử lý thông báo
+  useEffect(() => {
+    if (isShowNoticeError || isShowNoticeSuccess) {
+      setTimeout(() => {
+        handleCloseNotice();
+      }, 3000);
+    }
+  }, [isShowNoticeError, isShowNoticeSuccess]);
+
   return (
     <div className="ListProject-Container">
       {/* Hiển thị thông báo chỉ khi needNotification là true */}
