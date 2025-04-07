@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import Button from "../../Components/Button/Button";
 import eye from "../../Assets/Image/eye-open.png";
-import imgDefault from "../../Views/UserScreen/img/Group 2411.svg";
+import imgDefault from "../../Assets/Image/Image-Bg.svg";
 import { useNavigate } from "react-router-dom";
 import "./ParticipantCard.scss";
 
