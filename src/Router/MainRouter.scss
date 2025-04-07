@@ -4,8 +4,12 @@
   height: 100%;
   overflow-x: hidden;
   overflow-y: auto;
-  scroll-behavior: smooth; // Cuộn mượt
+  scroll-behavior: smooth;
   transition: all 0.3s ease-in-out;
+  /* Sử dụng hình ảnh thiên nhiên làm nền */
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    url("https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")
+      no-repeat center center/cover;
   .Loading-cover {
     position: fixed;
     top: 0;

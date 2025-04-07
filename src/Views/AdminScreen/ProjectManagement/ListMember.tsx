@@ -1,39 +1,37 @@
 import "./ListProject.scss";
 import { fixedStatusMember } from "../FixData";
 import { useAppDispatch, useAppSelector } from "../../../store";
-import MultiDropDown, {
-  optionType,
-} from "../../../Components/FieldDropDown/Dropdown/Dropdown-multi";
 import NoticeError from "../../../Components/Notification/ErrorAlert/NoticeError";
 import NoticeSuccess from "../../../Components/Notification/SuccessAlert/NoticeSuccess";
 import { noticeActions } from "../../../Reduxs/Notification/Notification";
 import { useEffect, useState } from "react";
 import { searchAction } from "../../../Reduxs/FilterTable/SearchSlice";
-import Pagination from "../../../Components/Pagination/Pagination-nonFunc";
-import DropDownField from "../../../Components/FieldDropDown/DropDownField";
-import Button from "../../../Components/Button/Button";
-import { Plus, FileText } from "lucide-react";
 import { useCustomHeaders } from "./data/CustomHeader";
-import { DatePicker, Select } from "antd";
-import dayjs from "dayjs";
-import customParseFormat from "dayjs/plugin/customParseFormat";
-import useDataCampaignOption from "../CampaignManagement/Data/useDataCampaignOption";
+import { Select } from "antd";
 import useListMemberData from "./data/useDataListMember";
 import TableDropDown from "./Component/TableCheckbox-dropdown";
 import { CurrentProjectInforActions } from "../../../Reduxs/CurrenlyProjectInfor/InforCurrentProjectSlice";
 import { Input } from "antd";
 import PaginationSearch from "../../../Components/Pagination/Pagination-SearchFunc";
+
 const { Search } = Input;
-const ListMember = () => {
+
+// Định nghĩa kiểu cho props
+interface ListMemberProps {
+  needNotification?: boolean; // Prop để quyết định có hiển thị thông báo hay không
+}
+
+const ListMember: React.FC<ListMemberProps> = ({ needNotification = true }) => {
   const dispatch = useAppDispatch();
+
   // Hàm lấy dữ liệu từ sessionStorage
   const getProjectInfoFromSessionStorage = () => {
     try {
       const serializedState = sessionStorage.getItem("currentProjectInfo");
       if (serializedState === null) {
-        return null; // Không có dữ liệu
+        return null;
       }
-      return JSON.parse(serializedState); // Chuyển chuỗi JSON về object
+      return JSON.parse(serializedState);
     } catch (e) {
       console.error("Lỗi khi lấy dữ liệu từ sessionStorage:", e);
       return null;
@@ -47,9 +45,9 @@ const ListMember = () => {
       dispatch(CurrentProjectInforActions.setId(projectInfo.id));
       dispatch(CurrentProjectInforActions.setName(projectInfo.name));
       dispatch(CurrentProjectInforActions.setOwner(projectInfo.OwnerID));
-      // console.log("Đã khôi phục từ sessionStorage:", projectInfo);
     }
   }, [dispatch]);
+
   // Gọi useCustomHeaders trực tiếp trong thân component
   const { headersMember } = useCustomHeaders();
   const error = useAppSelector((state) => state.noticeStore.notifiaction);
@@ -72,43 +70,38 @@ const ListMember = () => {
   );
   const name = useAppSelector((state) => state.CurrentProjectInforStore.name);
   const userId = useAppSelector((state) => state.ProfileStore.userId);
+
   const handleCloseNotice = () => {
     dispatch(noticeActions.setIsShowNotice(false));
     dispatch(noticeActions.setIsShowNoticeSuccess(false));
   };
+
   const { ListMemberData, refetch } = useListMemberData(11, id);
 
   /// Filter
-  const [inputValue, setInputValue] = useState(""); // Giá trị nhập vào ô tìm kiếm
-  const [searchTerm, setSearchTerm] = useState(""); // Giá trị dùng để lọc từ Search
-  const [SelectedCampaign, setSelectedCampaign] = useState<string[]>([]); // Giá trị từ Select
+  const [inputValue, setInputValue] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [SelectedCampaign, setSelectedCampaign] = useState<string[]>([]);
 
   const handleSearch = (value: string) => {
-    setSearchTerm(value); // Cập nhật searchTerm khi nhấn Search
-    dispatch(searchAction.setCurrentPageIndexST(1)); // Reset về trang 1
+    setSearchTerm(value);
+    dispatch(searchAction.setCurrentPageIndexST(1));
   };
 
-  // Hàm xử lý khi chọn nhiều tùy chọn từ Select
   const setMultiCampaignDrop = (selectedValues: string[]) => {
     setSelectedCampaign(selectedValues);
-    dispatch(searchAction.setCurrentPageIndexST(1)); // Reset về trang 1 khi thay đổi Select
+    dispatch(searchAction.setCurrentPageIndexST(1));
   };
 
-  // Lọc dữ liệu dựa trên cả searchTerm và SelectedCampaign
   const filterMultiData = ListMemberData.filter((a) => {
-    // Lọc theo searchTerm
     const term = searchTerm.trim().toLowerCase();
     const matchesProjectTitle =
       !searchTerm || (a.fullName && a.fullName.toLowerCase().includes(term));
     const matchesTotal =
       !searchTerm || (a.projectRole && a.projectRole.toString().includes(term));
-
-    // Lọc theo SelectedCampaign (giả định Expense có trường projectId)
     const matchesProject =
       SelectedCampaign.length === 0 ||
       SelectedCampaign.includes(a.status.toString());
-
-    // Kết hợp các điều kiện: phải thỏa mãn cả searchTerm (nếu có) và SelectedCampaign (nếu có)
     return (matchesProjectTitle || matchesTotal) && matchesProject;
   });
 
@@ -124,25 +117,69 @@ const ListMember = () => {
     currentPageIndex ? currentPageIndex * 11 : 11
   );
 
+  //fetchdata
+  const [fetched, setFetched] = useState(false);
+  const needToFetch = () => {
+    if (isShowNoticeSuccess === true) {
+      setFetched((e) => !e);
+    }
+  };
+  useEffect(() => {
+    if (fetched) {
+      dispatch(searchAction.setCurrentPageIndexST(1));
+      refetch();
+      setFetched(false); // Reset after fetching
+    }
+  }, [fetched]);
+  useEffect(() => {
+    needToFetch();
+    setTimeout(() => {
+      dispatch(noticeActions.setNotification(null));
+      dispatch(noticeActions.setIsShowNotice(false));
+      dispatch(noticeActions.setNotificationSuccess(null));
+      dispatch(noticeActions.setIsShowNoticeSuccess(false));
+    }, 10000);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isShowNoticeError, isShowNoticeSuccess]);
+
+  // Xử lý thông báo
+  useEffect(() => {
+    if (isShowNoticeError || isShowNoticeSuccess) {
+      setTimeout(() => {
+        handleCloseNotice();
+      }, 3000);
+    }
+  }, [isShowNoticeError, isShowNoticeSuccess]);
+
   return (
     <div className="ListProject-Container">
-      <div
-        className={`notice-success ${isShowNoticeSuccess ? "open" : "close"}`}
-      >
-        <NoticeSuccess
-          successNotice={success ? success : ""}
-          onClose={handleCloseNotice}
-          showError={isShowNoticeSuccess}
-        />
-      </div>
-      <div className={`notice-error ${isShowNoticeError ? "open" : "close"}`}>
-        <NoticeError
-          errorNotice={error ? error : ""}
-          onClose={handleCloseNotice}
-          showError={isShowNoticeError}
-        />
-      </div>
-      <div className="content"> List Member - {name}</div>
+      {/* Hiển thị thông báo chỉ khi needNotification là true */}
+      {needNotification && (
+        <>
+          <div
+            className={`notice-success ${
+              isShowNoticeSuccess ? "open" : "close"
+            }`}
+          >
+            <NoticeSuccess
+              successNotice={success ? success : ""}
+              onClose={handleCloseNotice}
+              showError={isShowNoticeSuccess}
+            />
+          </div>
+          <div
+            className={`notice-error ${isShowNoticeError ? "open" : "close"}`}
+          >
+            <NoticeError
+              errorNotice={error ? error : ""}
+              onClose={handleCloseNotice}
+              showError={isShowNoticeError}
+            />
+          </div>
+        </>
+      )}
+
+      <div className="content">List Member - {name}</div>
       <div className="filter-container">
         <div className="search-dropdown">
           <div className="dropdown-container-campaign">
@@ -165,7 +202,7 @@ const ListMember = () => {
                 maxTagCount={3}
                 maxTagTextLength={10}
                 options={fixedStatusMember}
-                onChange={setMultiCampaignDrop} // Lọc ngay khi thay đổi Select
+                onChange={setMultiCampaignDrop}
                 value={SelectedCampaign}
                 filterOption={(input, option) =>
                   (option?.label ?? "")
@@ -189,7 +226,6 @@ const ListMember = () => {
             editField="status"
             dataTabletype="member"
             isOwner={userId == ownerId}
-            // isOwner={true}
           />
         </div>
         <div className="wrap-pagination">

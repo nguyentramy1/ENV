@@ -2,7 +2,7 @@ import "./ProjectDetails.scss";
 import Button from "../../../../Components/Button/Button";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import useOneProjectData from "../../../AdminScreen/ProjectManagement/data/DataProject";
-import imgDefaul from "../../img/Group 2411.svg";
+import imgDefaul from "../../../../Assets/Image/Image-Bg.svg";
 import { useAppDispatch, useAppSelector } from "../../../../store";
 import { noticeActions } from "../../../../Reduxs/Notification/Notification";
 import { apiService } from "../../../../AxiosConfig/apiService";
@@ -13,6 +13,9 @@ import FormUpdate from "../../../AdminScreen/ProjectManagement/Form/FormUpdate";
 import ReactDOM from "react-dom";
 import DeleteWarning from "../../../../Components/WarningForm/deleteWarning"; // Import DeleteWarning
 import FormAddReport from "../../../AdminScreen/ProjectManagement/Form/FormAddReport";
+import ListMember from "../../../AdminScreen/ProjectManagement/ListMember";
+import { CurrentProjectInforActions } from "../../../../Reduxs/CurrenlyProjectInfor/InforCurrentProjectSlice";
+import { searchAction } from "../../../../Reduxs/FilterTable/SearchSlice";
 export interface Project {
   id: string;
   userId: string;
@@ -56,12 +59,22 @@ const ProjectDetails = () => {
   const id = useAppSelector((state) => state.CurrentProjectInforStore.id);
   const userId = useAppSelector((state) => state.ProfileStore.userId);
   const { project } = location.state || { project: "null" };
-  const { ProjectData } = useOneProjectData(ProjectId || "");
+  const { ProjectData, refetch } = useOneProjectData(ProjectId || "");
   const [isApplying, setIsApplying] = useState(false);
   const [hasApplied, setHasApplied] = useState(false); // Kiểm tra user đã apply chưa
   const [editProject, setEditProject] = useState<Project | null>(null);
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [isAddReportOpen, setIsAddReportOpen] = useState(false); // Quản lý trạng thái mở modal
+  //lưu dữ liệu vào redux
+
+  useEffect(() => {
+    if (ProjectData) {
+      console.log("idpj", ProjectData.id);
+      dispatch(CurrentProjectInforActions.setId(ProjectData.id));
+      dispatch(CurrentProjectInforActions.setName(ProjectData.title));
+      dispatch(CurrentProjectInforActions.setOwner(ProjectData.userId));
+    }
+  }, [ProjectData]);
 
   // Hàm xử lý khi nhấn nút "Add Result"
   const handleAddResultClick = () => {
@@ -157,24 +170,39 @@ const ProjectDetails = () => {
     setCurrentIdToDelete(id);
     setIsDeleteOpen(true);
   };
-
-  const handleDeleteProject = async () => {
-    if (currentIdToDelete) {
-      try {
-        await apiService.DeleteProject(currentIdToDelete);
-        dispatch(
-          noticeActions.setNotificationSuccess("Project deleted successfully!")
-        );
-        dispatch(noticeActions.setIsShowNoticeSuccess(true));
-      } catch (error) {
-        console.error("Error deleting project:", error);
-        dispatch(noticeActions.setNotification("Failed to delete project."));
-        dispatch(noticeActions.setIsShowNotice(true));
-      } finally {
-        setIsDeleteOpen(false);
-      }
+  //fetchdata
+  const [fetched, setFetched] = useState(false);
+  const needToFetch = () => {
+    if (isShowNoticeSuccess === true) {
+      setFetched((e) => !e);
     }
   };
+  useEffect(() => {
+    if (fetched) {
+      dispatch(searchAction.setCurrentPageIndexST(1));
+      refetch();
+      setFetched(false); // Reset after fetching
+    }
+  }, [fetched]);
+  useEffect(() => {
+    needToFetch();
+    setTimeout(() => {
+      dispatch(noticeActions.setNotification(null));
+      dispatch(noticeActions.setIsShowNotice(false));
+      dispatch(noticeActions.setNotificationSuccess(null));
+      dispatch(noticeActions.setIsShowNoticeSuccess(false));
+    }, 10000);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isShowNoticeError, isShowNoticeSuccess]);
+
+  // Xử lý thông báo
+  useEffect(() => {
+    if (isShowNoticeError || isShowNoticeSuccess) {
+      setTimeout(() => {
+        handleCloseNotice();
+      }, 3000);
+    }
+  }, [isShowNoticeError, isShowNoticeSuccess]);
 
   return (
     <section className="project-details">
@@ -233,10 +261,16 @@ const ProjectDetails = () => {
                 className="addResult-button"
               />
             </div>
-          ) : hasApplied ? (
+          ) : ProjectData?.applicationStatus != 0 ? (
             <Button
               onClick={() => {}}
-              label="Applied"
+              label={
+                ProjectData?.applicationStatus == 1
+                  ? "Applied"
+                  : ProjectData?.applicationStatus == 2
+                  ? "Joined"
+                  : "Reject"
+              }
               className="applied-button"
               dis={true}
             />
@@ -301,7 +335,11 @@ const ProjectDetails = () => {
           </div>
         </div>
       </div>
-
+      {ProjectData?.userId === userId && (
+        <div className="listmember">
+          <ListMember needNotification={false} />
+        </div>
+      )}
       {editProject &&
         ReactDOM.createPortal(
           <FormUpdate

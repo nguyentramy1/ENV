@@ -51,6 +51,7 @@ export interface Project {
   limitedMember: number;
   member: number;
   status: number;
+  applicationStatus: number;
   groupLink: string;
   reason: string | null;
   userId: string;
