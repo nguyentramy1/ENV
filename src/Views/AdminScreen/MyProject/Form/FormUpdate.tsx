@@ -223,17 +223,7 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
         UserId: formData.UserId,
         CampaignId: formData.Campaign?.value.toString() || "",
         Action: formData.StatusValue == 2 ? 3 : 0,
-        Logo:
-          formData.Logo instanceof File
-            ? formData.Logo
-            : await (async () => {
-                if (!formData.IsLogoChanged && ProjectData?.logo) {
-                  const response = await fetch(ProjectData.logo);
-                  const blob = await response.blob();
-                  return new File([blob], "logo.jpg", { type: blob.type });
-                }
-                throw new Error("No logo selected");
-              })(),
+        Logo: formData.Logo,
       };
 
       console.log("Editproject data:", data);

@@ -94,7 +94,7 @@ export const apiService = {
     const data = new FormData();
     data.append("Id", datas.Id);
     data.append("Title", datas.Title);
-    if (datas.Logo) {
+    if (datas.Logo != null) {
       data.append("Logo", datas.Logo);
     }
 
