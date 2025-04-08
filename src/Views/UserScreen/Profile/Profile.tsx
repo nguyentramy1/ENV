@@ -9,7 +9,7 @@ import {
   UserProfile,
 } from "../../../AxiosConfig/DataType";
 import Input from "../../../Components/Input/Input";
-import imgDefaul from "../img/Group 2411.svg";
+import imgDefaul from "../../../Assets/Image/Image-Bg.svg";
 import { Upload, Button } from "antd"; // Thêm UploadChangeParam
 import { UploadChangeParam } from "antd/es/upload/interface";
 import { UploadOutlined } from "@ant-design/icons"; // Icon tùy chọn
@@ -18,6 +18,7 @@ import { useDispatch } from "react-redux";
 import { noticeActions } from "../../../Reduxs/Notification/Notification";
 import NoticeSuccess from "../../../Components/Notification/SuccessAlert/NoticeSuccess";
 import NoticeError from "../../../Components/Notification/ErrorAlert/NoticeError";
+import { Select } from "antd";
 interface UserProfileData {
   FirstName: string;
   LastName: string;
@@ -27,7 +28,7 @@ interface UserProfileData {
   PhoneNumber: string;
   Email: string;
   Bio: string;
-  Language: string;
+  Language: string[];
   Education: string;
   Skill: string;
   Experience: string;
@@ -48,6 +49,18 @@ const Profile = () => {
       .toString()
       .padStart(2, "0")}/${date.getFullYear()}`;
   };
+
+  // Hàm định dạng ngày cho input type="date" (YYYY-MM-DD)
+  const formatDateForInput = (dateString: string) => {
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) {
+      console.error("Ngày không hợp lệ:", dateString);
+      return "";
+    }
+    return `${date.getFullYear()}-${(date.getMonth() + 1)
+      .toString()
+      .padStart(2, "0")}-${date.getDate().toString().padStart(2, "0")}`;
+  };
   const getIframeUrl = (avatar?: string) => {
     if (!avatar) return "https://via.placeholder.com/200"; // URL mặc định nếu không có avatar
     if (avatar.includes("drive.google.com")) {
@@ -67,7 +80,7 @@ const Profile = () => {
     PhoneNumber: "",
     Email: "",
     Bio: "",
-    Language: "",
+    Language: ["Vietnamese"], // Default to array with Vietnamese
     Education: "",
     Skill: "",
     Experience: "",
@@ -83,7 +96,9 @@ const Profile = () => {
       setFormData({
         FirstName: profile.firstName ?? "",
         LastName: profile.lastName ?? "",
-        DateOfBirth: profile.dateOfBirth ?? "",
+        DateOfBirth: profile.dateOfBirth
+          ? formatDateForInput(profile.dateOfBirth)
+          : "",
         Gender: profile.gender ?? 2,
         Address: profile.address ?? "",
         Email: profile.email ?? "",
@@ -93,7 +108,9 @@ const Profile = () => {
         Experience: profile.experience ?? "",
         Certificate: profile.certificate ?? "",
         Skill: profile.skill ?? "",
-        Language: "Vietnamese",
+        Language: profile.language
+          ? profile.language.split(",")
+          : ["Vietnamese"], // Assuming language is stored as comma-separated string
         Bio: profile.bio ?? "",
       });
     }
@@ -110,59 +127,62 @@ const Profile = () => {
   const dispatch = useDispatch();
   const EditProfile = async () => {
     try {
-      // Kiểm tra xem AvatarFile có tồn tại không
-      if (!formData.AvatarFile) {
-        dispatch(
-          noticeActions.setNotification("Vui lòng chọn một ảnh đại diện!")
-        );
-        dispatch(noticeActions.setIsShowNotice(true));
-        return; // Dừng hàm nếu không có AvatarFile
-      }
-
-      // Tạo data với AvatarFile đã được đảm bảo không null
+      // Prepare the data object with all required fields
       const data = {
-        ...formData,
-        Gender: formData.Gender ?? 2, // Mặc định là 2 nếu Gender null
-        AvatarFile: formData.AvatarFile, // Đã kiểm tra ở trên, chắc chắn là File
+        FirstName: formData.FirstName,
+        LastName: formData.LastName,
+        DateOfBirth: formData.DateOfBirth,
+        Gender: formData.Gender ?? 2, // Default to 2 if null
+        Address: formData.Address,
+        PhoneNumber: formData.PhoneNumber,
+        Email: formData.Email,
+        Bio: formData.Bio,
+        Language: formData.Language.join(","),
+        Education: formData.Education,
+        Skill: formData.Skill,
+        Experience: formData.Experience,
+        Certificate: formData.Certificate,
+        AvatarFile: formData.AvatarFile, // Can be null as per API definition
       };
-      console.log("Dữ liệu:", data);
 
-      const response = (await apiService.editUserProfile(
-        userId,
-        data
-      )) as unknown as apiResponse<nullData>;
+      // Call the API function
+      const response = await apiService.editUserProfile(userId, data);
 
+      // Check response success
       if (!response) {
-        throw new Error("Phản hồi mạng không ổn");
+        throw new Error("Network response was not ok");
       }
 
+      // Show success notification
       dispatch(
-        noticeActions.setNotificationSuccess("Chỉnh sửa hồ sơ thành công")
+        noticeActions.setNotificationSuccess("Profile updated successfully")
       );
       dispatch(noticeActions.setIsShowNoticeSuccess(true));
+
+      // Refetch the updated profile data
+      refetch();
     } catch (error) {
-      console.error("Thông báo lỗi:", error);
-      let message = "Đã xảy ra lỗi!";
-      if (error && typeof error === "object" && "message" in error) {
-        message = (error as Error).message;
+      console.error("Error updating profile:", error);
+      let message = "An error occurred!";
+      if (error instanceof Error) {
+        message = error.message;
       }
+      // Show error notification
       dispatch(noticeActions.setNotification(message));
       dispatch(noticeActions.setIsShowNotice(true));
-    } finally {
-      refetch();
     }
   };
 
   const handleSave = async () => {
     EditProfile(); // Gọi API để lưu
     setIsEditing(false); // Thoát chế độ chỉnh sửa nếu thành công
-    console.log("Dữ liệu:", formData);
+    // console.log("Dữ liệu:", formData);
   };
 
   const handleImageChange = (info: UploadChangeParam) => {
-    console.log("onChange triggered:", info); // Debug toàn bộ info
+    // console.log("onChange triggered:", info); // Debug toàn bộ info
     const file = info.fileList[0]?.originFileObj; // Lấy file từ fileList
-    console.log("Selected file:", file); // Debug file
+    // console.log("Selected file:", file); // Debug file
     if (file) {
       setFormData((prev) => ({ ...prev, AvatarFile: file }));
     }
@@ -228,17 +248,44 @@ const Profile = () => {
         />
       </div>
       <div className="profile-header">
-        <div className="avatar">
-          <iframe
-            width="300"
-            height="300"
-            src={getIframeUrl(profile?.avatar)}
-            title="Profile Avatar"
-            style={{ border: "none", borderRadius: "50%" }} // Làm tròn iframe
-            onError={(e) =>
-              console.log("Lỗi tải iframe từ:", profile?.avatar, e)
-            }
-          />
+        <div className="avatar-wrapper">
+          {formData.AvatarFile ? (
+            // Nếu người dùng đã chọn ảnh mới thì preview ảnh đó
+            <img
+              className="avatar-preview"
+              src={URL.createObjectURL(formData.AvatarFile)}
+              alt="Preview Avatar"
+              width="300"
+              height="300"
+            />
+          ) : (
+            // Nếu chưa chọn ảnh thì hiển thị ảnh từ backend (drive.google)
+            <iframe
+              className="avatar-iframe"
+              width="300"
+              height="300"
+              src={getIframeUrl(profile?.avatar)}
+              title="Profile Avatar"
+              onError={(e) =>
+                console.log("Lỗi tải iframe từ:", profile?.avatar, e)
+              }
+            />
+          )}
+
+          {isEditing && (
+            <Upload
+              accept="image/*"
+              fileList={[]}
+              onChange={handleImageChange}
+              beforeUpload={() => false}
+              maxCount={1}
+              showUploadList={false}
+            >
+              <Button icon={<UploadOutlined />} className="upload-button">
+                Chọn ảnh
+              </Button>
+            </Upload>
+          )}
         </div>
         <h2 className={isEditing ? "centered" : ""}>
           My profile{" "}
@@ -320,26 +367,6 @@ const Profile = () => {
                 onChange={(e) => setFormData({ ...formData, Address: e })}
                 className="info"
               />
-              <Upload
-                accept="image/*"
-                fileList={
-                  formData.AvatarFile
-                    ? [
-                        {
-                          uid: "-1",
-                          name: formData.AvatarFile.name,
-                          status: "done",
-                          url: URL.createObjectURL(formData.AvatarFile),
-                        },
-                      ]
-                    : []
-                }
-                onChange={handleImageChange}
-                beforeUpload={() => false}
-                maxCount={1}
-              >
-                <Button icon={<UploadOutlined />}>Chọn ảnh</Button>
-              </Upload>
             </>
           ) : (
             <>
@@ -436,13 +463,20 @@ const Profile = () => {
       <div className="profile-section">
         <h3>Language</h3>
         {isEditing ? (
-          <select name="language" value={formData.Language} onChange={() => {}}>
-            <option value="Vietnamese">Vietnamese</option>
-            <option value="English">English</option>
-            <option value="French">French</option>
-          </select>
+          <Select
+            mode="multiple" // Enable multiple selection
+            style={{ width: "100%" }}
+            value={formData.Language}
+            onChange={(value) => setFormData({ ...formData, Language: value })}
+            placeholder="Select languages"
+          >
+            <Select.Option value="Vietnamese">Vietnamese</Select.Option>
+            <Select.Option value="English">English</Select.Option>
+            <Select.Option value="French">French</Select.Option>
+            {/* Add more language options as needed */}
+          </Select>
         ) : (
-          <p>{formData.Language}</p>
+          <p>{formData.Language.join(", ")}</p> // Display languages in one line with comma separation
         )}
       </div>
 

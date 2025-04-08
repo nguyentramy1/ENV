@@ -276,7 +276,7 @@ export const apiService = {
       Skill: string;
       Experience: string;
       Certificate: string;
-      AvatarFile: File;
+      AvatarFile: File | null; // Sửa thành File | null để cho phép không có ảnh
     }
   ) => {
     // Tạo FormData để gửi dữ liệu
@@ -294,7 +294,11 @@ export const apiService = {
     formData.append("Skill", data.Skill);
     formData.append("Experience", data.Experience);
     formData.append("Certificate", data.Certificate);
-    formData.append("AvatarFile", data.AvatarFile);
+
+    // Chỉ thêm AvatarFile nếu nó tồn tại
+    if (data.AvatarFile) {
+      formData.append("AvatarFile", data.AvatarFile);
+    }
 
     // Gửi yêu cầu với FormData
     return API.put(`/api/UserProfile/edit/${id}`, formData, {

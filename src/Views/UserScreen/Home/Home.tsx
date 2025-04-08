@@ -129,16 +129,16 @@ const Home = () => {
             </p>
           </div>
           <div className="achievement">
-            <h3>🌍 10,000+ Người hưởng lợi</h3>
+            <h3>🌍 3,000+ Người nhận được trợ giúp</h3>
             <p>
-              Hỗ trợ hơn 10,000 người trong các hoạt động giáo dục, bảo vệ môi
+              Hỗ trợ hơn 3,000 người trong các hoạt động giáo dục, bảo vệ môi
               trường và thiện nguyện.
             </p>
           </div>
           <div className="achievement">
-            <h3>🤝 50+ Đối tác đồng hành</h3>
+            <h3>🤝 30+ Đối tác đồng hành</h3>
             <p>
-              Hợp tác cùng hơn 50 tổ chức, doanh nghiệp và cá nhân có chung tầm
+              Hợp tác cùng hơn 30 tổ chức, doanh nghiệp và cá nhân có chung tầm
               nhìn phát triển bền vững.
             </p>
           </div>
