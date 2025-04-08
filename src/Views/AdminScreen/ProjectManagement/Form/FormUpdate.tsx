@@ -78,6 +78,10 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
     IsLogoChanged: false,
   });
 
+  // Thêm state cho thông báo lỗi
+  const [startDateError, setStartDateError] = useState<string | null>(null);
+  const [endDateError, setEndDateError] = useState<string | null>(null);
+
   useEffect(() => {
     if (isOpen && ProjectData) {
       const statusLabels: Record<number, string> = {
@@ -149,8 +153,27 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
   const handleStartDateChange = (date: any) => {
     if (date) {
       const formattedDate = date.format("DD/MM/YYYY");
-      setFormData((prev) => ({ ...prev, StartDate: formattedDate }));
+      const parsedStartDate = dayjs(formattedDate, "DD/MM/YYYY");
+      const parsedEndDate = formData.EndDate
+        ? dayjs(formData.EndDate, "DD/MM/YYYY")
+        : null;
+
+      if (parsedEndDate && parsedStartDate.isAfter(parsedEndDate)) {
+        setStartDateError("Start date cannot be after end date");
+        setFormData((prev) => ({ ...prev, StartDate: null }));
+      } else {
+        setStartDateError(null);
+        setFormData((prev) => ({ ...prev, StartDate: formattedDate }));
+        // Kiểm tra ngược lại với EndDate
+        if (parsedEndDate && parsedEndDate.isBefore(parsedStartDate)) {
+          setEndDateError("End date cannot be before start date");
+          setFormData((prev) => ({ ...prev, EndDate: null }));
+        } else {
+          setEndDateError(null);
+        }
+      }
     } else {
+      setStartDateError(null);
       setFormData((prev) => ({ ...prev, StartDate: null }));
     }
   };
@@ -158,8 +181,20 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
   const handleEndDateChange = (date: any) => {
     if (date) {
       const formattedDate = date.format("DD/MM/YYYY");
-      setFormData((prev) => ({ ...prev, EndDate: formattedDate }));
+      const parsedEndDate = dayjs(formattedDate, "DD/MM/YYYY");
+      const parsedStartDate = formData.StartDate
+        ? dayjs(formData.StartDate, "DD/MM/YYYY")
+        : null;
+
+      if (parsedStartDate && parsedEndDate.isBefore(parsedStartDate)) {
+        setEndDateError("End date cannot be before start date");
+        setFormData((prev) => ({ ...prev, EndDate: null }));
+      } else {
+        setEndDateError(null);
+        setFormData((prev) => ({ ...prev, EndDate: formattedDate }));
+      }
     } else {
+      setEndDateError(null);
       setFormData((prev) => ({ ...prev, EndDate: null }));
     }
   };
@@ -196,6 +231,8 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
       StatusValue: null,
       IsLogoChanged: false,
     });
+    setStartDateError(null); // Reset lỗi
+    setEndDateError(null); // Reset lỗi
     onClose();
   };
 
@@ -217,7 +254,11 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
         Address: formData.Address.trim(),
         LimitedMember: formData.LimitedMember || 0,
         Member: formData.Member || 0,
-        Status: formData.StatusValue ?? ProjectData?.status ?? 0,
+        Status: formData.StatusValue
+          ? formData.StatusValue === 2
+            ? 1
+            : formData.StatusValue
+          : ProjectData?.status ?? 0,
         GroupLink: formData.GroupLink || "null",
         Reason: "null",
         UserId: formData.UserId,
@@ -464,6 +505,9 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       format="DD/MM/YYYY"
                       disabled={Role === "User" && formData.StatusValue !== 0}
                     />
+                    {startDateError && (
+                      <span className="error-message">{startDateError}</span>
+                    )}
                   </div>
                   <div className="item-input">
                     <h2>
@@ -476,6 +520,9 @@ const FormUpdate: React.FC<Props> = ({ onClose, isOpen, idProject }) => {
                       format="DD/MM/YYYY"
                       disabled={Role === "User" && formData.StatusValue !== 0}
                     />
+                    {endDateError && (
+                      <span className="error-message">{endDateError}</span>
+                    )}
                   </div>
                   <div className="item-input">
                     <h2>

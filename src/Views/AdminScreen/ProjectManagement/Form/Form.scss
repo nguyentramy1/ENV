@@ -157,6 +157,14 @@
                     }
                   }
                 }
+                .error-message {
+                  position: absolute; // Định vị tuyệt đối
+                  top: 100%; // Đặt ngay dưới input
+                  left: 0;
+                  color: red;
+                  font-size: 12px;
+                  margin-top: 2px; // Khoảng cách nhỏ so với input
+                }
               }
             }
           }
