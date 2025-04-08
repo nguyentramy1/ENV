@@ -1,5 +1,9 @@
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap");
+
 .home {
-  font-family: Arial, sans-serif;
+  font-family: "Quicksand", sans-serif;
 }
 
 .banner img {
@@ -64,6 +68,7 @@
 }
 .achievements {
   background-color: #eeeeee83;
+  padding-bottom: 60px;
   h2 {
     color: #47e5a8;
     font-size: 28px;
