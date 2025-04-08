@@ -27,6 +27,7 @@ export interface Project {
   address: string;
   limitedNumber: number;
   status: string;
+  campaignTitle?: string; // Chỉ sử dụng campaignTitle
 }
 
 const MyProject = () => {
@@ -61,6 +62,11 @@ const MyProject = () => {
     null
   );
 
+  // Lấy danh sách campaign từ Redux
+  const campaignOptions = useAppSelector(
+    (state) => state.CampaignStore.CampaignOption
+  );
+
   const handleCloseNotice = () => {
     dispatch(noticeActions.setIsShowNotice(false));
     dispatch(noticeActions.setIsShowNoticeSuccess(false));
@@ -74,15 +80,21 @@ const MyProject = () => {
     }
   }, [isShowNoticeError, isShowNoticeSuccess]);
 
-  // Xử lý hiển thị modal xác nhận xóa
   const handleDeleteConfirmation = (id: string) => {
     setCurrentIdToDelete(id);
     setIsDeleteOpen(true);
   };
-  // Lọc danh sách project theo searchTerm
-  const filteredProjects = projects.filter((project) =>
-    project.title.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+
+  // Lọc danh sách project theo searchTerm và campaignTitle
+  const filteredProjects = projects.filter((project) => {
+    const matchesSearch = project.title
+      .toLowerCase()
+      .startsWith(searchTerm.toLowerCase()); // Chỉ khớp với title bắt đầu bằng searchTerm
+    const matchesCampaign = selectedCampaign
+      ? project.campaignTitle?.toLowerCase() === selectedCampaign.toLowerCase()
+      : true;
+    return matchesSearch && matchesCampaign;
+  });
 
   // Phân trang
   const indexOfLastProject = currentPage * projectsPerPage;
@@ -127,12 +139,10 @@ const MyProject = () => {
           </div>
           <div className="filters">
             <DropDownField
-              options={useAppSelector(
-                (state) => state.CampaignStore.CampaignOption
-              )}
+              options={campaignOptions}
               selected={selectedCampaign}
               onChange={(option) =>
-                setSelectedCampaign(option ? option.value : undefined)
+                setSelectedCampaign(option ? option.label : undefined)
               }
               className="campaign"
               placeHolder="Select Campaign"
@@ -193,8 +203,8 @@ const MyProject = () => {
           isOpen={isDeleteOpen}
           onClose={() => setIsDeleteOpen(false)}
           id={currentIdToDelete ?? ""}
-          refetch={refetch} // Gọi refetch sau khi xóa
-          dataType="project" // Loại dữ liệu cần xóa là project
+          refetch={refetch}
+          dataType="project"
         />,
         document.body
       )}
