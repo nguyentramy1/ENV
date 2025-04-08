@@ -80,6 +80,20 @@ export interface ParticipantProject {
   title: string;
   participants: Participant[];
 }
+export interface Statistic {
+  month: string;
+  totalProjects: number;
+  projectStatusCounts: {
+    Pending: number;
+    InProgress: number;
+    Completed: number;
+    Rejected: number;
+  };
+  userAccessCount: number;
+  campaignCount: number;
+  campaignProjectCount: number;
+  completionRate: number;
+}
 export interface Participant {
   id: string;
   projectRole: string;

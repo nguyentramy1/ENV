@@ -126,7 +126,6 @@ const ListCampaign = () => {
     const matchesStatus =
       SelectedStatus.length === 0 ||
       SelectedStatus.includes(a.status.toString());
-    console.log("númatts", SelectedStatus);
 
     // Kết hợp tất cả các điều kiện
     return (

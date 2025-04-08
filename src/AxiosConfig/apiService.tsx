@@ -541,4 +541,8 @@ export const apiService = {
   DeleteSponsor: (id: string) => {
     return API.delete(`/api/Sponsor/${id}`);
   },
+  //Report
+  getReport: () => {
+    return API.get("/api/AdminReport/monthlyReport");
+  },
 };
