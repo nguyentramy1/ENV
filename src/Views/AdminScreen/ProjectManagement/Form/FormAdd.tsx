@@ -13,7 +13,7 @@ import DropDownField, {
 } from "../../../../Components/FieldDropDown/DropDownField";
 import { fixedStatusAdmin } from "../../FixData";
 import { useAppSelector } from "../../../../store";
-import ImageBg from "../../../../Assets/Image/Image-Bg.svg";
+import ImageBg from "../../../../Assets/Image/add-image.png";
 import useDataCampaignOption from "../../CampaignManagement/Data/useDataCampaignOption";
 
 type Props = {
@@ -27,20 +27,24 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
   const fullname = useAppSelector((state) => state.ProfileStore.fullname);
   const [Title, setTexTitle] = useState("");
   const [Owner, setTexOwner] = useState(fullname);
-  const [Address, setTexAddress] = useState(""); // Đồng bộ PascalCase
-  const [Duration, setTexDuration] = useState(""); // Đồng bộ PascalCase
+  const [Address, setTexAddress] = useState("");
+  const [Duration, setTexDuration] = useState("");
   const [SelectedCampaign, setSelectedCampaign] = useState<optionType | null>(
     null
   );
-  const [LimitedMember, setLimittedMember] = useState<number | null>(null); // Đồng bộ PascalCase
-  const [StartDate, setStartDate] = useState<string | null>(null); // Đồng bộ PascalCase
-  const [EndDate, setEndDate] = useState<string | null>(null); // Đồng bộ PascalCase
+  const [LimitedMember, setLimittedMember] = useState<number | null>(null);
+  const [StartDate, setStartDate] = useState<string | null>(null);
+  const [EndDate, setEndDate] = useState<string | null>(null);
   const [Logo, setLogo] = useState<File | null>(null);
-  const [GroupLink, setGrouplink] = useState(""); // Đồng bộ PascalCase
+  const [GroupLink, setGrouplink] = useState("");
   const [SelectedStatus, setSelectedStatus] = useState<optionType | null>(null);
-  const [Description, setTexDescription] = useState(""); // Đồng bộ PascalCase
-  const [previewImage, setPreviewImage] = useState<string>(ImageBg); // Ảnh xem trước
+  const [Description, setTexDescription] = useState("");
+  const [previewImage, setPreviewImage] = useState<string>(ImageBg);
   const [loading, setLoading] = useState(false);
+
+  // Thêm state cho thông báo lỗi
+  const [startDateError, setStartDateError] = useState<string | null>(null);
+  const [endDateError, setEndDateError] = useState<string | null>(null);
 
   const setTitle = (e: string) => setTexTitle(e);
   const setAddress = (e: string) => setTexAddress(e);
@@ -53,21 +57,44 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
     }
   };
   const setDescription = (e: string) => setTexDescription(e);
+
+  // Cập nhật hàm setStartdate
   const setStartdate = (e: string) => {
     const date = new Date(e);
     if (isNaN(date.getTime())) {
       console.error("Ngày không hợp lệ");
       return;
     }
-    setStartDate(e);
+
+    if (EndDate && new Date(e) > new Date(EndDate)) {
+      setStartDateError("Start date cannot be after end date");
+      setStartDate(null);
+    } else {
+      setStartDateError(null);
+      setStartDate(e);
+      // Kiểm tra lại EndDate nếu đã có giá trị
+      if (EndDate && new Date(EndDate) < new Date(e)) {
+        setEndDateError("End date cannot be before start date");
+        setEndDate(null);
+      }
+    }
   };
+
+  // Cập nhật hàm setEnddate
   const setEnddate = (e: string) => {
     const date = new Date(e);
     if (isNaN(date.getTime())) {
       console.error("Ngày không hợp lệ");
       return;
     }
-    setEndDate(e);
+
+    if (StartDate && new Date(e) < new Date(StartDate)) {
+      setEndDateError("End date cannot be before start date");
+      setEndDate(null);
+    } else {
+      setEndDateError(null);
+      setEndDate(e);
+    }
   };
 
   const dispatch = useDispatch();
@@ -78,15 +105,15 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
 
   // Xử lý upload file
   const handleImageChange = (info: UploadChangeParam) => {
-    const file = info.fileList[0]?.originFileObj; // Lấy file gốc
-    console.log("onChange triggered:", info); // Debug toàn bộ info
-    console.log("Selected file:", file); // Debug file
+    const file = info.fileList[0]?.originFileObj;
+    console.log("onChange triggered:", info);
+    console.log("Selected file:", file);
     if (file) {
-      setLogo(file); // Lưu file vào state Logo
+      setLogo(file);
       const reader = new FileReader();
       reader.onload = (e) => {
         if (e.target?.result) {
-          setPreviewImage(e.target.result as string); // Cập nhật ảnh xem trước
+          setPreviewImage(e.target.result as string);
         }
       };
       reader.readAsDataURL(file);
@@ -110,7 +137,9 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
     setTexOwner("");
     setLogo(null);
     setGrouplink("");
-    setPreviewImage(ImageBg); // Reset ảnh xem trước
+    setPreviewImage(ImageBg);
+    setStartDateError(null); // Reset lỗi
+    setEndDateError(null); // Reset lỗi
     onClose();
   };
 
@@ -204,14 +233,27 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
                       : []
                   }
                   onChange={handleImageChange}
-                  beforeUpload={() => false} // Ngăn upload tự động
+                  beforeUpload={() => false}
                   maxCount={1}
+                  style={{ border: "1px solid black" }}
                 >
                   <img
-                    src={previewImage} // Hiển thị ảnh xem trước hoặc ảnh mặc định
+                    src={previewImage}
                     alt="Project Logo"
                     className="logo-image"
+                    style={{ paddingTop: "10px" }}
                   />
+                  <div
+                    style={{
+                      width: "100%",
+                      display: "flex",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <span style={{ color: "#00bfff", fontWeight: "400" }}>
+                      Upload image here
+                    </span>
+                  </div>
                 </Upload>
               </div>
             </div>
@@ -303,6 +345,9 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
                       value={StartDate || ""}
                       type="date"
                     />
+                    {startDateError && (
+                      <span className="error-message">{startDateError}</span>
+                    )}
                   </div>
                   <div className="item-input">
                     <h2>
@@ -314,6 +359,9 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
                       value={EndDate || ""}
                       type="date"
                     />
+                    {endDateError && (
+                      <span className="error-message">{endDateError}</span>
+                    )}
                   </div>
                   <div className="item-input">
                     <h2>
@@ -355,7 +403,7 @@ const FormAdd: React.FC<Props> = ({ onClose, isOpen, refetch }) => {
                 !StartDate ||
                 !EndDate ||
                 !LimitedMember ||
-                !Logo || // Thêm kiểm tra Logo
+                !Logo ||
                 loading
               }
             />
