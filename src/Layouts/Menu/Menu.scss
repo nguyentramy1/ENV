@@ -281,7 +281,7 @@
         overflow: hidden;
         height: none;
         transform: translateY(-19px);
-        background-color: #303030;
+        background-color: #ffffff;
         margin-left: 25px;
 
         .overlay {
@@ -478,6 +478,7 @@
         visibility: hidden; // Ẩn khi đóng
         transition: all 0.3s linear;
         overflow: hidden;
+        background-color: #303030;
       }
     }
   }

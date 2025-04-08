@@ -16,9 +16,10 @@ const Menu: React.FC = () => {
   const [openIndexes, setOpenIndexes] = useState<number[]>([]);
   const [selectedSubItemIndexes, setSelectedSubItemIndexes] = useState<
     number[]
-  >([]); // Mảng để lưu chỉ số subItem được chọn cho từng menu
+  >([]);
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [isFixed, setIsFixed] = useState<boolean>(false); // Thêm state kiểm tra fixed
+  const [isFixed, setIsFixed] = useState<boolean>(false);
+  const menuRef = useRef<HTMLDivElement>(null); // Thêm ref cho menu
 
   const currentMenuOption = useAppSelector(
     (state) => state.menuStore.indexOption
@@ -32,21 +33,21 @@ const Menu: React.FC = () => {
   const currentPageIndex = useAppSelector(
     (state) => state.searchStore.currentPageIndexST
   );
+
   const handleMenuOptions = (index: number) => {
     const item = filteredMenuItems[index];
     setIsOpen(true);
     if (item.subItems && item.subItems.length > 0) {
-      // Nếu có subItems thì toggle mở/đóng
       setOpenIndexes((prev) =>
         prev.includes(index)
           ? prev.filter((i) => i !== index)
           : [...prev, index]
       );
     } else if (item.path) {
-      // Nếu không có subItems, điều hướng trực tiếp
       console.log("Điều hướng đến:", item.path);
       navigate(item.path);
       dispatch(menuActions.setIndexOption(index));
+      setIsOpen(false); // Đóng menu khi chọn mục chính không có subItem
     } else {
       console.log("Lỗi: Không có đường dẫn để điều hướng!");
     }
@@ -60,39 +61,54 @@ const Menu: React.FC = () => {
     navigate(path);
     dispatch(menuActions.setIndexOption(index));
     dispatch(searchAction.setCurrentPageIndexST(1));
-    // Cập nhật chỉ số của subItem được chọn cho menu cụ thể
     setSelectedSubItemIndexes((prev) => {
-      // Tạo một mảng mới với tất cả giá trị là null
       const newSelectedIndexes = Array(filteredMenuItems.length).fill(null);
-      newSelectedIndexes[index] = subIndex; // Lưu chỉ số subItem cho menu chính tương ứng
+      newSelectedIndexes[index] = subIndex;
       return newSelectedIndexes;
     });
+    setIsOpen(false); // Đóng menu khi chọn subItem
+    setOpenIndexes([]); // Đóng tất cả các submenu
   };
 
   const toggleMenuBottom = () => {
     if (isOpen) {
       setOpenIndexes([]);
-      // setSelectedSubItemIndexes([]); // Reset khi đóng menu
     }
     setIsOpen((prev) => !prev);
 
     if (!isOpen) {
       setOpenIndexes([currentMenuOption ? currentMenuOption : 0]);
     }
-
-    // setIsFixed(true)
-    // console.log("fixx",isFixed)
   };
 
-  //  dispatch(statusMenuActions.setMenustatus(isOpen));
   useEffect(() => {
     dispatch(statusMenuActions.setMenustatus(isOpen));
   }, [isOpen, dispatch]);
 
+  // Thêm effect để xử lý nhấp ra ngoài
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        menuRef.current &&
+        !menuRef.current.contains(event.target as Node) &&
+        isOpen
+      ) {
+        setIsOpen(false);
+        setOpenIndexes([]); // Đóng tất cả các submenu
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isOpen]);
+
   return (
-    // <div className={`menu-container-${isOpen ? "open" : "closed"}`}>
-    //   <div className={`menu-${isOpen ? "open" : "closed"}`}>
-    <div className={`menu-container-${isOpen ? "open" : "closed"} `}>
+    <div
+      className={`menu-container-${isOpen ? "open" : "closed"}`}
+      ref={menuRef}
+    >
       <div className={`menu-${isOpen ? "open" : "closed"}`}>
         {filteredMenuItems.map((item, index) => (
           <div key={index} className="menu-item">

@@ -53,6 +53,7 @@ const MenuUser: React.FC = () => {
       newSelectedIndexes[index] = subIndex;
       return newSelectedIndexes;
     });
+    setOpenIndexes([]); // Chỉ đóng submenu
   };
 
   const toggleMenu = () => {

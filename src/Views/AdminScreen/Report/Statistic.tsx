@@ -79,7 +79,7 @@ const Statistic = () => {
     options: {
       chart: {
         type: "line" as const,
-        height: 300, // Giảm từ 350 xuống 300
+        height: 300,
         zoom: {
           enabled: true,
         },
@@ -97,6 +97,12 @@ const Statistic = () => {
       },
       xaxis: {
         categories: months.map((month: string) => month),
+        labels: {
+          rotate: -45,
+          style: {
+            fontSize: "12px",
+          },
+        },
       },
       legend: {
         position: "top" as const,
@@ -130,7 +136,7 @@ const Statistic = () => {
     options: {
       chart: {
         type: "line" as const,
-        height: 300, // Giảm từ 350 xuống 300
+        height: 300,
         zoom: {
           enabled: true,
         },
@@ -148,6 +154,12 @@ const Statistic = () => {
       },
       xaxis: {
         categories: months.map((month: string) => month),
+        labels: {
+          rotate: -45,
+          style: {
+            fontSize: "12px",
+          },
+        },
       },
       legend: {
         position: "top" as const,
@@ -167,7 +179,7 @@ const Statistic = () => {
     options: {
       chart: {
         type: "line" as const,
-        height: 300, // Giảm từ 350 xuống 300
+        height: 300,
         zoom: {
           enabled: true,
         },
@@ -185,10 +197,20 @@ const Statistic = () => {
       },
       xaxis: {
         categories: months.map((month: string) => month),
+        labels: {
+          rotate: -45,
+          style: {
+            fontSize: "12px",
+          },
+        },
       },
       yaxis: {
+        min: 306, // Đặt thủ công để bao quanh giá trị 307
+        max: 308,
+        tickAmount: 2, // Hiển thị 3 giá trị: 306, 307, 308
+        forceNiceScale: false, // Tắt tự động làm đẹp
         labels: {
-          formatter: (val: number) => `${val} users`,
+          formatter: (val: number) => `${Math.round(val)} users`, // Đảm bảo chỉ hiển thị số nguyên
         },
       },
       legend: {
@@ -221,7 +243,7 @@ const Statistic = () => {
     options: {
       chart: {
         type: "bar" as const,
-        height: 300, // Giảm từ 350 xuống 300
+        height: 300,
         stacked: true,
         toolbar: {
           show: true,
@@ -250,6 +272,12 @@ const Statistic = () => {
       },
       xaxis: {
         categories: months.map((month: string) => month),
+        labels: {
+          rotate: -45,
+          style: {
+            fontSize: "12px",
+          },
+        },
       },
       legend: {
         position: "top" as const,
@@ -272,7 +300,7 @@ const Statistic = () => {
             options={apexChartState1.options}
             series={apexChartState1.series}
             type="line"
-            height={300} // Đồng bộ với height trong options
+            height={300}
           />
         </div>
       </div>

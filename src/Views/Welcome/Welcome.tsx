@@ -91,7 +91,7 @@ const Welcome = () => {
         <Button
           className="nav-btn"
           onClick={() => {
-            navigate("/statistic");
+            navigate("/list-Statistics");
           }}
           label="Statistic"
         ></Button>
