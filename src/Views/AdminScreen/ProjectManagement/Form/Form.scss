@@ -80,12 +80,18 @@
           margin-right: 20px;
           justify-content: flex-end;
           max-height: none;
+          position: relative;
+          top: -50px;
           .input-colum {
             display: flex;
             justify-content: flex-end;
             gap: 45px;
             .input-short {
+              display: flex;
+              flex-direction: column;
+              gap: 15px;
               .item-input {
+                position: relative; // Đặt vị trí tương đối để chứa thông báo lỗi tuyệt đối
                 h2 {
                   display: flex;
                   justify-content: start;
@@ -97,10 +103,6 @@
                     color: red;
                   }
                 }
-                &.pending {
-                  color: #038e54;
-                }
-
                 .input-container {
                   height: 32px;
                   width: 195px;
@@ -111,19 +113,20 @@
                     display: none;
                   }
                 }
-                .input-dropdown {
-                  width: 195px;
-                  position: relative;
-                  .container-dropfield {
-                    .input-show {
-                      height: 32px;
-                      width: 195px;
-                    }
-                  }
+                .error-message {
+                  position: absolute; // Định vị tuyệt đối
+                  top: 100%; // Đặt ngay dưới input
+                  left: 0;
+                  color: red;
+                  font-size: 12px;
+                  margin-top: 2px; // Khoảng cách nhỏ so với input
                 }
               }
             }
             .input-long {
+              display: flex;
+              flex-direction: column;
+              gap: 15px;
               .item-input {
                 h2 {
                   display: flex;
