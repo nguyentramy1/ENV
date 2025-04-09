@@ -28,7 +28,7 @@ const ProjectPage = () => {
 
     const isTitleMatch = project.title
       .toLowerCase()
-      .includes(searchTerm.toLowerCase()); // Kiểm tra tiêu đề
+      .startsWith(searchTerm.toLowerCase()); // Kiểm tra tiêu đề
     const isStartDateMatch = filterStart
       ? projectStartDate && projectStartDate >= filterStart
       : true; // Kiểm tra ngày bắt đầu

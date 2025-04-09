@@ -9,7 +9,7 @@ import { useAppSelector } from "../../../../store";
 import { CampaignAction } from "../../../../Reduxs/OptionDropdown/CampaignSlice";
 import { useDispatch } from "react-redux";
 
-const useDataListCampaign = (pagesize: number) => {
+const useDataListCampaign = (pageSize?: number, pageIndex?: number) => {
   const dispatch = useDispatch();
   const [ListCampaign, setListCampaign] = useState<Campaign[]>([]);
   const [TotalCount, setTotalCount] = useState<number>();
@@ -18,13 +18,14 @@ const useDataListCampaign = (pagesize: number) => {
   const currentPageIndex = useAppSelector(
     (state) => state.searchStore.currentPageIndexST
   );
-  const fetchCampaignList = async (data: {
-    pageIndex: number;
-    pageSize: number;
+  const fetchCampaignList = async (data?: {
+    pageIndex?: number;
+    pageSize?: number;
   }) => {
     try {
+      const params = data || {};
       const response = (await apiService.getListCampaign(
-        data
+        params
       )) as unknown as apiResponse<apiResponseListData<Campaign>>;
 
       if (response?.statusCode && response.data) {
@@ -40,14 +41,20 @@ const useDataListCampaign = (pagesize: number) => {
     }
   };
 
+  // Gọi fetchProjectList khi mount hoặc khi pageIndex/pageSize thay đổi
   useEffect(() => {
     fetchCampaignList({
-      pageIndex: currentPageIndex ? currentPageIndex : 1,
-      pageSize: pagesize,
+      pageIndex: pageIndex, // Có thể là undefined
+      pageSize: pageSize, // Có thể là undefined
     });
-  }, [currentPageIndex]); // Gọi một lần khi component mount
+  }, [pageIndex, pageSize]);
+
+  // Hàm refetch
   const refetch = () =>
-    fetchCampaignList({ pageIndex: currentPageIndex || 1, pageSize: pagesize });
+    fetchCampaignList({
+      pageIndex: pageIndex,
+      pageSize: pageSize,
+    });
   return {
     TotalCount,
     ListCampaign,

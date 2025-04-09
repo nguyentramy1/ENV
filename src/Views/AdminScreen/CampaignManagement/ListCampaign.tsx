@@ -39,7 +39,7 @@ const ListCampaign = () => {
     dispatch(noticeActions.setIsShowNotice(false));
     dispatch(noticeActions.setIsShowNoticeSuccess(false));
   };
-  const { ListCampaign, refetch, TotalCount } = useDataListCampaign(11);
+  const { ListCampaign, refetch, TotalCount } = useDataListCampaign();
   /// Filter
   const campaignOption = useAppSelector(
     (state) => state.CampaignStore.CampaignOption
@@ -143,7 +143,9 @@ const ListCampaign = () => {
   const currentPageIndex = useAppSelector(
     (state) => state.searchStore.currentPageIndexST
   );
-
+  const setCurrentPageIndex = (e: number) => {
+    dispatch(searchAction.setCurrentPageIndexST(e));
+  };
   const pageData = filterMultiData.slice(
     (currentPageIndex ? currentPageIndex - 1 : 0) * 11,
     currentPageIndex ? currentPageIndex * 11 : 11
@@ -289,12 +291,11 @@ const ListCampaign = () => {
         </div>
       </div>
       <div className="wrap-pagination">
-        <Pagination
-          totalData={TotalCount ?? 0}
+        <PaginationSearch
+          totalData={filterMultiData.length}
           AmountDataPerPage={11}
           currentPageIndex={currentPageIndex}
-          // onPageChange={setCurrentPageIndex}
-          refresh={refetch}
+          onPageChange={setCurrentPageIndex}
         />
       </div>
       {ReactDOM.createPortal(
