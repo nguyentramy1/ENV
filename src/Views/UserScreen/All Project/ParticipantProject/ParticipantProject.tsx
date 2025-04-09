@@ -19,9 +19,20 @@ const ParticipantProject = () => {
   const { projects, loading, error, totalPages, refetch } =
     useParticipatedProjects(userId);
 
-  const filteredProjects = projects.filter((project) =>
-    project.title.toLowerCase().includes(searchTerm.toLowerCase())
+  // Lấy danh sách campaign từ Redux
+  const campaignOptions = useAppSelector(
+    (state) => state.CampaignStore.CampaignOption
   );
+
+  const filteredProjects = projects.filter((project) => {
+    const matchesSearch = project.title
+      .toLowerCase()
+      .startsWith(searchTerm.toLowerCase()); // Chỉ khớp với title bắt đầu bằng searchTerm
+    const matchesCampaign = selectedCampaign
+      ? project.campaignTitle?.toLowerCase() === selectedCampaign.toLowerCase()
+      : true;
+    return matchesSearch && matchesCampaign;
+  });
 
   return (
     <div className="Participant-project">
@@ -38,12 +49,10 @@ const ParticipantProject = () => {
           </div>
           <div className="filters">
             <DropDownField
-              options={useAppSelector(
-                (state) => state.CampaignStore.CampaignOption
-              )}
+              options={campaignOptions}
               selected={selectedCampaign}
               onChange={(option) =>
-                setSelectedCampaign(option ? option.value : undefined)
+                setSelectedCampaign(option ? option.label : undefined)
               }
               className="campaign"
               placeHolder="Select Campaign"

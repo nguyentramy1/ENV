@@ -8,8 +8,8 @@ interface Project {
   startDate?: string; // Ngày bắt đầu (tùy chọn)
   endDate?: string; // Ngày kết thúc (tùy chọn)
   address?: string; // Địa chỉ (tùy chọn)
-  campaign?: string; // Chiến dịch (tùy chọn)
   status: string; // Trạng thái dự án
+  campaignTitle: string;
 }
 
 const PAGE_SIZE = 12; // Số lượng dự án mỗi trang

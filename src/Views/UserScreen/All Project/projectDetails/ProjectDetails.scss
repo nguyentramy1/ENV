@@ -5,14 +5,17 @@
   font-family: Arial, sans-serif;
   align-items: center;
   justify-content: center;
-  .title {
+  .pageD-title {
     color: #47e5a8;
     font-size: 24px;
     font-weight: bold;
     margin-bottom: 20px;
+    padding-top: 20px;
+    text-align: left;
+    width: 80%; /* Ensure the title takes the full width to align properly */
   }
 
-  .content {
+  .content-details {
     display: flex;
     align-items: flex-start;
     gap: 50px;
@@ -103,8 +106,28 @@
       cursor: pointer;
       border-radius: 5px;
       text-align: center;
+
+      /* Default style for "Applied" */
+      /* Green color for "Applied" */
+      cursor: unset; /* Cursor set to unset for "Applied" state */
+
+      /* Style for "Joined" */
+      &[data-label="Joined"] {
+        background-color: #25ffde; /* Green color for "Joined" */
+        cursor: unset; /* Keep cursor unset for consistency */
+      }
+
+      /* Style for "Reject" */
+      &[data-label="Reject"] {
+        background-color: #ff8181; /* Red color for "Reject" */
+        cursor: unset; /* Keep cursor unset for consistency */
+      }
+
       .label {
         color: white;
+      }
+      &:hover {
+        cursor: unset;
       }
     }
     .details {
@@ -123,7 +146,7 @@
         font-size: 14px;
       }
 
-      .project-name {
+      .project-title {
         color: #47e5a8;
         font-size: 20px;
         font-weight: bold;

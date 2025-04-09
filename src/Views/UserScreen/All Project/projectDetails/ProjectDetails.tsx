@@ -226,8 +226,8 @@ const ProjectDetails = () => {
         />
       </div>
 
-      <h1 className="title">Project details</h1>
-      <div className="content">
+      <h1 className="pageD-title">Project details</h1>
+      <div className="content-details">
         <div className="left-sectiona">
           <div className="logo-container">
             <div className="logo">
@@ -272,6 +272,13 @@ const ProjectDetails = () => {
                   : "Reject"
               }
               className="applied-button"
+              data-label={
+                ProjectData?.applicationStatus == 1
+                  ? "Applied"
+                  : ProjectData?.applicationStatus == 2
+                  ? "Joined"
+                  : "Reject"
+              }
               dis={true}
             />
           ) : (
@@ -285,7 +292,7 @@ const ProjectDetails = () => {
         </div>
 
         <div className="details">
-          <h3 className="project-name">{ProjectData?.title}</h3>
+          <h3 className="project-title">{ProjectData?.title}</h3>
           {ProjectData?.owner && (
             <p>
               <strong>Owner: {ProjectData?.owner}</strong>
