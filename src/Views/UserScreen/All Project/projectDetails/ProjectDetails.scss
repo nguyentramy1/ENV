@@ -113,20 +113,14 @@
 
       /* Style for "Joined" */
       &[data-label="Joined"] {
-        background-color: #27ae60; /* Green color for "Joined" */
+        background-color: #25ffde; /* Green color for "Joined" */
         cursor: unset; /* Keep cursor unset for consistency */
-        &:hover {
-          background-color: #219150; /* Slightly darker green on hover */
-        }
       }
 
       /* Style for "Reject" */
       &[data-label="Reject"] {
         background-color: #ff8181; /* Red color for "Reject" */
         cursor: unset; /* Keep cursor unset for consistency */
-        &:hover {
-          background-color: #ff6060; /* Slightly darker red on hover */
-        }
       }
 
       .label {
