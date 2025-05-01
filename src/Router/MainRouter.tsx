@@ -43,7 +43,6 @@ const MainRouter: React.FC = () => {
         if (response.statusCode === "Success") {
           dispatch(authActions.setAuth(true));
           dispatch(authActions.setInfo(response.data));
-          // console.log("data sau refresh ", response.data);
 
           const info = response.data;
           const token = response.data.accessToken;
@@ -53,7 +52,7 @@ const MainRouter: React.FC = () => {
           }>(token);
 
           setTokenHeader(token ? token : "");
-          dispatch(authActions.setRole(response.data.fullName));
+          dispatch(authActions.setRole(response.data.role.toLowerCase()));
           dispatch(profileActions.setUnique_name(response.data.fullName));
           dispatch(profileActions.setUserId(decodedToken.userId));
 

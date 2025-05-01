@@ -4,7 +4,7 @@ import { useAppDispatch, useAppSelector } from "../../../store";
 import NoticeError from "../../../Components/Notification/ErrorAlert/NoticeError";
 import NoticeSuccess from "../../../Components/Notification/SuccessAlert/NoticeSuccess";
 import { noticeActions } from "../../../Reduxs/Notification/Notification";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { searchAction } from "../../../Reduxs/FilterTable/SearchSlice";
 import { useCustomHeaders } from "./data/CustomHeader";
 import useUserProfileData from "./data/DataListUserProfile";
@@ -104,6 +104,14 @@ const ListUserProfile = () => {
     (currentPageIndex ? currentPageIndex - 1 : 0) * 11,
     currentPageIndex ? currentPageIndex * 11 : 11
   );
+  useEffect(() => {
+    if (isShowNoticeError || isShowNoticeSuccess) {
+      setTimeout(() => {
+        handleCloseNotice();
+      }, 3000); // Tự động đóng sau 3 giây
+    }
+  }, [isShowNoticeError, isShowNoticeSuccess]);
+
   return (
     <div className="ListProject-Container">
       <div

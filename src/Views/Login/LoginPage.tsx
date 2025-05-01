@@ -70,7 +70,7 @@ const LoginPage: React.FC = () => {
       console.log("mã giải ", decodedToken.userId);
 
       setTokenHeader(token ? token : "");
-      dispatch(authActions.setRole(response.data.role));
+      dispatch(authActions.setRole(response.data.role.toLowerCase()));
       dispatch(profileActions.setUnique_name(decodedToken.unique_name));
       dispatch(profileActions.setUserId(decodedToken.userId));
       console.log("userId", decodedToken.userId);
