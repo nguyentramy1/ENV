@@ -1,0 +1,76 @@
+.report-card {
+  width: 380px;
+  height: 350px;
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: #fff;
+  transition: transform 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+
+  .report-title {
+    color: #47e5a8;
+    font-size: 18px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 18px 0px 10px 0px;
+  }
+
+  .project-title {
+    color: #00603b;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 5px;
+    margin-bottom: 5px;
+  }
+
+  .report-description {
+    font-size: 13px;
+    color: #666;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .report-link {
+    font-size: 12px;
+    font-weight: bold;
+    color: #3498db;
+    margin-top: auto;
+    text-decoration: none;
+  }
+
+  .no-report {
+    font-size: 12px;
+    color: #888;
+    font-style: italic;
+    margin-top: auto;
+  }
+
+  .image-placeholder {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #ccc;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 5px;
+      box-shadow: 4px 6px rgba(0, 0, 0, 0.05);
+    }
+  }
+
+  &:hover {
+    cursor: pointer;
+    transform: scale(1.05);
+  }
+}

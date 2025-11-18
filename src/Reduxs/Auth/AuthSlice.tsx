@@ -2,9 +2,9 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { AuthInfor, DataLoginType } from "../../AxiosConfig/DataType";
 
 const initialState: AuthInfor = {
-  isAuth: false,
+  isAuth: true,
   info: null,
-  role: ""
+  role: "",
 };
 
 const authSlice = createSlice({
@@ -20,8 +20,6 @@ const authSlice = createSlice({
     setRole: (state, action: PayloadAction<string | "">) => {
       state.role = action.payload;
     },
-
-
   },
 });
 

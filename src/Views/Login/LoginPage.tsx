@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./LoginPage.scss";
 import Logo from "../../Assets/Image/logo.png";
 import Input from "../../Components/Input/Input";
@@ -15,7 +15,9 @@ import { profileActions } from "../../Reduxs/UserInfor/ProfileSlice";
 import { useDispatch } from "react-redux";
 import { apiResponse, DataLoginType } from "../../AxiosConfig/DataType";
 import { jwtDecode } from "jwt-decode";
-
+import { noticeActions } from "../../Reduxs/Notification/Notification";
+import { useAppSelector } from "../../store";
+import NoticeSuccess from "../../Components/Notification/SuccessAlert/NoticeSuccess";
 
 const LoginPage: React.FC = () => {
   const navigate = useNavigate();
@@ -57,28 +59,33 @@ const LoginPage: React.FC = () => {
       setLoading(true);
       const response = (await apiService.login({
         username: username,
-        password:password,
+        password: password,
       })) as unknown as apiResponse<DataLoginType>;
 
       const info = response.data;
       const token = response.data.accessToken;
-      const decodedToken = jwtDecode<{ unique_name: string; userId: string }>(token);
-      console.log("đây là mã giải ", decodedToken.unique_name);
+      const decodedToken = jwtDecode<{ unique_name: string; userId: string }>(
+        token
+      );
+      console.log("mã giải ", decodedToken.userId);
 
-      setTokenHeader(token ? token : "",);
-      dispatch(authActions.setRole(response.data.role))
-      dispatch(profileActions.setUnique_name(response.data.fullName))
-      
-     
-      sessionStorage.setItem("refreshToken", response.data.refreshToken)
+      setTokenHeader(token ? token : "");
+      dispatch(authActions.setRole(response.data.role.toLowerCase()));
+      dispatch(profileActions.setUnique_name(decodedToken.unique_name));
+      dispatch(profileActions.setUserId(decodedToken.userId));
+      console.log("userId", decodedToken.userId);
+
+      sessionStorage.setItem("refreshToken", response.data.refreshToken);
       dispatch(authActions.setAuth(true));
       dispatch(authActions.setInfo(info));
-    } catch (error: unknown | string) { 
+      dispatch(noticeActions.setNotificationSuccess("Login successful"));
+      dispatch(noticeActions.setIsShowNoticeSuccess(true));
+    } catch (error: unknown | string) {
       // Kiểm tra kiểu dữ liệu của error
       if (error instanceof Error) {
         setError(error.message);
       } else {
-        setError(error ? (error as unknown as string) : "Lỗi không xác định");
+        setError(error ? (error as unknown as string) : "Something went wrong");
       }
       setShowError(true);
       setTimeout(() => {
@@ -89,6 +96,23 @@ const LoginPage: React.FC = () => {
     }
     setLoading(false);
   };
+  const success = useAppSelector(
+    (state) => state.noticeStore.notifiactionSuccess
+  );
+  const isShowNoticeSuccess = useAppSelector(
+    (state) => state.noticeStore.isShowNoticeSuccess
+  );
+  const handleCloseNotice = () => {
+    dispatch(noticeActions.setIsShowNotice(false));
+    dispatch(noticeActions.setIsShowNoticeSuccess(false));
+  };
+  useEffect(() => {
+    if (showError || isShowNoticeSuccess) {
+      setTimeout(() => {
+        handleCloseNotice();
+      }, 3000);
+    }
+  }, [showError, isShowNoticeSuccess]);
   const handleNavigate = () => {
     navigate("/signup"); // Điều hướng đến trang "/new-route"
   };
@@ -101,6 +125,13 @@ const LoginPage: React.FC = () => {
           </div>
         )}
       </div>
+      <div className={`notice-success `}>
+        <NoticeSuccess
+          successNotice={success ? success : ""}
+          onClose={handleCloseNotice}
+          showError={isShowNoticeSuccess}
+        />
+      </div>
       <div className={`notice-error`}>
         <NoticeError
           errorNotice={error}
@@ -108,14 +139,13 @@ const LoginPage: React.FC = () => {
           showError={showError}
         />
       </div>
-      {/* <div className="form-background"></div> */}
       <div className="form-login">
         <div className="modal-login">
           <div className="logoLogin">
-          <img src={Logo} alt="logo" />
-          <span>LOGIN</span>
+            <img src={Logo} alt="logo" />
+            <span>LOGIN</span>
           </div>
-         
+
           <div className="input-area">
             <div className="input-field">
               <div className="username">
@@ -154,12 +184,10 @@ const LoginPage: React.FC = () => {
               />
             </div>
             <div className="link-btn">
-            <p >
-              Create a new account? 
-              <span onClick={handleNavigate}>
-                Sign up
-              </span>
-            </p>
+              <p>
+                Create a new account?
+                <span onClick={handleNavigate}>Sign up</span>
+              </p>
             </div>
           </div>
         </div>

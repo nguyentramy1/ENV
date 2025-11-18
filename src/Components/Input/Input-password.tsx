@@ -77,7 +77,7 @@ const InputPassword: React.FC<Props> = ({
         disabled={disable}
       />
       <img
-        src={isVisible ?visible  : invisible}
+        src={isVisible ? visible : invisible}
         alt="icon"
         onClick={toggleVisibility}
         style={{ cursor: "pointer" }}

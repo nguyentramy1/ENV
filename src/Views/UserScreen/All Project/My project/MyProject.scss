@@ -1,0 +1,157 @@
+.my-projects {
+  padding-top: 40px;
+  width: 90%;
+  margin: auto;
+  font-family: Arial, sans-serif;
+
+  .header-myProject {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+
+    h2 {
+      color: #2ecc71;
+    }
+
+    .search-filter {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      .search-bar {
+        min-width: 200px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+      }
+
+      .filters {
+        display: flex;
+        gap: 10px;
+        .campaign {
+          max-width: 150px; // Điều chỉnh kích thước theo ý muốn
+          flex-shrink: 0;
+        }
+        .input-container {
+          padding-right: 10px;
+
+          img {
+            width: 0;
+          }
+        }
+
+        input {
+          border-radius: 5px; /* Cố định kích thước để đồng nhất */
+        }
+      }
+
+      .new-project-btn {
+        background: #2ecc71;
+        color: white;
+        padding: 8px 15px;
+        border: none;
+        border-radius: 5px;
+        .icon-add {
+          font-weight: 800;
+          display: flex;
+          align-items: center;
+          gap: 8px; // Điều chỉnh khoảng cách giữa icon và text
+        }
+        cursor: pointer;
+        &:hover {
+          background: #27ae60;
+        }
+
+        &:disabled {
+          background: #ccc;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+
+  .project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    .project-card {
+      display: flex;
+      position: relative;
+      background: #fff;
+      border-radius: 5px;
+      padding: 15px;
+      box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      height: auto;
+      min-height: 150px;
+
+      .image-placeholder img {
+        min-width: 300px;
+        width: 100%;
+        max-height: 200px;
+        height: 100%;
+        object-fit: cover;
+        align-items: center;
+        background: #979797;
+        border-radius: 5px;
+      }
+
+      .project-info {
+        flex: 1;
+        padding: 0 15px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        h3 {
+          color: #2ecc71;
+          font-size: 16px;
+        }
+
+        p {
+          font-size: 14px;
+          color: #666;
+        }
+      }
+
+      .project-actions {
+        position: absolute;
+        bottom: 3px;
+        right: 15px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        align-items: center;
+
+        .status {
+          display: flex;
+          gap: 5px;
+          color: rgb(255, 125, 125);
+          margin-right: 10px;
+          span {
+            color: #000;
+          }
+        }
+
+        .btn-1 {
+          border: none;
+          background: none;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          &:hover {
+            background-color: #e2e2e2;
+          }
+        }
+        img {
+          width: 20px;
+          height: 20px;
+        }
+      }
+    }
+  }
+}

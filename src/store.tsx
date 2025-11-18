@@ -8,7 +8,11 @@ import searchCreateFormReducer from "./Reduxs/FilterTable/searchSliceCreateForm"
 import { noticeReducer } from "./Reduxs/Notification/Notification";
 import { NotiFormReducer } from "./Reduxs/NotiForm/NotificationSlice";
 import { dropDownReducer } from "./Reduxs/FilterTable/DropDownSlice";
-import {profileReducer} from "./Reduxs/UserInfor/ProfileSlice"
+import { profileReducer } from "./Reduxs/UserInfor/ProfileSlice";
+import { CampaignReducer } from "./Reduxs/OptionDropdown/CampaignSlice";
+import { ProjectReducer } from "./Reduxs/OptionDropdown/ProjectSlice";
+import { CurrentProjectInforReducer } from "./Reduxs/CurrenlyProjectInfor/InforCurrentProjectSlice";
+import { loadingReducer } from "./Reduxs/LoadingSlice";
 export const store = configureStore({
   reducer: {
     searchStore: searchReducer,
@@ -19,7 +23,11 @@ export const store = configureStore({
     dropData: dropDownReducer,
     NotiFormStore: NotiFormReducer,
     ProfileStore: profileReducer,
-    statusMenuStore:statusMenuReducer,
+    statusMenuStore: statusMenuReducer,
+    CampaignStore: CampaignReducer,
+    ProjectStore: ProjectReducer,
+    CurrentProjectInforStore: CurrentProjectInforReducer,
+    loadingStore: loadingReducer,
   },
 });
 

@@ -1,6 +1,6 @@
 import React, { ReactNode, useState } from "react";
 import "./Input.scss";
-import Img from "../../Assets/Image/search_icon.png";
+import { Search } from "lucide-react";
 
 type Props = {
   placeHolder: string;
@@ -13,6 +13,7 @@ type Props = {
   onEnterPress?: () => void;
   type?: string;
   disable?: boolean;
+  as?: "input" | "textarea";
 };
 
 const Input: React.FC<Props> = ({
@@ -26,26 +27,27 @@ const Input: React.FC<Props> = ({
   type,
   disable,
   optional,
+  as = "input", // Mặc định là input
 }) => {
   const [isFocus, setFocus] = useState(false);
   const onBlur = () => setFocus(false);
   const onFocus = () => setFocus(true);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const inputValue = e.target.value; // Trim giá trị nhập vào
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const inputValue = e.target.value;
 
-    // Gọi onChange nếu có
     if (onChange) {
       onChange(inputValue);
     }
 
-    // Gọi onChangeNumber nếu có và nếu có thể chuyển đổi sang số
     if (onChangeNumber) {
       const numberValue = Number(inputValue);
       if (!isNaN(numberValue)) {
-        onChangeNumber(numberValue); // Gọi hàm với giá trị số
+        onChangeNumber(numberValue);
       } else {
-        onChangeNumber(0); // Hoặc một giá trị mặc định nếu không phải số
+        onChangeNumber(0);
       }
     }
   };
@@ -62,18 +64,31 @@ const Input: React.FC<Props> = ({
         isFocus ? "input-focus" : ""
       } ${className ? className : ""}`}
     >
-      <img src={Img} alt="icon" />
-      <input
-        type={type}
-        onBlur={onBlur}
-        onFocus={onFocus}
-        onKeyDown={handleKeyDown}
-        placeholder={placeHolder}
-        onChange={handleChange}
-        value={value}
-        required={require}
-        disabled={disable}
-      />
+      <Search className="search-icon" size={20} />
+      {as === "textarea" ? (
+        <textarea
+          onBlur={onBlur}
+          onFocus={onFocus}
+          placeholder={placeHolder}
+          onChange={handleChange}
+          value={value}
+          required={require}
+          disabled={disable}
+          className="custom-textarea"
+        />
+      ) : (
+        <input
+          type={type}
+          onBlur={onBlur}
+          onFocus={onFocus}
+          onKeyDown={handleKeyDown}
+          placeholder={placeHolder}
+          onChange={handleChange}
+          value={value}
+          required={require}
+          disabled={disable}
+        />
+      )}
       {optional ? optional : <></>}
     </div>
   );

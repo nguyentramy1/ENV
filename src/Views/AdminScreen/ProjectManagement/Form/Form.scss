@@ -1,0 +1,825 @@
+.Noti {
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    width: 100%;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+
+    &.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    &.close {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .modal {
+      display: flex;
+      position: relative;
+      background: white;
+      flex-direction: column;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      max-width: 100%;
+      width: 927px;
+      transition: transform 0.3s ease;
+      top: 150px;
+      height: 600px;
+
+      &.open {
+        transform: translateY(-100px);
+      }
+
+      &.close {
+        transform: translateY(100px);
+      }
+
+      h1 {
+        font-size: 18px;
+        color: #1cb4a2;
+        padding: 10px 20px;
+        font-size: 30px;
+      }
+      .form-container {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        .infor-project {
+          flex: 1;
+          font-size: 14px;
+          font-weight: 700;
+          margin-left: 20px;
+          margin-bottom: 5px;
+          margin-right: 5px;
+          max-width: 200px;
+          .project-logo {
+            max-width: 200px;
+            max-height: 200px;
+            img {
+              max-width: 200px;
+              max-height: 200px;
+            }
+          }
+        }
+        .form-input {
+          display: flex;
+          flex: 1;
+          flex-direction: column;
+          height: auto;
+          margin-right: 20px;
+          justify-content: flex-end;
+          max-height: none;
+          position: relative;
+          top: -50px;
+          .input-colum {
+            display: flex;
+            justify-content: flex-end;
+            gap: 45px;
+            .input-short {
+              display: flex;
+              flex-direction: column;
+              gap: 15px;
+              .item-input {
+                position: relative; // Đặt vị trí tương đối để chứa thông báo lỗi tuyệt đối
+                h2 {
+                  display: flex;
+                  justify-content: start;
+                  align-items: center;
+                  font-size: 14px;
+                  font-weight: 700;
+                  margin: 2px;
+                  span {
+                    color: red;
+                  }
+                }
+                .input-container {
+                  height: 32px;
+                  width: 195px;
+                  img {
+                    width: 0px;
+                  }
+                  .search-icon {
+                    display: none;
+                  }
+                }
+                .error-message {
+                  position: absolute; // Định vị tuyệt đối
+                  top: 100%; // Đặt ngay dưới input
+                  left: 0;
+                  color: red;
+                  font-size: 12px;
+                  margin-top: 2px; // Khoảng cách nhỏ so với input
+                }
+              }
+            }
+            .input-long {
+              display: flex;
+              flex-direction: column;
+              gap: 15px;
+              .item-input {
+                h2 {
+                  display: flex;
+                  justify-content: start;
+                  align-items: center;
+                  font-size: 14px;
+                  font-weight: 400;
+                  margin: 2px;
+                  font-weight: 700;
+                }
+                .input-container {
+                  height: 32px;
+                  width: 378px;
+                  img {
+                    width: 0px;
+                  }
+                  .search-icon {
+                    display: none;
+                  }
+                }
+                .input-dropdown {
+                  width: 378px;
+                  position: relative;
+                  .container-dropfield {
+                    .input-show {
+                      height: 32px;
+                      width: 195px;
+                    }
+                  }
+                }
+                .error-message {
+                  position: absolute; // Định vị tuyệt đối
+                  top: 100%; // Đặt ngay dưới input
+                  left: 0;
+                  color: red;
+                  font-size: 12px;
+                  margin-top: 2px; // Khoảng cách nhỏ so với input
+                }
+              }
+            }
+          }
+
+          .item-input-description {
+            display: flex;
+            justify-content: flex-end;
+            .description {
+              max-width: 927px;
+              h2 {
+                display: flex;
+                justify-content: start;
+                align-items: center;
+                font-size: 14px;
+                font-weight: 400;
+                margin: 2px;
+                font-weight: 700;
+              }
+              .input-container {
+                height: 100px;
+                width: 622px;
+                img {
+                  width: 0px;
+                }
+                .search-icon {
+                  display: none;
+                }
+                textarea {
+                  height: 90px;
+                  width: 622px;
+                  border: none;
+                  &:focus {
+                    border: none; // Đảm bảo không bị viền bên trong
+                    outline: none;
+                  }
+                }
+              }
+            }
+          }
+        }
+        .form-input-pending {
+          display: flex;
+          flex: 1;
+          flex-direction: column;
+          height: auto;
+          margin-right: 20px;
+          justify-content: space-around;
+          max-height: none;
+          .input-colum {
+            display: flex;
+            justify-content: flex-start;
+            gap: 200px;
+            margin-left: 50px;
+            .input-short {
+              .item-input {
+                padding-bottom: 10px;
+                h2 {
+                  display: flex;
+                  justify-content: start;
+                  align-items: center;
+                  font-size: 14px;
+                  font-weight: 700;
+                  margin: 2px;
+                  color: #038e54;
+                }
+
+                .input-container {
+                  height: 32px;
+                  width: 195px;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                  white-space: nowrap;
+                  img {
+                    width: 0px;
+                  }
+                  .search-icon {
+                    display: none;
+                  }
+                }
+                .input-dropdown {
+                  width: 195px;
+                  position: relative;
+                  .container-dropfield {
+                    .input-show {
+                      height: 32px;
+                      width: 195px;
+                    }
+                  }
+                }
+              }
+            }
+            .input-long {
+              max-width: 80px;
+              .item-input {
+                padding-bottom: 10px;
+                h2 {
+                  display: flex;
+                  justify-content: start;
+                  align-items: center;
+                  font-size: 14px;
+                  font-weight: 400;
+                  margin: 2px;
+                  font-weight: 700;
+                  color: #038e54;
+                }
+                span {
+                  display: block;
+                  width: 200px;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                  white-space: nowrap;
+                }
+                .input-container {
+                  height: 32px;
+                  width: 378px;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                  white-space: nowrap;
+
+                  img {
+                    width: 0px;
+                  }
+                  .search-icon {
+                    display: none;
+                  }
+                }
+                .input-dropdown {
+                  width: 378px;
+                  position: relative;
+                  .container-dropfield {
+                    .input-show {
+                      height: 32px;
+                      width: 195px;
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          .item-input-description {
+            display: flex;
+            justify-content: flex-start;
+
+            .description {
+              margin-left: 50px;
+              max-width: 92px;
+              h2 {
+                display: flex;
+                justify-content: start;
+                align-items: center;
+                font-size: 14px;
+                font-weight: 400;
+                margin: 2px;
+
+                font-weight: 700;
+                color: #038e54;
+              }
+              .input-container {
+                height: 134px;
+                width: 622px;
+                img {
+                  width: 0px;
+                }
+                .search-icon {
+                  display: none;
+                }
+                textarea {
+                  height: 124px;
+                  width: 622px;
+                  border: none;
+                  &:focus {
+                    border: none; // Đảm bảo không bị viền bên trong
+                    outline: none;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .form-btn {
+        display: flex;
+        justify-content: end;
+        align-items: center;
+        gap: 8px;
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        margin: 20px;
+        .btn-exit {
+          width: 100px;
+          background-color: #ffffff;
+          border: 1px solid #1cb4a2;
+          &:hover {
+            background-color: #ccc;
+          }
+          .label {
+            color: #1cb4a2;
+          }
+          &:disabled {
+            background: #71bab2;
+            .label {
+              color: #ffffff;
+            }
+            cursor: not-allowed;
+          }
+        }
+
+        .btn-delete {
+          width: 100px;
+          background-color: #1cb4a2;
+          &:hover {
+            background-color: #12756a;
+          }
+          &:disabled {
+            background: #71bab2;
+            .label {
+              color: #ffffff;
+            }
+            cursor: not-allowed;
+          }
+        }
+      }
+    }
+    .modal-reason {
+      display: flex;
+      position: relative;
+      background: white;
+      flex-direction: column;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      max-width: 100%;
+      width: 767px;
+      transition: transform 0.3s ease;
+      top: 100px;
+      height: 318px;
+
+      &.open {
+        transform: translateY(-100px);
+      }
+
+      &.close {
+        transform: translateY(100px);
+      }
+
+      h1 {
+        font-size: 20px;
+        color: #1cb4a2;
+        padding-left: 10px;
+        font-size: 30px;
+        margin: 10px;
+      }
+      .form-container {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        justify-content: center;
+        .form-reason {
+          h2 {
+            display: flex;
+            justify-content: start;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 400;
+            color: #038e54;
+          }
+          .input-container {
+            height: 174px;
+            width: 697px;
+            img {
+              width: 0px;
+            }
+            .search-icon {
+              display: none;
+            }
+            textarea {
+              font-size: 16px;
+              height: 164px;
+              width: 687px;
+              border: none;
+              &:focus {
+                border: none; // Đảm bảo không bị viền bên trong
+                outline: none;
+              }
+            }
+          }
+        }
+      }
+      .form-btn {
+        display: flex;
+        justify-content: end;
+        align-items: center;
+        gap: 8px;
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        margin: 20px;
+        .btn-exit {
+          width: 100px;
+          background-color: #ffffff;
+          border: 1px solid #1cb4a2;
+          &:hover {
+            background-color: #ccc;
+          }
+          .label {
+            color: #1cb4a2;
+          }
+          &:disabled {
+            background: #71bab2;
+            .label {
+              color: #ffffff;
+            }
+            cursor: not-allowed;
+          }
+        }
+
+        .btn-delete {
+          width: 100px;
+          background-color: #1cb4a2;
+          &:hover {
+            background-color: #12756a;
+          }
+          &:disabled {
+            background: #71bab2;
+            .label {
+              color: #ffffff;
+            }
+            cursor: not-allowed;
+          }
+        }
+      }
+    }
+    .modal-report {
+      display: flex;
+      position: relative;
+      background: white;
+      flex-direction: column;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      max-width: 100%;
+      width: 667px;
+      transition: transform 0.3s ease;
+      top: 100px;
+      height: 318px;
+
+      &.open {
+        transform: translateY(-100px);
+      }
+
+      &.close {
+        transform: translateY(100px);
+      }
+
+      h1 {
+        font-size: 20px;
+        color: #1cb4a2;
+        padding-left: 10px;
+        font-size: 30px;
+        margin: 10px;
+      }
+      .form-container {
+        display: flex;
+        flex-direction: row;
+        display: flex;
+        justify-content: space-between;
+        margin: 10px;
+
+        .form-file {
+          height: auto;
+
+          .item-input-import {
+            .ant-upload-list-item {
+              max-width: 100%; /* Giới hạn chiều rộng của mỗi file */
+              overflow: hidden;
+
+              .ant-upload-list-item-name {
+                max-width: 200px; /* Giới hạn chiều rộng tên file */
+                overflow: hidden;
+                text-overflow: ellipsis; /* Hiển thị ... khi tên dài */
+                white-space: nowrap; /* Không xuống dòng */
+              }
+            }
+            .ant-btn {
+              background: #1cb4a2;
+              color: #fff;
+              border: none;
+              border-radius: 8px;
+              padding: 6px 12px;
+              transition: background 0.3s ease;
+
+              &:hover {
+                background: #026d3f; /* Màu tối hơn khi hover */
+              }
+
+              .edit-icon {
+                margin-left: 6px;
+              }
+            }
+          }
+        }
+        .form-report {
+          margin-right: 10px;
+          h2 {
+            color: #1cb4a2;
+          }
+          .input-colum {
+            .description {
+              max-width: 927px;
+              h2 {
+                display: flex;
+                justify-content: start;
+                align-items: center;
+                font-size: 14px;
+                font-weight: 400;
+                margin: 2px;
+                font-weight: 700;
+              }
+              .input-container {
+                height: 100px;
+                width: 378px;
+                img {
+                  width: 0px;
+                }
+                .search-icon {
+                  display: none;
+                }
+                textarea {
+                  height: 90px;
+                  width: 622px;
+                  border: none;
+                  font-family: "Roboto", "Arial", sans-serif;
+                  &:focus {
+                    border: none; // Đảm bảo không bị viền bên trong
+                    outline: none;
+                  }
+                }
+              }
+            }
+            .item-input {
+              h2 {
+                display: flex;
+                justify-content: start;
+                align-items: center;
+                font-size: 14px;
+                font-weight: 400;
+                margin: 2px;
+                font-weight: 700;
+              }
+              .input-container {
+                height: 32px;
+                width: 378px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+
+                img {
+                  width: 0px;
+                }
+                .search-icon {
+                  display: none;
+                }
+              }
+            }
+          }
+        }
+      }
+      .form-btn {
+        display: flex;
+        justify-content: end;
+        align-items: center;
+        gap: 8px;
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        margin: 20px;
+        .btn-exit {
+          width: 100px;
+          background-color: #ffffff;
+          border: 1px solid #1cb4a2;
+          &:hover {
+            background-color: #ccc;
+          }
+          .label {
+            color: #1cb4a2;
+          }
+          &:disabled {
+            background: #71bab2;
+            .label {
+              color: #ffffff;
+            }
+            cursor: not-allowed;
+          }
+        }
+
+        .btn-delete {
+          width: 100px;
+          background-color: #1cb4a2;
+          &:hover {
+            background-color: #12756a;
+          }
+          &:disabled {
+            background: #71bab2;
+            .label {
+              color: #ffffff;
+            }
+            cursor: not-allowed;
+          }
+        }
+      }
+    }
+    .modal-link {
+      display: flex;
+      position: relative;
+      background: white;
+      flex-direction: column;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      max-width: 100%;
+      width: 350px;
+      transition: transform 0.3s ease;
+      top: 100px;
+      height: 170px;
+
+      &.open {
+        transform: translateY(-100px);
+      }
+
+      &.close {
+        transform: translateY(100px);
+      }
+
+      h1 {
+        font-size: 20px;
+        color: #1cb4a2;
+        padding-left: 10px;
+        font-size: 30px;
+        margin: 10px;
+      }
+
+      .form-container {
+        display: flex;
+        flex-direction: column; // Thay đổi để chứa input và nút
+        justify-content: center;
+        padding: 0 20px;
+
+        .form-link {
+          display: flex;
+          align-items: center;
+          position: relative;
+
+          h2 {
+            display: flex;
+            justify-content: start;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 400;
+            color: #038e54;
+          }
+
+          .input-container {
+            width: 300px;
+            border-left: none;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+
+            .ant-input {
+              border: 1px solid #d9d9d9; // Thêm viền mặc định cho input
+              border-radius: 4px;
+              padding: 4px 8px;
+            }
+            .link-display {
+              display: inline-block;
+              max-width: 260px; // Để lại chỗ cho icon
+              color: #1cb4a2;
+              text-decoration: underline;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+              padding: 4px 8px;
+            }
+            .edit-icon {
+              margin-left: 8px;
+              cursor: pointer;
+              color: #1cb4a2;
+              font-size: 18px;
+              transition: color 0.3s;
+
+              &:hover {
+                color: #12756a;
+              }
+            }
+          }
+        }
+
+        .form-btn {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 8px;
+          margin-top: 20px;
+
+          .btn-exit {
+            width: 100px;
+            background-color: #ffffff;
+            border: 1px solid #1cb4a2;
+            &:hover {
+              background-color: #ccc;
+            }
+            .label {
+              color: #1cb4a2;
+            }
+            &:disabled {
+              background: #71bab2;
+              .label {
+                color: #ffffff;
+              }
+              cursor: not-allowed;
+            }
+          }
+
+          .btn-delete {
+            width: 100px;
+            background-color: #1cb4a2;
+            &:hover {
+              background-color: #12756a;
+            }
+            &:disabled {
+              background: #71bab2;
+              .label {
+                color: #ffffff;
+              }
+              cursor: not-allowed;
+            }
+          }
+          .btn-ok {
+            width: 70px;
+            background-color: #1cb4a2;
+            &:hover {
+              background-color: #12756a;
+            }
+            &:disabled {
+              background: #71bab2;
+              .label {
+                color: #ffffff;
+              }
+              cursor: not-allowed;
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,17 +1,16 @@
 import React, { useState, useEffect } from "react";
 import "./TableOthertype.scss";
-import { useAppSelector } from "../../../store";
+import { useAppDispatch, useAppSelector } from "../../../store";
 import Button from "../../Button/Button";
-import trashicon from "./assets/trash.png";
-import editicon from "./assets/edit.png";
-import view from "../../../Assets/Image/view.png";
-
-import add from "./assets/add.png";
+import trashicon from "./assets/trash.svg";
+import editicon from "./assets/edit-contained.svg";
 import DeleteWarning from "../../WarningForm/deleteWarning";
 import ReactDOM from "react-dom";
-// import EditDay from "../../../Views/Details/Form/EditDay";
-// import AddDay from "../../../Views/Details/Form/AddDay";
-import Resizetable from "./Resizetable"; // Nhập khẩu component ResizableHeader
+import FormUpdate from "../../../Views/AdminScreen/ProjectManagement/Form/FormUpdate";
+import FormPending from "../../../Views/AdminScreen/ProjectManagement/Form/FormApprove";
+import FormApproveMember from "../../../Views/AdminScreen/ProjectManagement/Form/FormApproveMem";
+import { useNavigate } from "react-router-dom";
+import { CurrentProjectInforActions } from "../../../Reduxs/CurrenlyProjectInfor/InforCurrentProjectSlice";
 
 export interface headerType<T = any> {
   label: React.ReactNode;
@@ -25,11 +24,13 @@ type Props = {
   amountDataPerPage: number;
   hiddenColumns?: string[];
   needNo?: boolean;
-  dataTabletype?: string;
+  dataTabletype: string;
   editField?: string;
   idSelect: string;
   idTable?: number;
-  columnWidth: number;
+  needEdit?: boolean;
+  needDelete?: boolean;
+  needViewResult?: boolean;
 };
 
 const Table: React.FC<Props> = ({
@@ -40,94 +41,105 @@ const Table: React.FC<Props> = ({
   dataTabletype,
   editField,
   idSelect,
-  idTable,
-  hiddenColumns,
-  columnWidth,
+  needEdit,
+  needDelete,
+  needViewResult,
 }) => {
-  const [screenSize, setScreenSize] = useState(window.innerWidth);
-  const [columnWidths, setColumnWidths] = useState<number[]>(
-    headers.map(() => columnWidth)
-  ); // Chiều rộng mặc định cho các cột
-  const [isIndeterminate, setIsIndeterminate] = useState<boolean>(false);
-
-  useEffect(() => {
-    const handleResize = () => setScreenSize(window.innerWidth);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const currentIndex = useAppSelector(
     (state) => state.searchStore.currentPageIndexST
   );
   const [currentIdToDelete, setCurrentIdToDelete] = useState<number | null>(
     null
   );
-  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [IsDelete, setIsDelete] = useState<boolean>(false);
   const [isEdit, setIsEdit] = useState<boolean>(false);
-  const [isAdd, setIsAdd] = useState<boolean>(false);
-  const [currentDay, setCurrentDay] = useState<number | null>(null);
-  const [employeeId, setemployeeId] = useState<number | null>(null);
+  const [isPending, setIsPending] = useState<boolean>(false);
+  const [isApproveMem, setIsApproveMem] = useState<boolean>(false);
+  const [IdEdit, setIdEdit] = useState<string>("");
 
   if (!data || data.length === 0) {
     return <div>Không có dữ liệu</div>;
   }
 
-  const handleResize = (delta: number, columnIndex: number) => {
-    setColumnWidths((prevWidths) => {
-      const newWidths = [...prevWidths];
-      newWidths[columnIndex] += delta; // Thay đổi kích thước cột hiện tại
-
-      // Kiểm tra cột bên phải
-      if (columnIndex < newWidths.length - 1) {
-        newWidths[columnIndex + 1] -= delta; // Giảm chiều rộng cột bên phải
-      }
-
-      return newWidths;
-    });
-  };
-
   const handleDeleteClick = (id: number) => {
     setCurrentIdToDelete(id);
-    setIsOpen(true);
+    console.log("id pj", id);
+    setIsDelete(true);
   };
 
-  const handleEditClick = (id: number, employeeId: number) => {
-    setCurrentDay(id);
-    setIsEdit(true);
-    setemployeeId(employeeId);
+  const handleEditClick = (id?: string) => {
+    if (id && id !== "") {
+      // console.log("id để update", id);
+      setIdEdit(id);
+      setIsEdit(true);
+    } else {
+      console.error("ID bị thiếu!");
+    }
   };
-
-  const handleAddClick = (employeeId: number) => {
-    setIsAdd(true);
-    setemployeeId(employeeId);
+  const handlePendingClick = (id?: string) => {
+    if (id && id !== "") {
+      if (dataTabletype === "member") {
+        console.log("delete", IsDelete);
+        setIdEdit(id);
+        setIsApproveMem(true);
+      } else if (dataTabletype === "project") {
+        console.log("delete", IsDelete);
+        setIdEdit(id);
+        setIsPending(true);
+      }
+    } else {
+      console.error("ID bị thiếu!");
+    }
   };
 
   const handleCloseModal = () => {
     setCurrentIdToDelete(null);
-    setCurrentDay(null);
-    setIsOpen(false);
+    setIsDelete(false);
     setIsEdit(false);
-    setIsAdd(false);
+    setIsPending(false);
+    setIsApproveMem(false);
   };
+  const handleNavigation = (id: string, OwnerID: string) => {
+    dispatch(CurrentProjectInforActions.setId(id));
+    dispatch(CurrentProjectInforActions.setOwner(OwnerID));
+    console.log("pjid", id, "Userid", OwnerID);
+    // Lưu trạng thái vào sessionStorage
+    const projectInfo = {
+      id,
+      OwnerID,
+    };
+    try {
+      sessionStorage.setItem("currentProjectInfo", JSON.stringify(projectInfo));
+    } catch (e) {
+      console.error("Lỗi khi lưu vào sessionStorage:", e);
+    }
 
+    navigate(`/ProjectReport/${id}`, { state: { id, OwnerID } });
+  };
   return (
     <div className="table-father">
       <table className="main-table">
         <thead className="table-header">
           <tr>
-            {needNo && <th style={{ textAlign: "center" }}>STT</th>}
+            {needNo && (
+              <th style={{ textAlign: "center", maxWidth: "50px" }}>STT</th>
+            )}
             {headers.map((header, index) => (
               <th key={index}> {header.label}</th>
             ))}
 
-            {<th style={{ minWidth: "100px", textAlign: "center" }}> </th>}
+            {(needDelete || needEdit || needViewResult) && (
+              <th style={{ minWidth: "100px", textAlign: "center" }}> </th>
+            )}
           </tr>
         </thead>
         <tbody className="table-content">
           {data.map((row, index) => (
             <tr key={index}>
               {needNo && (
-                <td style={{ width: "auto", textAlign: "center" }}>
+                <td style={{ maxWidth: "50px", textAlign: "center" }}>
                   {index +
                     1 +
                     amountDataPerPage * (currentIndex ? currentIndex - 1 : 0)}
@@ -135,7 +147,14 @@ const Table: React.FC<Props> = ({
               )}
 
               {headers.map((header) => (
-                <td key={header.value} className={`${header.value}-column`}>
+                <td
+                  style={{
+                    width: "fit-content", // Đảm bảo td co giãn theo nội dung
+                    padding: "0", // Loại bỏ padding mặc định của td nếu không cần
+                  }}
+                  key={header.value}
+                  className={`${header.value}-column`}
+                >
                   {header.value === editField ? (
                     <div
                       style={{
@@ -146,47 +165,43 @@ const Table: React.FC<Props> = ({
                         width: "100%", // Đảm bảo div chiếm toàn bộ chiều rộng
                       }}
                     >
-                      <div className="Editbutton">
-                        <Button
-                          onClick={() => {
-                            row.status === 0
-                              ? handleDeleteClick(row[idSelect])
-                              : console.log("Trạng thái hiện tại:", row.status);
-                          }}
-                          label={
-                            row.status === 0 ? (
-                              <div className="Pending">
-                                Pending
-                                {header.render
-                                  ? header.render("")
-                                  : row[header.value]}
-                              </div>
-                            ) : row.status === 1 ? (
-                              <div className="InProgress">
-                                In Progress
-                                {header.render
-                                  ? header.render("")
-                                  : row[header.value]}
-                              </div>
-                            ) : row.status === 2 ? (
-                              <div className="Completed">
-                                Completed
-                                {header.render
-                                  ? header.render("row")
-                                  : row[header.value]}
-                              </div>
-                            ) : (
-                              <div className="Rejected">
-                                Rejected
-                                {header.render
-                                  ? header.render(row)
-                                  : row[header.value]}
-                              </div>
-                            )
-                          }
-                          className="edit-button"
-                        />
-                      </div>
+                      <Button
+                        onClick={() => {}}
+                        label={
+                          row.status === 0 ? (
+                            <div
+                              className="Pending"
+                              onClick={() => {
+                                handlePendingClick(row[idSelect]);
+                              }}
+                            >
+                              Pending
+                            </div>
+                          ) : row.status === 1 ? (
+                            <div className="InProgress">
+                              In Progress
+                              {header.render
+                                ? header.render("")
+                                : row[header.value]}
+                            </div>
+                          ) : row.status === 2 ? (
+                            <div className="Completed">
+                              Completed
+                              {header.render
+                                ? header.render("row")
+                                : row[header.value]}
+                            </div>
+                          ) : (
+                            <div className="Rejected">
+                              Rejected
+                              {header.render
+                                ? header.render("row")
+                                : row[header.value]}
+                            </div>
+                          )
+                        }
+                        className="Editbutton"
+                      />
                     </div>
                   ) : header.render ? (
                     header.render(row)
@@ -199,35 +214,54 @@ const Table: React.FC<Props> = ({
               {
                 <td>
                   <div className="btn-actions">
-                    <div className="edit">
-                      <img
-                        src={editicon}
-                        onClick={() => handleDeleteClick(row[idSelect])}
-                        alt="change"
-                        style={{ cursor: "pointer" }}
-                      />
-                    </div>
-                    <div className="delete">
-                      <img
-                        src={trashicon}
-                        onClick={() => handleDeleteClick(row[idSelect])}
-                        alt="delete"
-                        style={{ cursor: "pointer" }}
-                      />
-                    </div>
-                    <Button
-                      label={
-                        <div className="resultcomponent" title="view result">
-                          <div
-                            onClick={() => handleDeleteClick(row[idSelect])}
-                            className="view-icon"
-                          />
-                          <span>Result</span>
-                        </div>
-                      }
-                      onClick={() => handleDeleteClick(row[idSelect])}
-                      className="result"
-                    ></Button>
+                    {needEdit && (
+                      <div className="edit">
+                        <img
+                          src={editicon}
+                          onClick={() => {
+                            if (row[idSelect]) {
+                              handleEditClick(row[idSelect]);
+                            } else {
+                              console.error("ID không hợp lệ!", row);
+                            }
+                          }}
+                          alt="change"
+                          style={{
+                            cursor: "pointer",
+                            width: "24",
+                            height: "24px",
+                          }}
+                        />
+                      </div>
+                    )}
+                    {needDelete && (
+                      <div className="delete">
+                        <img
+                          src={trashicon}
+                          onClick={() => handleDeleteClick(row[idSelect])}
+                          alt="delete"
+                          style={{
+                            cursor: "pointer",
+                            width: "24",
+                            height: "24px",
+                          }}
+                        />
+                      </div>
+                    )}
+                    {needViewResult && (
+                      <Button
+                        label={
+                          <div className="resultcomponent" title="view result">
+                            <div onClick={() => {}} className="view-icon" />
+                            <span>Result</span>
+                          </div>
+                        }
+                        onClick={() => {
+                          handleNavigation(row["id"], row["userId"]);
+                        }}
+                        className="result"
+                      ></Button>
+                    )}
                   </div>
                 </td>
               }
@@ -237,11 +271,34 @@ const Table: React.FC<Props> = ({
       </table>
       {ReactDOM.createPortal(
         <DeleteWarning
-          isOpen={isOpen}
+          isOpen={IsDelete}
           onClose={handleCloseModal}
           dataType={dataTabletype}
-          iditem={currentIdToDelete !== null ? [currentIdToDelete] : []}
-          id={idTable ? idTable : undefined}
+          id={currentIdToDelete?.toString() ?? ""}
+        />,
+        document.body
+      )}
+      {ReactDOM.createPortal(
+        <FormUpdate
+          isOpen={isEdit}
+          onClose={handleCloseModal}
+          idProject={IdEdit}
+        />,
+        document.body
+      )}
+      {ReactDOM.createPortal(
+        <FormPending
+          isOpen={isPending}
+          onClose={handleCloseModal}
+          idProject={IdEdit}
+        />,
+        document.body
+      )}
+      {ReactDOM.createPortal(
+        <FormApproveMember
+          isOpen={isApproveMem}
+          onClose={handleCloseModal}
+          idProject={IdEdit}
         />,
         document.body
       )}

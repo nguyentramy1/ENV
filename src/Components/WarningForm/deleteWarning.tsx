@@ -1,122 +1,227 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Button from "../../Components/Button/Button";
 import { apiResponse, nullData } from "../../AxiosConfig/DataType";
 import { apiService } from "../../AxiosConfig/apiService";
-import { setTokenHeader } from "../../AxiosConfig/axiosConfig";
-import { useNavigate } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { noticeActions } from "../../Reduxs/Notification/Notification";
 import "./DeleteForm.scss";
+import { loadingActions } from "../../Reduxs/LoadingSlice";
 type Props = {
   onClose: () => void;
   isOpen: boolean;
   dataType?: string; //bảng lương || khác
-  iditem: number[];
-  id?: number;
+  id: string;
+  refetch?: () => void;
 };
 
 const Warning: React.FC<Props> = ({
   onClose,
   isOpen,
   dataType,
-  iditem,
   id,
+  refetch,
 }) => {
-  const navigate = useNavigate();
   const dispatch = useDispatch(); // Sử dụng useDispatch để gọi action
 
   const handleOnchange = () => {
-    console.log(iditem);
-    if (dataType === "bảng lương") {
-      deleteSalary();
-    } else if (id && dataType !== "bảng lương") {
-      DeleteEmployee(id);
+    console.log(id);
+    if (dataType === "campaign") {
+      DeleteCampaign();
+    } else if (dataType === "project") {
+      deleteProject();
+    } else if (dataType === "expense") {
+      DeleteExpense();
+    } else if (dataType === "report") {
+      DeleteReport();
+    } else if (dataType === "expensedetail") {
+      DeleteExpenseDetail();
+    } else if (dataType === "sponsor") {
+      DeleteSponsor();
     }
-    onClose();
   };
-  const dataforSalary = {
-    salaryIds: iditem,
-  };
-  const dataforDetail = {
-    employeeIds: iditem,
-  };
-  const deleteSalary = async () => {
-    setTokenHeader(sessionStorage.getItem("token"));
+
+  const deleteProject = async () => {
     try {
-      const response = (await apiService.deleteSalary(
-        dataforSalary,
+      dispatch(loadingActions.setloading(true));
+      const response = (await apiService.DeleteProject(
+        id
       )) as unknown as apiResponse<nullData>;
       if (!response) {
         throw new Error("Network response was not ok");
       }
       onClose();
+      // Gọi action để hiển thị thông báo
+      dispatch(
+        noticeActions.setNotificationSuccess("Delete project successfully !")
+      );
+      dispatch(noticeActions.setIsShowNoticeSuccess(true));
+    } catch (error) {
+      console.error("Error:", error);
+      // Sử dụng type assertion cho error
+      dispatch(noticeActions.setNotification("Delete project failed"));
+      dispatch(noticeActions.setIsShowNotice(true));
+    } finally {
+      dispatch(loadingActions.setloading(false));
+      onClose();
+    }
+  };
+  const DeleteCampaign = async () => {
+    try {
+      dispatch(loadingActions.setloading(true));
+      const response = (await apiService.DeleteCampaign(
+        id
+      )) as unknown as apiResponse<nullData>;
+      if (!response) {
+        throw new Error("Network response was not ok");
+      }
+      onClose();
+      // Gọi action để hiển thị thông báo
+      dispatch(
+        noticeActions.setNotificationSuccess("Delete campaign successfully !")
+      );
+      dispatch(noticeActions.setIsShowNoticeSuccess(true));
+    } catch (error) {
+      console.error("Error:", error);
+      // Sử dụng type assertion cho error
+      dispatch(noticeActions.setNotification("Delete campaign failed"));
+      dispatch(noticeActions.setIsShowNotice(true));
+    } finally {
+      dispatch(loadingActions.setloading(false));
+      onClose();
+    }
+  };
+  const DeleteExpense = async () => {
+    try {
+      dispatch(loadingActions.setloading(true));
+      const response = (await apiService.DeleteExpense(
+        id
+      )) as unknown as apiResponse<nullData>;
+      if (!response) {
+        throw new Error("Network response was not ok");
+      }
+      onClose();
+      // Gọi action để hiển thị thông báo
+      dispatch(
+        noticeActions.setNotificationSuccess("Delete expense successfully !")
+      );
+      dispatch(noticeActions.setIsShowNoticeSuccess(true));
+    } catch (error) {
+      console.error("Error:", error);
+      // Sử dụng type assertion cho error
+      dispatch(noticeActions.setNotification("Delete expense failed"));
+      dispatch(noticeActions.setIsShowNotice(true));
+    } finally {
+      dispatch(loadingActions.setloading(false));
+      onClose();
+    }
+  };
+  const DeleteExpenseDetail = async () => {
+    try {
+      dispatch(loadingActions.setloading(true));
+      const response = (await apiService.DeleteExpenseDetail(
+        id
+      )) as unknown as apiResponse<nullData>;
+      if (!response) {
+        throw new Error("Network response was not ok");
+      }
+      onClose();
+      // Gọi action để hiển thị thông báo
+      dispatch(
+        noticeActions.setNotificationSuccess(
+          "Delete expense detail successfully !"
+        )
+      );
+      dispatch(noticeActions.setIsShowNoticeSuccess(true));
+    } catch (error) {
+      console.error("Error:", error);
+      // Sử dụng type assertion cho error
+      dispatch(noticeActions.setNotification("Delete expense detail failed"));
+      dispatch(noticeActions.setIsShowNotice(true));
+    } finally {
+      dispatch(loadingActions.setloading(false));
+      onClose();
+    }
+  };
+  const DeleteReport = async () => {
+    try {
+      dispatch(loadingActions.setloading(true));
+      const response = (await apiService.DeleteProjectMedia(
+        id
+      )) as unknown as apiResponse<nullData>;
+      if (!response) {
+        throw new Error("Network response was not ok");
+      }
 
       // Gọi action để hiển thị thông báo
       dispatch(
-        noticeActions.setNotificationSuccess("Xoá bảng lương thành công"),
+        noticeActions.setNotificationSuccess(
+          "Delete project report successfully !"
+        )
       );
       dispatch(noticeActions.setIsShowNoticeSuccess(true));
-      // dispatch(setMessage("Xoá bảng lương thành công"));
-      // dispatch(setIsVisible(true));
+      if (refetch) {
+        console.log("Refetching data...");
+        refetch(); // Gọi refetch sau khi xóa thành công
+      }
     } catch (error) {
-      console.error("Lỗi delete bảng lương:", error);
+      console.error("Error:", error);
       // Sử dụng type assertion cho error
-      dispatch(
-        noticeActions.setNotification("Xoá bảng lương không thành công"),
-      );
+      dispatch(noticeActions.setNotification("Delete project report failed"));
       dispatch(noticeActions.setIsShowNotice(true));
     } finally {
+      dispatch(loadingActions.setloading(false));
+      onClose();
     }
   };
-
-  const DeleteEmployee = async (id: number) => {
-    setTokenHeader(sessionStorage.getItem("token"));
+  const DeleteSponsor = async () => {
     try {
-      const response = (await apiService.deleteSalaryDetail(
-        id,
-        dataforDetail,
+      dispatch(loadingActions.setloading(true));
+      const response = (await apiService.DeleteSponsor(
+        id
       )) as unknown as apiResponse<nullData>;
-
       if (!response) {
         throw new Error("Network response was not ok");
       }
-      onClose();
 
+      // Gọi action để hiển thị thông báo
       dispatch(
-        noticeActions.setNotificationSuccess("Xoá  nhân viên thành công"),
+        noticeActions.setNotificationSuccess(
+          "Delete project Sponsor successfully !"
+        )
       );
       dispatch(noticeActions.setIsShowNoticeSuccess(true));
-      // dispatch(setMessage("Xoá  nhân viên thành công"));
-      // dispatch(setIsVisible(true));
+      if (refetch) {
+        console.log("Refetching data...");
+        refetch(); // Gọi refetch sau khi xóa thành công
+      }
     } catch (error) {
-      console.error("Lỗi delete nhân viên trong chi tiết bảng lương:", error);
+      console.error("Error:", error);
       // Sử dụng type assertion cho error
-
-      dispatch(
-        noticeActions.setNotification("Xoá  nhân viên không thành công"),
-      );
+      dispatch(noticeActions.setNotification("Delete project Sponsor failed"));
       dispatch(noticeActions.setIsShowNotice(true));
-      // dispatch(setIsVisible(true));
     } finally {
+      dispatch(loadingActions.setloading(false));
+      onClose();
     }
   };
 
   return (
-    <div className="Noti">
+    <div className="Noti-delete">
       <div className={`overlay ${isOpen ? "open" : "close"}`} onClick={onClose}>
         <div
           className={`modal ${isOpen ? "open" : "close"}`}
           onClick={(e) => e.stopPropagation()}
         >
-          <h1>Thông báo !</h1>
+          <h1>Warning</h1>
           <div className="form-input">
             <h2>
-              Bạn có chắc chắn muốn xoá {dataType ? dataType : "thông tin"} này
-              không?
+              Are you sure you want to delete this{" "}
+              {dataType ? dataType : "this information"}?
             </h2>
           </div>
+
           <div className="form-btn">
-            <Button label="Thoát" onClick={onClose} className="btn-exit" />
+            <Button label="Cancel" onClick={onClose} className="btn-exit" />
             <Button
               label="OK"
               onClick={handleOnchange}

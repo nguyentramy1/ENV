@@ -1,4 +1,4 @@
-.Noti {
+.Noti-delete {
   .overlay {
     position: fixed;
     top: 0;
@@ -12,9 +12,7 @@
     z-index: 1000;
     width: 100%;
     visibility: hidden;
-    transition:
-      opacity 0.3s ease,
-      visibility 0.3s ease;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
 
     &.open {
       opacity: 1;
@@ -32,7 +30,8 @@
       border-radius: 16px;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
       max-width: 100%;
-      width: 400px;
+      width: 378px;
+      height: 209px;
       transition: transform 0.3s ease;
       top: 100px;
 
@@ -45,19 +44,18 @@
       }
 
       h1 {
-        font-size: 18px;
-        color: #003e5b;
-        border-bottom: 1px solid #ccc;
+        font-size: 20px;
+        color: #1cb4a2;
         padding: 10px 20px;
+        font-weight: bold;
       }
 
       .form-input {
         display: flex;
-        justify-content: space-between;
+        justify-content: center;
         max-height: 300px;
         padding-left: 20px;
         padding-bottom: 10px;
-        border-bottom: 1px solid #ccc;
 
         h2 {
           display: flex;
@@ -71,23 +69,44 @@
       .form-btn {
         display: flex;
         margin-top: 10px;
-        justify-content: end;
+        justify-content: center;
         align-items: center;
-        padding: 10px 20px;
-        gap: 8px;
+
+        gap: 30px;
         .btn-exit {
-          width: 100px;
-          background-color: #dfe1e2;
+          width: 109px;
+          height: 50px;
+          background-color: #ffffff;
+          border: 1px solid #1cb4a2;
           &:hover {
             background-color: #ccc;
           }
           .label {
-            color: rgb(0, 97, 144);
+            color: #1cb4a2;
+          }
+          &:disabled {
+            background: #71bab2;
+            .label {
+              color: #ffffff;
+            }
+            cursor: not-allowed;
           }
         }
 
         .btn-delete {
-          width: 100px;
+          width: 109px;
+          height: 50px;
+          background-color: #1cb4a2;
+          &:hover {
+            background-color: #12756a;
+          }
+          &:disabled {
+            background: #71bab2;
+            .label {
+              color: #ffffff;
+            }
+            cursor: not-allowed;
+          }
         }
       }
     }

@@ -7,12 +7,15 @@ import NoticeError from "../../Components/Notification/ErrorAlert/NoticeError";
 import Loading from "../../Components/AnimationLoading/Loading";
 import useLogin from "./Hooks/useLogin";
 import { apiService } from "../../AxiosConfig/apiService";
-import { useDispatch } from "react-redux";
 import { apiResponse, nullData } from "../../AxiosConfig/DataType";
 import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { noticeActions } from "../../Reduxs/Notification/Notification";
 
 const SignupPage: React.FC = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+
   const [fullname, setFullName] = useState("");
   const [username, setUserName] = useState("");
   const [email, setEmail] = useState("");
@@ -20,18 +23,24 @@ const SignupPage: React.FC = () => {
   const [comfirmpassword, setComfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const dispatch = useDispatch();
-  const { validUser, validPass, validConfirmPass,validEmail,validFullname, isValidFieldsSignup } = useLogin();
+  const {
+    validUser,
+    validPass,
+    validConfirmPass,
+    validEmail,
+    validFullname,
+    isValidFieldsSignup,
+  } = useLogin();
   const [showError, setShowError] = useState(false);
 
   const handleOnchangeUser = (e: string) => {
     setUserName(e);
   };
   const OnchangeFullName = (e: string) => {
-    const regex = /^[a-zA-ZÀ-Ỹà-ỹ\s]+$/; // Chỉ cho phép chữ cái và khoảng trắng
-  if (regex.test(e) || e === "") {
-    setFullName(e);
-  }
+    const regex = /^[^0-9!@#$%^&*()_+\-=\[\]{}|\\":;'?/.><,`~]*$/; // Chỉ cho phép chữ cái (tiếng Anh + tiếng Việt) và khoảng trắng
+    if (regex.test(e) || e === "") {
+      setFullName(e);
+    }
   };
   const OnchangeEmail = (e: string) => {
     setEmail(e);
@@ -48,28 +57,36 @@ const SignupPage: React.FC = () => {
     setShowError(false);
   };
 
-  const data= {
+  const data = {
     username: username,
     fullName: fullname,
     email: email,
     password: password,
-    confirmPassword: comfirmpassword 
-  }
+    confirmPassword: comfirmpassword,
+  };
   const handleSignup = async () => {
-    if (!isValidFieldsSignup(username, password, fullname,comfirmpassword, email )) {
-      
+    if (
+      !isValidFieldsSignup(username, password, fullname, comfirmpassword, email)
+    ) {
       return;
     }
 
-  
     try {
-          const signup =
-            (await apiService.signup(data)) as unknown as apiResponse<nullData>;
+      const signup = (await apiService.signup(
+        data
+      )) as unknown as apiResponse<nullData>;
 
-          navigate("/login");
-        } catch {
-          alert("Có lỗi xảy ra!");
-        }
+      navigate("/login");
+      dispatch(noticeActions.setNotificationSuccess("Signup successful!"));
+      dispatch(noticeActions.setIsShowNoticeSuccess(true));
+    } catch {
+      let message = "Signup false !";
+      if (error && typeof error === "object" && "message" in error) {
+        message = (error as Error).message;
+      }
+      dispatch(noticeActions.setNotification(message));
+      dispatch(noticeActions.setIsShowNotice(true));
+    }
     setLoading(false);
   };
   const handleNavigate = () => {
@@ -95,13 +112,13 @@ const SignupPage: React.FC = () => {
       <div className="form-signup">
         <div className="modal-login">
           <div className="logoLogin">
-          <img src={Logo} alt="logo" />
-          <span>SIGN UP</span>
+            <img src={Logo} alt="logo" />
+            <span>SIGN UP</span>
           </div>
-         
+
           <div className="input-area">
             <div className="input-field">
-              <div className="username">
+              <div className="input-field-item">
                 <p>Full Name</p>
                 <Input
                   onChange={OnchangeFullName}
@@ -109,11 +126,13 @@ const SignupPage: React.FC = () => {
                   value={fullname}
                   onEnterPress={handleSignup}
                 />
-                <div className={`tooltip ${validFullname ? "visible" : "hidden"}`}>
+                <div
+                  className={`tooltip ${validFullname ? "visible" : "hidden"}`}
+                >
                   {validFullname}
                 </div>
               </div>
-              <div className="username">
+              <div className="input-field-item">
                 <p>Username</p>
                 <Input
                   onChange={handleOnchangeUser}
@@ -125,7 +144,7 @@ const SignupPage: React.FC = () => {
                   {validUser}
                 </div>
               </div>
-              <div className="username">
+              <div className="input-field-item">
                 <p>Email</p>
                 <Input
                   onChange={OnchangeEmail}
@@ -137,37 +156,39 @@ const SignupPage: React.FC = () => {
                   {validEmail}
                 </div>
               </div>
-              
-              
             </div>
             <div className="password-container">
-                  <div className="password" style={{ position: "relative" }}>
-                    <p>Password</p>
-                    <Input
-                      onChange={handleOnchangePassword}
-                      placeHolder="Password"
-                      value={password}
-                      onEnterPress={handleSignup}
-                      type="password"
-                    />
-                    <div className={`tooltip ${validPass ? "visible" : "hidden"}`}>
-                      {validPass}
-                    </div>
-                  </div>
-                  <div className="password" style={{ position: "relative" }}>
-                    <p>Comfirm Password</p>
-                    <Input
-                      onChange={OnchangeConfirmPassword}
-                      placeHolder="Comfirm Password"
-                      value={comfirmpassword}
-                      onEnterPress={handleSignup}
-                      type="password"
-                    />
-                    <div className={`tooltip ${validConfirmPass ? "visible" : "hidden"}`}>
-                      {validConfirmPass}
-                    </div>
-                  </div>
+              <div className="password" style={{ position: "relative" }}>
+                <p>Password</p>
+                <Input
+                  onChange={handleOnchangePassword}
+                  placeHolder="Password"
+                  value={password}
+                  onEnterPress={handleSignup}
+                  type="password"
+                />
+                <div className={`tooltip ${validPass ? "visible" : "hidden"}`}>
+                  {validPass}
+                </div>
               </div>
+              <div className="password" style={{ position: "relative" }}>
+                <p>Comfirm Password</p>
+                <Input
+                  onChange={OnchangeConfirmPassword}
+                  placeHolder="Comfirm Password"
+                  value={comfirmpassword}
+                  onEnterPress={handleSignup}
+                  type="password"
+                />
+                <div
+                  className={`tooltip ${
+                    validConfirmPass ? "visible" : "hidden"
+                  }`}
+                >
+                  {validConfirmPass}
+                </div>
+              </div>
+            </div>
           </div>
           <div className="btn-container">
             <div className="btn-login">
@@ -178,12 +199,10 @@ const SignupPage: React.FC = () => {
               />
             </div>
             <div className="link-btn">
-            <p >
-            Already have an account? 
-              <span onClick={handleNavigate}>
-              Log in
-              </span>
-            </p>
+              <p>
+                Already have an account?
+                <span onClick={handleNavigate}>Log in</span>
+              </p>
             </div>
           </div>
         </div>

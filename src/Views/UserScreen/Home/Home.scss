@@ -1,74 +1,210 @@
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap");
+
 .home {
-    font-family: Arial, sans-serif;
+  font-family: "Quicksand", sans-serif;
 }
 
 .banner img {
-    width: 100%;
-    height: 150px;
-    display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
 }
-
+//Project&News
 .projects,
 .news {
-    padding: 20px;
+  padding: 20px;
 
-    h2 {
-        color: #47E5A8;
-    }
+  h2 {
+    margin-left: 22px;
+    color: #47e5a8;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
 }
-
-
-
 
 .project-list,
 .news-list {
+  display: flex;
+  justify-content: center;
+  flex-direction: row;
+  margin: 20px;
+  gap: 50px;
+  flex-wrap: wrap;
+  flex-grow: 1;
+}
+
+.projects {
+  background-color: #ffffff;
+}
+.news {
+  background-color: #eeeeee83;
+}
+//Introduction
+.mission,
+.philosophy,
+.achievements {
+  text-align: center;
+  padding: 40px 20px;
+  background: #ffffff;
+}
+
+.mission h2,
+.philosophy h2 {
+  color: #47e5a8;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.mission p,
+.philosophy p {
+  font-size: 18px;
+  color: #333;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+.achievements {
+  background-color: #eeeeee83;
+  padding-bottom: 60px;
+  h2 {
+    color: #47e5a8;
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+}
+.achievements-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.achievement {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  gap: 10px;
+  max-width: 400px;
+}
+
+.achievement h3 {
+  color: #47e5a8;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.achievement p {
+  color: #555;
+  font-size: 16px;
+}
+
+//Why choose us
+
+.WCU {
+  background-color: #ffffff;
+  color: white;
+  padding: 20px;
+
+  h2 {
+    margin-left: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #47e5a8;
+    margin-bottom: 20px;
+  }
+
+  .cards-container {
     display: flex;
     justify-content: center;
-    flex-direction: row;
-    margin: 20px;
-    gap: 50px;
-    flex-wrap: nowrap;
-    flex-grow: 1;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .cards {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 40px;
+    padding-bottom: 50px;
+    max-width: 400px;
+    gap: 8px;
+    height: 100%;
+    transition: transform 0.3s;
+
+    &:hover {
+      cursor: unset;
+      transform: scale(1.05);
+    }
+
+    img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 5px;
+      margin-bottom: 15px;
+    }
+
+    h3 {
+      font-size: 20px;
+      font-weight: bold;
+      color: #47e5a8;
+      text-align: left;
+    }
+
+    p {
+      text-align: left;
+      font-size: 16px;
+      color: #545454;
+      line-height: 1.6;
+      white-space: normal;
+      overflow: visible;
+    }
+  }
 }
 
 footer {
-    position: relative;
-    z-index: 100;
-    background: #f4f4f4;
-    padding: 10px;
+  position: relative;
+  z-index: 100;
+  background: rgb(38, 38, 38);
+  padding: 10px;
+  display: flex;
+  justify-content: space-around;
+  text-align: left;
+  padding-bottom: 50px;
+  h4 {
+    color: #47e5a8;
+    font-size: 20px;
+  }
+
+  .footer-section p {
+    align-items: center;
     display: flex;
-    justify-content: space-around;
-    text-align: left;
+    color: #ffff;
+  }
 
-    .footer-section p {
-        align-items: center;
-        display: flex;
+  .icon {
+    width: 20px;
+    height: 20px;
+    margin: 5px;
+    color: #ffffff;
+  }
 
-        h4 {
-            font-size: 18px;
-        }
-    }
-
-
-    .icon {
-        width: 20px;
-        height: 20px;
-        margin: 5px;
-    }
-
-    .footer-section a {
-        display: flex;
-        align-items: center;
-        text-decoration: none;
-        color: #000;
-        margin-bottom: 5px;
-    }
+  .footer-section a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #ffff;
+    margin-bottom: 5px;
+  }
 }
 
 .scroll-container {
-    overflow-x: auto;
-    /* Cho phép cuộn ngang */
-    white-space: nowrap;
-    display: flex;
-    padding-bottom: 10px;
+  overflow-x: auto;
+  /* Cho phép cuộn ngang */
+  white-space: nowrap;
+  display: flex;
+  padding-bottom: 10px;
 }

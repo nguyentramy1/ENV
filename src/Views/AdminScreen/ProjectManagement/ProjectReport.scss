@@ -1,0 +1,114 @@
+.ProjectReport-container {
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px;
+  height: 100%;
+  .Loading-cover {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    &.active {
+      opacity: 1;
+      z-index: 1000;
+    }
+
+    .modal {
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+    }
+  }
+  .notice-error {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    transition: all 1s linear;
+    &.close {
+      z-index: -1;
+    }
+    &.open {
+      z-index: 999999;
+    }
+  }
+  .notice-success {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    transition: all 1s linear;
+    width: 200px;
+    &.close {
+      z-index: -1;
+    }
+    &.open {
+      z-index: 1000;
+    }
+  }
+  .report-wrap {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid #414242;
+
+    .back {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      margin: 10px;
+    }
+    .report-title {
+      font-size: 30px;
+      color: #1cb4a2;
+      font-weight: 700;
+    }
+    .btn-container {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-end;
+      margin: 10px;
+      gap: 10px;
+      .btn {
+        background-color: transparent;
+        border: 2px solid #1cb4a2;
+        width: 32px;
+        height: 32px;
+      }
+    }
+  }
+  .report-descrip {
+    font-size: 18px;
+    color: #414242;
+    font-weight: 400;
+    margin: 10px;
+    span {
+      font-weight: 700;
+    }
+  }
+
+  .report-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 10px;
+    iframe {
+      width: 100%;
+      max-width: 615px;
+      height: 600px;
+      border: 1px solid #414242; /* Xóa viền mặc định */
+      border-radius: 15px; /* Bo góc lớn */
+      background: linear-gradient(135deg, #f5f7fa, #c3cfe2); /* Gradient nền */
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); /* Bóng đậm, sâu */
+      transition: transform 0.3s ease;
+    }
+  }
+}

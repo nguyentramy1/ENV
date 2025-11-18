@@ -1,0 +1,81 @@
+.project-card {
+  display: flex;
+  position: relative;
+  background: #fff;
+  border-radius: 5px;
+  padding: 15px;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  height: auto;
+  min-height: 150px;
+  margin-bottom: 30px;
+
+  .image-placeholder img {
+    min-width: 300px;
+    width: 100%;
+    max-height: 200px;
+    height: 100%;
+    object-fit: cover;
+    align-items: center;
+    background: #979797;
+    border-radius: 5px;
+  }
+
+  .project-info {
+    flex: 1;
+    padding: 0 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    h3 {
+      color: #2ecc71;
+      font-size: 16px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #666;
+    }
+  }
+
+  .project-actions {
+    position: absolute;
+    bottom: 3px;
+    right: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    align-items: center;
+
+    .status {
+      display: flex;
+      gap: 5px;
+      color: rgb(255, 125, 125);
+      margin-right: 10px;
+      span {
+        white-space: nowrap; // Ngăn xuống dòng
+        overflow: hidden;
+        color: #000;
+      }
+    }
+
+    .btn-1 {
+      border: none;
+      background: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+        background-color: #e2e2e2;
+      }
+    }
+    img {
+      width: 20px;
+      height: 20px;
+    }
+  }
+}

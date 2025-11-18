@@ -1,0 +1,94 @@
+.Participant-project {
+  padding-top: 40px;
+  width: 90%;
+  margin: auto;
+  font-family: Arial, sans-serif;
+
+  .header-participantProject {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+
+    h2 {
+      font-size: 24px;
+      font-weight: bold;
+      color: #27ae60;
+    }
+
+    .search-filter {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      .search-bar {
+        min-width: 200px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+      }
+
+      .filters {
+        display: flex;
+        gap: 10px;
+        .campaign {
+          max-width: 150px; // Điều chỉnh kích thước theo ý muốn
+          flex-shrink: 0;
+        }
+        .input-container {
+          padding-right: 10px;
+
+          img {
+            width: 0;
+          }
+        }
+
+        input {
+          border-radius: 5px; /* Cố định kích thước để đồng nhất */
+        }
+      }
+    }
+    .Participant-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+
+      .project-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #f9f9f9;
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        transition: all 0.3s ease-in-out;
+
+        p {
+          font-size: 16px;
+          font-weight: 500;
+          color: #333;
+        }
+
+        .view-button {
+          background: #27ae60;
+          color: #fff;
+          padding: 8px 12px;
+          border: none;
+          border-radius: 5px;
+          cursor: pointer;
+          transition: 0.3s;
+
+          &:hover {
+            background: #219150;
+          }
+        }
+      }
+    }
+
+    .pagination {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+    }
+  }
+}

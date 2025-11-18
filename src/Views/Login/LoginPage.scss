@@ -132,6 +132,10 @@
                 opacity: 0;
               }
             }
+
+            .input-container .search-icon {
+              display: none;
+            }
           }
           .password {
             .input-container {
@@ -256,24 +260,28 @@
           flex-direction: column;
           position: relative;
           // gap: 50px;
-          .input-container {
-            padding-left: 10px;
-            border-radius: 20px;
-            width: 637px;
-            height: 57.42px;
-            input {
-              height: 40px;
-              font-size: 20px;
-              width: 400px;
+          .input-field-item {
+            .input-container {
+              padding-left: 10px;
+              border-radius: 20px;
+              width: 637px;
+              height: 57.42px;
+              input {
+                height: 40px;
+                font-size: 20px;
+                width: 400px;
+              }
+              img {
+                width: 0;
+                overflow: hidden;
+                padding: 0;
+                margin: 0;
+              }
+              .search-icon {
+                display: none;
+              }
             }
-            img {
-              width: 0;
-              overflow: hidden;
-              padding: 0;
-              margin: 0;
-            }
-          }
-          .username {
+
             p {
               top: 15px;
               position: relative;
@@ -311,24 +319,28 @@
           justify-content: space-between;
           flex-direction: row;
           gap: 25px;
-          .input-container {
-            padding-left: 10px;
-            border-radius: 20px;
-            width: 300px;
-            height: 57.42px;
-            input {
-              height: 40px;
-              font-size: 20px;
-              width: 200px;
-            }
-            img {
-              width: 0;
-              overflow: hidden;
-              padding: 0;
-              margin: 0;
-            }
-          }
           .password {
+            .input-container {
+              padding-left: 10px;
+              border-radius: 20px;
+              width: 300px;
+              height: 57.42px;
+              input {
+                height: 40px;
+                font-size: 20px;
+                width: 200px;
+              }
+              img {
+                width: 0;
+                overflow: hidden;
+                padding: 0;
+                margin: 0;
+              }
+              .search-icon {
+                display: none;
+              }
+            }
+
             p {
               top: 15px;
               position: relative;

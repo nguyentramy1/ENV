@@ -1,0 +1,192 @@
+.project-details {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+  align-items: center;
+  justify-content: center;
+  .pageD-title {
+    color: #47e5a8;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    padding-top: 20px;
+    text-align: left;
+    width: 80%; /* Ensure the title takes the full width to align properly */
+  }
+
+  .content-details {
+    display: flex;
+    align-items: flex-start;
+    gap: 50px;
+    /* Tạo khoảng cách giữa logo và nội dung */
+
+    .left-sectiona {
+      display: flex;
+      flex-direction: column;
+      align-items: left;
+      width: 250px;
+      /* Giữ cho logo và nút apply thẳng hàng */
+      .project-actions {
+        display: flex;
+        gap: 10px; /* Khoảng cách giữa các nút */
+        margin-top: 20px;
+        justify-content: flex-start; /* Căn trái, có thể đổi thành center hoặc space-between */
+
+        .edit-button {
+          color: #fff;
+          width: 200px;
+          background-color: #27ae60;
+          &:hover {
+            background-color: #219150;
+          }
+        }
+        .delete-button {
+          color: #fff;
+          background-color: #ff8181;
+          width: 200px;
+          height: 40px;
+          &:hover {
+            background-color: #ff6060;
+          }
+        }
+        .addResult-button {
+          color: #fff;
+          width: 200px;
+          background-color: #1cb4a2;
+          &:hover {
+            background-color: #117065;
+          }
+        }
+      }
+    }
+
+    .logo-container {
+      width: 200px;
+      height: 250px;
+      background-color: #ffffff;
+      box-shadow: 5px 5px 4px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 5px;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 0px;
+      }
+    }
+
+    .button {
+      width: 200px;
+      height: 50px;
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+      border-radius: 5px;
+      text-align: center;
+
+      &:hover {
+        background-color: #219150;
+      }
+    }
+    .applied-button {
+      width: 200px;
+      height: 50px;
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+      border-radius: 5px;
+      text-align: center;
+
+      /* Default style for "Applied" */
+      /* Green color for "Applied" */
+      cursor: unset; /* Cursor set to unset for "Applied" state */
+
+      /* Style for "Joined" */
+      &[data-label="Joined"] {
+        background-color: #25ffde; /* Green color for "Joined" */
+        cursor: unset; /* Keep cursor unset for consistency */
+      }
+
+      /* Style for "Reject" */
+      &[data-label="Reject"] {
+        background-color: #ff8181; /* Red color for "Reject" */
+        cursor: unset; /* Keep cursor unset for consistency */
+      }
+
+      .label {
+        color: white;
+      }
+      &:hover {
+        cursor: unset;
+      }
+    }
+    .details {
+      flex: 1;
+
+      .description-box {
+        width: 100%;
+        max-width: 600px; /* Giới hạn chiều rộng */
+        background-color: transparent;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        overflow: hidden;
+        white-space: normal; /* Cho phép xuống dòng khi cần */
+        display: block;
+        color: rgb(0, 0, 0);
+        font-size: 14px;
+      }
+
+      .project-title {
+        color: #47e5a8;
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+
+      .row {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        max-width: 600px;
+        /* Giới hạn độ rộng */
+
+        .column {
+          flex: 1;
+          text-align: left;
+          margin-bottom: 20px;
+          min-width: 200px;
+          font-size: 14px;
+          color: #7c7c7c;
+          /* Đảm bảo độ rộng bằng nhau */
+        }
+      }
+      .des {
+        color: #7c7c7c;
+        font-size: 14px;
+        margin-bottom: 20px;
+        margin-top: 0;
+      }
+      p {
+        color: #7c7c7c;
+        font-size: 14px;
+        margin-bottom: 20px;
+        margin-top: 0;
+      }
+    }
+  }
+  .listmember {
+    margin-left: 20px;
+    position: relative;
+    left: 11vw;
+  }
+}

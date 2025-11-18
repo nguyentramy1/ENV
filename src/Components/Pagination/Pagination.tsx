@@ -1,17 +1,17 @@
 import React, { useEffect, useState } from "react";
 import "./Pagination.scss";
-import GoStart from "../../Assets/Image/start_arrow.svg";
-import Previous from "../../Assets/Image/previous_arrow.svg";
-import Next from "../../Assets/Image/next_arrow.svg";
-import End from "../../Assets/Image/end_arrow.svg";
-import Input from "../Input/Input";
-
+import {
+  ChevronLeft,
+  ChevronsLeft,
+  ChevronRight,
+  ChevronsRight,
+} from "lucide-react";
 type Props = {
   totalData: number;
   AmountDataPerPage: number;
   currentPageIndex?: number;
   onPageChange: (page: number) => void;
-  refresh:()=>Promise<void>;
+  refresh: () => Promise<void>;
 };
 
 const Pagination: React.FC<Props> = ({
@@ -19,7 +19,8 @@ const Pagination: React.FC<Props> = ({
   AmountDataPerPage,
   currentPageIndex = 1,
   onPageChange,
-  refresh}) => {
+  refresh,
+}) => {
   const [page, setPage] = useState(currentPageIndex); //đặt trạng được chọn truyền từ thẻ cha vào component này cho pageIndex()
   const totalPages = Math.ceil(totalData / AmountDataPerPage); //làm tròn lên số trang chứa dữ liệu
   const [canPressEnd, setCanPressEnd] = useState(true);
@@ -30,7 +31,7 @@ const Pagination: React.FC<Props> = ({
     if (pageNumber >= 1 && pageNumber <= totalPages) {
       setPage(pageNumber);
       onPageChange(pageNumber);
-      console.log("số trang", pageNumber)
+      console.log("số trang", pageNumber);
       refresh();
     }
   };
@@ -97,13 +98,13 @@ const Pagination: React.FC<Props> = ({
           className={`start-arrow ${canPressStart ? "" : "disabled"}`}
           onClick={() => pageIndex(1)}
         >
-          <img src={GoStart} alt="GoStart" />
+          <ChevronsLeft color={canPressStart ? "black" : "#ADADAD"} size={24} />
         </div>
         <div
           className={`previous-arrow ${canPressStart ? "" : "disabled"}`}
           onClick={() => pageIndex(page - 1)}
         >
-          <img src={Previous} alt="Previous" />
+          <ChevronLeft size={24} color={canPressStart ? "black" : "#ADADAD"} />
         </div>
         <div className="page-number">
           <div className="midle-page">
@@ -146,13 +147,13 @@ const Pagination: React.FC<Props> = ({
           className={`next-arrow ${canPressEnd ? "" : "disabled"}`}
           onClick={() => pageIndex(page + 1)}
         >
-          <img src={Next} alt="Next" />
+          <ChevronRight size={24} color={canPressEnd ? "black" : "#ADADAD"} />
         </div>
         <div
           className={`end-arrow ${canPressEnd ? "" : "disabled"}`}
           onClick={() => pageIndex(totalPages)}
         >
-          <img src={End} alt="End" />
+          <ChevronsRight size={24} color={canPressEnd ? "black" : "#ADADAD"} />
         </div>
       </div>
       {/* <div className="total-data">

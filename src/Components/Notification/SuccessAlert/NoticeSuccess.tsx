@@ -1,6 +1,6 @@
 import React from "react";
-import { TiTickOutline } from "react-icons/ti";
 import "./NoticeSuccess.scss";
+import { CircleCheck } from "lucide-react";
 
 type prop = {
   successNotice: string;
@@ -16,7 +16,7 @@ const NoticeSuccess: React.FC<prop> = ({
   return (
     <div className={`success ${showError ? "open" : "close"}`}>
       <div className="success__icon">
-        <TiTickOutline size="24px" />
+        <CircleCheck size={24} color="white" />
       </div>
       <div className="success__title">{successNotice}</div>
       <div className="success__close" onClick={onClose}>

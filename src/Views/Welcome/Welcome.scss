@@ -10,46 +10,70 @@ $description-color: #4b5563;
   height: 100%;
   background-color: $background-color;
   text-align: center;
-.Img{
-  background-image: url("../../Assets/Image/welcome1.jpg");
+  .notice-error {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    transition: all 1s linear;
+    &.close {
+      z-index: -1;
+    }
+    &.open {
+      z-index: 999999;
+    }
+  }
+  .notice-success {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    transition: all 1s linear;
+    width: 200px;
+    &.close {
+      z-index: -1;
+    }
+    &.open {
+      z-index: 1000;
+    }
+  }
+  .Img {
+    background-image: url("../../Assets/Image/welcome1.jpg");
     background-size: cover;
     width: 40%;
     height: 50vh;
     background-position: center;
     position: relative;
-}
+  }
   .title {
     font-size: 3rem;
     color: $title-color;
     margin-bottom: 1rem;
   }
-  .btn-container{
+  .btn-container {
     margin: 20px;
     position: relative;
     display: flex;
     justify-content: space-between; // Đẩy hai phần tử ra hai bên
     gap: 50px;
-    .nav-btn{
+    .nav-btn {
       width: 170px;
       height: 70px;
       background-color: #ffff;
-      border: 1px solid #1CB4A2;
+      border: 1px solid #1cb4a2;
       border-radius: 40px;
-      .label{
+      .label {
         transition: all 0.3s linear;
         font-size: 20px;
-        color: #1CB4A2;}
-        &:hover {
-          width: 200px;
-          height: 80px;
-          background-color: #cad6d2;
-          .label{
-            font-size: 25px;
-
-          }
+        color: #1cb4a2;
+      }
+      &:hover {
+        width: 200px;
+        height: 80px;
+        background-color: #cad6d2;
+        .label {
+          font-size: 25px;
         }
+      }
     }
-
   }
 
   .description {
