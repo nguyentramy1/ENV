@@ -104,7 +104,7 @@ const MainRouter: React.FC = () => {
 
       {!initCheckLogin ? (
         isAuth ? (
-          role === "admin" ? (
+          role != "admin" ? (
             <>
               <Header />
               <div className="content">

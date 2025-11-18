@@ -25,6 +25,7 @@ import customParseFormat from "dayjs/plugin/customParseFormat";
 import FormGroupLink from "./Form/FormLinkGroupInf";
 import useDataCampaignOption from "../CampaignManagement/Data/useDataCampaignOption";
 import PaginationSearch from "../../../Components/Pagination/Pagination-SearchFunc";
+import { fakeData } from "./fakedata/fakelistproject";
 export interface Project {
   Id: string;
   UserId: string;
@@ -337,7 +338,7 @@ const ListProject = () => {
       <div className="table-area">
         <div className="wrap-table">
           <Table
-            data={pageData}
+            data={fakeData}
             headers={headersCustom}
             amountDataPerPage={11}
             needNo={true}
